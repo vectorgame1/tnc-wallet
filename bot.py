@@ -370,7 +370,7 @@ async def help_handler(message: Message):
             "/menu — главное меню\n"
             "/help — помощь\n\n"
             "Для перевода получатель должен запустить бота.\n"
-            "TOKENS Coin — внутренняя учётная валюта экосистемы."
+            "TOKENS (TKS) — внутренняя учётная валюта экосистемы."
         ),
     )
 
@@ -434,7 +434,7 @@ async def gt_balance_handler(message: Message):
                 "<b>Баланс игровых токенов</b>\\n\\n"
                 f"Доступно: <b>{amount:,} GT</b>\\n\\n"
                 "GT используются внутри игрового раздела. "
-                "Они не являются TOKENS Coin и не выводятся как деньги."
+                "Они не являются TOKENS (TKS) и не выводятся как деньги."
             ),
         )
     except Exception:
@@ -795,10 +795,10 @@ def award_social_xp(user_id: int) -> int:
 @dp.message(Command("games"))
 async def social_games_help(message: Message):
     await message.answer(
-        "<b>TOKENS · SOCIAL GAMES</b>\\n\\n"
-        "/roulette — бесплатная рулетка 0–36\\n"
-        "/dice — бросок кубика\\n"
-        "/coin — орёл или решка\\n\\n"
+        "<b>TOKENS · SOCIAL GAMES</b>\n\n"
+        "/roulette — бесплатная рулетка 0–36\n"
+        "/dice — бросок кубика\n"
+        "/coin — орёл или решка\n\n"
         "Игры доступны в личке и группах. Это развлекательные раунды без ставок и денежных призов. "
         "За активность можно получить до 5 XP в день.",
         parse_mode="HTML",
@@ -813,10 +813,10 @@ async def social_roulette(message: Message):
     } else "чёрное")
     xp = award_social_xp(message.from_user.id)
     await message.answer(
-        "<b>TOKENS · РУЛЕТКА</b>\\n\\n"
-        f"Результат: <b>{number}</b> · {color}\\n"
+        "<b>TOKENS · РУЛЕТКА</b>\n\n"
+        f"Результат: <b>{number}</b> · {color}\n"
         "Бесплатный социальный раунд — без ставок и денежных призов."
-        + (f"\\n\\n+{xp} XP за активность" if xp else ""),
+        + (f"\n\n+{xp} XP за активность" if xp else ""),
         parse_mode="HTML",
     )
 
@@ -836,8 +836,8 @@ async def social_coin(message: Message):
     side = "ОРЁЛ" if secrets.randbelow(2) == 0 else "РЕШКА"
     xp = award_social_xp(message.from_user.id)
     await message.answer(
-        f"<b>TOKENS · МОНЕТКА</b>\\n\\nРезультат: <b>{side}</b>"
-        + (f"\\n+{xp} XP за активность" if xp else ""),
+        f"<b>TOKENS · МОНЕТКА</b>\n\nРезультат: <b>{side}</b>"
+        + (f"\n+{xp} XP за активность" if xp else ""),
         parse_mode="HTML",
     )
 
