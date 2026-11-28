@@ -31,7 +31,7 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn("data-shop-amount=", self.html)
 
     def test_transfer_form_has_client_side_safety_checks(self):
-        self.assertIn("Нельзя отправить TKS самому себе.", self.html)
+        self.assertIn("Нельзя отправить TOKENS самому себе.", self.html)
         self.assertIn("Недостаточно средств.", self.html)
         self.assertIn("не более 6 знаков после запятой", self.html)
         self.assertIn("Завершённый перевод нельзя отменить.", self.html)
