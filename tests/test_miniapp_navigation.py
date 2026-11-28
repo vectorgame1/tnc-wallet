@@ -80,6 +80,15 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn("QUICK ACCESS", self.html)
         self.assertNotIn("img.src=user.photo_url", self.html)
 
+
+    def test_tokens_social_games_are_available_without_stakes(self):
+        self.assertIn("TOKENS SOCIAL / FREE PLAY", self.html)
+        for game in ("roulette", "dice", "coin"):
+            self.assertIn(f'data-social-game="{game}"', self.html)
+            self.assertIn(f"'/api/social-games/'+game", self.html)
+        self.assertIn("Без ставок и платного входа.", self.html)
+        self.assertIn("Получено +", self.html)
+
     def test_new_mobile_more_drawer_keeps_secondary_pages_reachable(self):
         self.assertIn('id="mobile-more-menu"', self.html)
         self.assertIn("$('mobile-more')?.addEventListener", self.html)
