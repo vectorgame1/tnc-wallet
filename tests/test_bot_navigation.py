@@ -51,6 +51,14 @@ class BotNavigationTests(unittest.TestCase):
         self.assertIn('Command("coin")', source)
         self.assertIn("без ставок и денежных призов", source)
 
+    def test_social_game_commands_are_published_to_private_and_group_menus(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        self.assertIn('BotCommand(command="roulette"', source)
+        self.assertIn('BotCommand(command="dice"', source)
+        self.assertIn('BotCommand(command="coin"', source)
+        self.assertIn("BotCommandScopeAllPrivateChats()", source)
+        self.assertIn("BotCommandScopeAllGroupChats()", source)
+
 
 if __name__ == "__main__":
     unittest.main()
