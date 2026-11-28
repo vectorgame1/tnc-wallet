@@ -401,7 +401,7 @@ async def wallet_handler(message: Message):
             "SECURE INTERNAL ACCOUNT",
             (
                 " <b>TOKENS WALLET</b>\n\n"
-                f"Доступный баланс: <b>{current_balance} TOKENS</b>\n\n"
+                f"Доступный баланс: <b>{current_balance} TKS</b>\n\n"
                 "Здесь отображаются внутренние средства твоего аккаунта."
             ),
         )
@@ -604,7 +604,7 @@ async def transfer_confirm(message: Message, state: FSMContext):
             message.from_user.first_name or "TOKENS USER", operation_id,
             ("<b>Перевод выполнен</b>\n\n"
              f"Получатель: <code>{receiver_id}</code>\n"
-             f"Сумма: <b>{fmt(transaction.amount_units)} TOKENS</b>\n"
+             f"Сумма: <b>{fmt(transaction.amount_units)} TKS</b>\n"
              f"Операция: <code>{html.escape(str(operation_id))}</code>"),
         )
         try:
@@ -616,7 +616,7 @@ async def transfer_confirm(message: Message, state: FSMContext):
                 operation_id,
                 ("<b>Получен перевод TOKENS</b>\n\n"
                  f"Отправитель: <code>{message.from_user.id}</code>\n"
-                 f"Сумма: <b>{fmt(transaction.amount_units)} TOKENS</b>\n"
+                 f"Сумма: <b>{fmt(transaction.amount_units)} TKS</b>\n"
                  f"Операция: <code>{html.escape(str(operation_id))}</code>"),
             )
         except Exception:
@@ -681,7 +681,7 @@ async def history_handler(message: Message):
 
             lines.append(
                 f"{icon} <b>{label}</b>\n"
-                f"{sign}{fmt(tx.amount_units)} TOKENS\n"
+                f"{sign}{fmt(tx.amount_units)} TKS\n"
                 f"<code>{tx.operation_id}</code>"
             )
 
@@ -726,7 +726,7 @@ async def account_handler(message: Message):
                 f"Имя: {html.escape(user.first_name)}\n"
                 f"Username: {username}\n"
                 f"Telegram ID: <code>{user.telegram_id}</code>\n"
-                f"Баланс: <b>{current_balance} TOKENS</b>"
+                f"Баланс: <b>{current_balance} TKS</b>"
             ),
         )
 
@@ -915,7 +915,7 @@ async def admin_credit(message: Message):
         await message.answer(
             " Пополнение выполнено.\n"
             f"Получатель: <code>{target_id}</code>\n"
-            f"Сумма: <b>{fmt(tx.amount_units)} TOKENS</b>",
+            f"Сумма: <b>{fmt(tx.amount_units)} TKS</b>",
             parse_mode="HTML",
             reply_markup=main_keyboard(),
         )
@@ -968,7 +968,7 @@ async def admin_debit(message: Message):
         await message.answer(
             " Списание выполнено.\n"
             f"Пользователь: <code>{target_id}</code>\n"
-            f"Сумма: <b>{fmt(tx.amount_units)} TOKENS</b>",
+            f"Сумма: <b>{fmt(tx.amount_units)} TKS</b>",
             parse_mode="HTML",
             reply_markup=main_keyboard(),
         )
@@ -1019,11 +1019,11 @@ async def create_tnc_invoice(message: Message, package: int):
         if int(stars) != expected:
             raise ValueError("Стоимость заказа не совпадает с тарифом магазина.")
         await message.answer_invoice(
-            title=f"{package:,} TOKENS",
+            title=f"{package:,} TKS",
             description=f"Пополнение внутреннего баланса TOKENS на {package:,} монет.",
             payload=payload,
             currency="XTR",
-            prices=[LabeledPrice(label=f"{package:,} TOKENS", amount=int(stars))],
+            prices=[LabeledPrice(label=f"{package:,} TKS", amount=int(stars))],
         )
     except Exception:
         logger.exception("Could not create TOKENS Stars invoice")
@@ -1129,7 +1129,7 @@ async def tnc_successful_payment_handler(message: Message):
         if credited:
             await message.answer(
                 " <b>Оплата прошла успешно!</b>\n\n"
-                "TOKENS зачислены на твой баланс.\n"
+                "TKS зачислены на твой баланс.\n"
                 "Проверить баланс можно в разделе «Кошелёк».",
                 parse_mode="HTML",
             )
