@@ -1397,8 +1397,11 @@ async def main():
         BotCommand(command="dice", description="Бросить кости"),
         BotCommand(command="coin", description="Подбросить монетку"),
     ]
-    await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
-    await bot.set_my_commands(commands, scope=BotCommandScopeAllGroupChats())
+    try:
+        await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
+        await bot.set_my_commands(commands, scope=BotCommandScopeAllGroupChats())
+    except Exception:
+        logger.exception("Could not publish TOKENS command menus; continuing startup")
 
     logger.info("TOKENS Bot is starting...")
 
