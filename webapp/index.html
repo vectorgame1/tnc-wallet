@@ -84,14 +84,13 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
     <button data-page="games"><span class="navicon">◇</span>Игры GT</button>
     <button data-page="rewards"><span class="navicon">✧</span>Прогресс</button>
     <button data-page="shop"><span class="navicon">＋</span>Пополнение</button>
-    <button data-page="assistant"><span class="navicon">✦</span>Ассистент</button>
     <button data-page="admin" id="admin-nav" hidden><span class="navicon">⚙</span>Администрирование</button>
   </nav>
   <div class="sidebottom"><div class="online"><div class="tiny"><i class="dot"></i><span id="connection-label">Подключение</span></div><div class="muted tiny" style="margin-top:7px">Ваш единый аккаунт TOKENS</div></div><div class="sideversion">TOKENS · ACCOUNT PLATFORM</div></div>
 </aside>
 <main>
 <header class="topbar"><div><div class="eyebrow" id="crumb">TOKENS / PRIVATE ACCOUNT</div><h1 id="page-title">Обзор аккаунта</h1></div><div class="topright"><button class="iconbtn" id="refresh" aria-label="Обновить" title="Обновить">↻</button><button class="iconbtn" id="fullscreen" aria-label="Полный экран" title="Полный экран">⛶</button><div class="avatar" id="top-avatar">T</div></div></header>
-<div class="market-strip home-only" aria-label="Рыночная лента"><span class="market-live"><i></i> MARKET DATA</span><span class="market-item"><b>BTC / USD</b><strong id="btc-price">Загрузка…</strong><small id="btc-change">—</small></span><span class="market-item"><b>ETH / USD</b><strong id="eth-price">Загрузка…</strong><small id="eth-change">—</small></span><span class="market-status" id="market-status">Публичные данные · CoinGecko</span></div>
+<div class="market-strip home-only" hidden aria-label="Рыночная лента"><span class="market-live"><i></i> MARKET DATA</span><span class="market-item"><b>BTC / USD</b><strong id="btc-price">Загрузка…</strong><small id="btc-change">—</small></span><span class="market-item"><b>ETH / USD</b><strong id="eth-price">Загрузка…</strong><small id="eth-change">—</small></span><span class="market-status" id="market-status">Публичные данные · CoinGecko</span></div>
 <div class="notice authbanner" id="auth-banner" hidden></div>
 
 <section class="page active" id="page-home">
@@ -211,7 +210,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 <button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="wallet"><span>◈</span>Кошелёк</button><button data-page="transfer"><span>⇄</span>Перевод</button><button data-page="history"><span>◷</span>История</button><button type="button" id="mobile-more"><span>•••</span>Ещё</button>
 </nav>
 <div class="mobile-more" id="mobile-more-menu" aria-label="Дополнительные разделы">
-<button data-page="market">Рынки</button><button data-page="trading">Демо-торговля</button><button data-page="assistant">Ассистент</button><button data-page="shop">Пополнение</button><button data-page="games">Игры GT</button><button data-page="rewards">Прогресс</button><button data-page="profile">Профиль</button><button data-page="admin" id="admin-mobile" hidden>Админ</button>
+<button data-page="market">Рынки</button><button data-page="trading">Демо-торговля</button><button data-page="shop">Пополнение</button><button data-page="games">Игры GT</button><button data-page="rewards">Прогресс</button><button data-page="profile">Профиль</button><button data-page="admin" id="admin-mobile" hidden>Админ</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -219,7 +218,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id);const tg=window.Telegram?.WebApp||null;let initData=tg?.initData||'';let profile=null;let transactions=[];let filter='all';let toastTimer;
-const titles={home:'Добро пожаловать',wallet:'Мой кошелёк',transfer:'Перевод TOKENS',history:'История операций',market:'Live Биржа',trading:'Трейдинг',assistant:'ИИ Помощник',shop:'Магазин TOKENS',games:'TOKENS Games',rewards:'Награды и задания',profile:'Мой профиль',admin:'Администрирование'};
+const titles={home:'Добро пожаловать',wallet:'Мой кошелёк',transfer:'Перевод TOKENS',history:'История операций',market:'Live Биржа',trading:'Трейдинг',shop:'Магазин TOKENS',games:'TOKENS Games',rewards:'Награды и задания',profile:'Мой профиль',admin:'Администрирование'};
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3400)}
 function money(v){const n=Number(String(v??0).replace(',','.'));return Number.isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}):'0,00'}
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
