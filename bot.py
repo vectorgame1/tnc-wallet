@@ -1,4 +1,7 @@
-﻿from aiogram.types import LabeledPrice, PreCheckoutQuery
+﻿from aiogram.types import (
+    LabeledPrice, PreCheckoutQuery, BotCommand,
+    BotCommandScopeAllPrivateChats, BotCommandScopeAllGroupChats,
+)
 
 import asyncio
 import html
@@ -1387,6 +1390,15 @@ async def main():
     init_database()
 
     bot = Bot(token=settings.BOT_TOKEN)
+    commands = [
+        BotCommand(command="start", description="Открыть TOKENS"),
+        BotCommand(command="games", description="Список бесплатных игр"),
+        BotCommand(command="roulette", description="Бесплатная рулетка"),
+        BotCommand(command="dice", description="Бросить кости"),
+        BotCommand(command="coin", description="Подбросить монетку"),
+    ]
+    await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
+    await bot.set_my_commands(commands, scope=BotCommandScopeAllGroupChats())
 
     logger.info("TOKENS Bot is starting...")
 
