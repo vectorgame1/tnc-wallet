@@ -143,7 +143,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <nav class="nav" aria-label="Экосистема">
     <button data-page="games"><span class="navicon">◇</span>Игры GT</button>
     <button data-page="rewards"><span class="navicon">✧</span>Прогресс</button>
-    <button data-page="shop"><span class="navicon">＋</span>Пополнение</button>
     <button data-page="admin" id="admin-nav" hidden><span class="navicon">⚙</span>Администрирование</button>
   </nav>
   <div class="sidebottom"><div class="online"><div class="tiny"><i class="dot"></i><span id="connection-label">Подключение</span></div><div class="muted tiny" style="margin-top:7px">Ваш единый аккаунт TOKENS</div></div><div class="sideversion">TOKENS · ACCOUNT PLATFORM</div></div>
@@ -182,7 +181,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         <div class="muted tiny" id="daily-xp-status" style="margin-top:8px">Ежедневная награда за активность</div>
       </article>
       <article class="card account-card"><div class="eyebrow">ACCOUNT HOLDER</div><div class="profileline"><div class="photo" id="home-photo">T</div><div><div class="name" id="home-name">TOKENS User</div><div class="handle" id="home-handle">Telegram account</div></div></div><div class="info"><span class="muted">Telegram ID</span><strong id="home-id">—</strong></div><div class="info"><span class="muted">Статус</span><strong class="positive">Активен</strong></div><button class="btn block" style="margin-top:14px" data-go="profile">Настройки аккаунта</button></article>
-      <article class="card action-card"><div class="eyebrow">QUICK ACCESS</div><h3>Что хотите сделать?</h3><div class="quick-action-list"><button data-go="shop"><span>＋</span><b>Пополнить TKS</b><i>Telegram Stars</i></button><button data-go="games"><span>◇</span><b>Открыть игры</b><i>Баланс GT</i></button></div></article>
+      <article class="card action-card"><div class="eyebrow">QUICK ACCESS</div><h3>Что хотите сделать?</h3><div class="quick-action-list"><button data-go="games"><span>◇</span><b>Открыть игры</b><i>Баланс GT</i></button></div></article>
       <article class="card note-card"><div class="eyebrow">TOKENS ECOSYSTEM</div><p>Один аккаунт для внутренних переводов, истории и дополнительных инструментов.</p></article>
     </div>
   </div>
@@ -216,15 +215,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 
 
-<section class="page" id="page-shop">
- <div class="pageintro"><div class="eyebrow">ACCOUNT / TELEGRAM STARS</div><h2>Пополнение TOKENS</h2><p>Выберите пакет или укажите свою сумму. Баланс изменится только после подтверждения успешного платежа Telegram.</p></div>
- <div class="shop-masthead"><div><span class="eyebrow">ADD FUNDS TO YOUR ACCOUNT</span><h3>Пополнение<br>без лишних шагов.</h3><p>Счёт создаётся сервером, оплата подтверждается Telegram.</p></div><div class="shop-photo" role="img" aria-label="Абстрактная технологическая композиция"></div></div>
- <div class="grid twocol">
-  <article class="card"><div class="eyebrow">01 / PACKAGES</div><h3 style="margin:10px 0 6px">Готовые пакеты</h3><p class="muted tiny">Тариф: 1 TOKENS = 50 Telegram Stars.</p><div class="grid twocol package-grid" style="margin-top:17px"><button class="btn gold" data-shop-amount="1">1 TOKENS <span class="muted">· 50 Stars</span></button><button class="btn" data-shop-amount="10">10 TOKENS <span class="muted">· 500 Stars</span></button><button class="btn" data-shop-amount="100">100 TOKENS <span class="muted">· 5 000 Stars</span></button><button class="btn" data-shop-amount="1000">1 000 TOKENS <span class="muted">· 50 000 Stars</span></button></div></article>
-  <article class="card"><div class="eyebrow">02 / CUSTOM AMOUNT</div><h3 style="margin:10px 0 6px">Своя сумма</h3><p class="muted tiny">Сервер рассчитает стоимость и создаст счёт.</p><div class="field"><label for="shop-custom-amount">КОЛИЧЕСТВО TOKENS</label><input id="shop-custom-amount" type="number" min="0.000001" max="1000000" step="0.000001" placeholder="Например, 25"></div><div class="info"><span class="muted">Расчётная стоимость</span><strong id="shop-custom-stars">— Stars</strong></div><button class="btn gold block" id="shop-custom-buy">Создать счёт Telegram Stars</button></article>
- </div>
- <article class="card payment-steps" style="margin-top:17px"><div class="eyebrow">PAYMENT PROTECTION</div><h3 style="margin:10px 0">Как проходит пополнение</h3><div class="grid twocol"><div class="payment-step"><b>01</b><span>Сервер создаёт заказ</span></div><div class="payment-step"><b>02</b><span>Вы подтверждаете счёт в Telegram</span></div><div class="payment-step"><b>03</b><span>Telegram подтверждает оплату</span></div><div class="payment-step"><b>04</b><span>Сервер зачисляет TOKENS на баланс</span></div></div><div class="notice">Не отправляйте Stars или деньги вручную другим пользователям. TOKENS — внутренний баланс экосистемы.</div></article>
-</section>
+
 
 <section class="page" id="page-games"><div class="pageintro"><div class="eyebrow">TOKENS PLAY / SERVER CONTROLLED</div><h2>Игры GT</h2><p>GT — отдельные закрытые игровые баллы. Они не являются TKS, не конвертируются в TKS и не выводятся.</p></div>
 <article class="card social-games-card" style="margin-bottom:16px">
@@ -254,7 +245,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="wallet"><span>◈</span>Кошелёк</button><button data-page="transfer"><span>⇄</span>Перевод</button><button data-page="history"><span>◷</span>История</button><button type="button" id="mobile-more"><span>•••</span>Ещё</button>
 </nav>
 <div class="mobile-more" id="mobile-more-menu" aria-label="Дополнительные разделы">
-<button data-page="shop">Пополнение</button><button data-page="games">Игры GT</button><button data-page="rewards">Прогресс</button><button data-page="profile">Профиль</button><button data-page="admin" id="admin-mobile" hidden>Админ</button>
+<button data-page="games">Игры GT</button><button data-page="rewards">Прогресс</button><button data-page="profile">Профиль</button><button data-page="admin" id="admin-mobile" hidden>Админ</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -340,29 +331,6 @@ async function refreshProgress(){
  const items=l.items||[];
  $('weekly-leaderboard').innerHTML=items.length?items.map(x=>'<div class="tx"><div class="txicon">'+Number(x.place)+'</div><div class="txmain"><div class="txtitle">'+safe(x.name)+(x.is_me?' · ВЫ':'')+'</div><div class="txmeta">'+Number(x.wins)+' побед · '+Number(x.rounds)+' раундов</div></div><div class="txamount '+(Number(x.net)>=0?'positive':'negative')+'">'+(Number(x.net)>0?'+':'')+Number(x.net).toLocaleString('ru-RU')+' GT</div></div>').join(''):'<div class="empty">За последние 7 дней раундов пока нет.</div>';
 }
-// TOKENS Shop: invoice creation is server-side; balance changes only after Telegram confirms payment.
-async function createTncInvoice(amount){
- if(!initData){toast('Откройте приложение через Telegram.');return}
- const value=String(amount??'').trim().replace(',','.');
- if(!/^\\d+(?:\\.\\d{1,6})?$/.test(value)||Number(value)<=0||Number(value)>1000000){toast('Укажи сумму от 0.000001 до 1 000 000 TOKENS, максимум 6 знаков после запятой.');return}
- const buttons=[...document.querySelectorAll('[data-shop-amount]')];buttons.forEach(b=>b.disabled=true);
- const custom=$('shop-custom-buy');if(custom)custom.disabled=true;
- try{
-  const d=await api('/api/shop/invoice',{method:'POST',body:JSON.stringify({amount:value})});
-  if(!d.invoice_url)throw new Error('Telegram не вернул ссылку на счёт.');
-  if(tg?.openInvoice){
-   tg.openInvoice(d.invoice_url,status=>{
-    if(status==='paid'){toast('Telegram подтвердил оплату. Обновляем баланс…');refresh().catch(()=>{});}
-    else if(status==='failed')toast('Telegram не подтвердил оплату. Баланс не изменён.');
-    else if(status==='cancelled')toast('Оплата отменена. Баланс не изменён.');
-   });
-  }else{window.open(d.invoice_url,'_blank','noopener,noreferrer');toast('Счёт создан. Заверши оплату в Telegram.');}
- }catch(e){toast('Не удалось создать счёт: '+e.message)}
- finally{buttons.forEach(b=>b.disabled=false);if(custom)custom.disabled=false}
-}
-document.querySelectorAll('[data-shop-amount]').forEach(b=>b.addEventListener('click',()=>createTncInvoice(b.dataset.shopAmount)));
-$('shop-custom-amount')?.addEventListener('input',e=>{const n=Number(e.target.value);$('shop-custom-stars').textContent=Number.isFinite(n)&&n>0&&n<=1000000?(n*50).toLocaleString('ru-RU',{maximumFractionDigits:2})+' Stars':'— Stars'});
-$('shop-custom-buy')?.addEventListener('click',()=>createTncInvoice($('shop-custom-amount').value));
 $('progress-refresh')?.addEventListener('click',()=>refreshProgress().catch(e=>toast(e.message)));
 function animateGame(game){
  const stage=$('game-animation');stage.className='game-animation active game-'+game;
