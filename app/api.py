@@ -56,7 +56,7 @@ async def lifespan(app):
         )
         logging.getLogger("tokens.api").info("Telegram bot polling started")
     else:
-        logging.getLogger("tnc.api").warning("BOT_TOKEN is empty")
+        logging.getLogger("tokens.api").warning("BOT_TOKEN is empty")
 
     try:
         yield
@@ -148,7 +148,7 @@ def readiness():
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
     except Exception:
-        logging.getLogger("tnc.api").exception("Database readiness check failed")
+        logging.getLogger("tokens.api").exception("Database readiness check failed")
         raise HTTPException(status_code=503, detail="Database unavailable")
     return {"status": "ready", "database": "ok"}
 
@@ -247,8 +247,8 @@ async def shop_invoice(
             ],
         )
     except Exception:
-        logging.getLogger("tnc.api").exception(
-            "TNC Stars invoice creation failed"
+        logging.getLogger("tokens.api").exception(
+            "TOKENS Stars invoice creation failed"
         )
         raise HTTPException(
             502,
@@ -323,7 +323,7 @@ async def games_stars_invoice(
             ],
         )
     except Exception:
-        logging.getLogger("tnc.api").exception(
+        logging.getLogger("tokens.api").exception(
             "GT Stars invoice creation failed"
         )
         raise HTTPException(
