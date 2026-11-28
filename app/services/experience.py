@@ -95,9 +95,8 @@ def grant_xp(user_id: int, amount: int, reason: str, reference: str) -> dict:
         """), {"uid": user_id}).mappings().one()
     xp = int(row["xp"])
     level = level_for_xp(xp)
-    conn_update = None
-    with engine.begin() as conn_update:
-        conn_update.execute(text("UPDATE tokens_xp_profiles SET level=:level WHERE user_id=:uid"), {"level": level, "uid": user_id})
+    with engine.begin() as conn:
+        conn.execute(text("UPDATE tokens_xp_profiles SET level=:level WHERE user_id=:uid"), {"level": level, "uid": user_id})
     return {"awarded": inserted.rowcount == 1, "amount": amount if inserted.rowcount == 1 else 0,
             "xp": xp, "level": level, "xp_in_level": xp - sum(i * 100 for i in range(1, level)),
             "xp_for_next_level": level * 100}
