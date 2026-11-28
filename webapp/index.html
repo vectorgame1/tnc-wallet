@@ -62,6 +62,68 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 @media(max-width:1050px){.assistant-shell{grid-template-columns:1fr}.assistant-side{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.game-grid{grid-template-columns:1fr}.assistant-side{grid-template-columns:1fr}.trade-layout{grid-template-columns:1fr}.trade-select{max-width:130px}.home-rail{grid-template-columns:1fr}.quick-action-list button{padding:9px 0}.payment-step{padding:9px}.chat-compose{flex-direction:column}.chat-compose .btn{width:100%}}
 
+
+/* TOKENS BLACK EDITION — unified dark interface */
+:root{
+ color-scheme:dark;
+ --canvas:#070809;--surface:#101214;--surface-2:#181b1e;--ink:#f4f5f6;
+ --muted:#92979d;--line:#282d32;--forest:#080a0c;--forest-2:#1b2024;
+ --copper:#d8dde2;--copper-soft:#1a1e22;--good:#b7f36b;--bad:#ff7272;
+ --radius:18px;
+}
+html,body{background:#070809!important;color:#f4f5f6!important}
+.shell,main{background:#070809!important}
+.sidebar{background:#0b0d0f!important;color:#f4f5f6!important;border-right:1px solid #252a2f!important}
+.brandmark,.avatar,.nav button.active,.btn.gold,.market-toolbar button.active,.trade-toolbar button.active{
+ background:#f1f3f4!important;color:#080a0c!important;border-color:#f1f3f4!important;box-shadow:none!important
+}
+.brandtag,.navlabel,.sideversion,.muted,.handle,.statlabel,.field label{color:#92979d!important}
+.nav button{color:#aeb4ba!important}
+.nav button:hover,.nav button.active{background:#1a1e22!important;color:#fff!important;border-color:#343a40!important}
+.online,.card,.stat,.tx,.field input,.field select,.search,.field textarea,.segmented,.chat-messages,
+.game-animation,.bubble.bot,.toolbar .search,.table-wrap{background:#101316!important;color:#f4f5f6!important;border-color:#292f35!important}
+.card{box-shadow:0 14px 38px #0008!important}
+.topbar h1,.pageintro h2,.sectionhead h2,.card h2,.card h3,.name,.txtitle,.statvalue{color:#f4f5f6!important}
+.eyebrow,.masthead-label,.pageintro .eyebrow{color:#c5cbd1!important}
+.hero,.home-masthead,.history-hero,.shop-masthead{background:#0d1012!important;color:#fff!important;border:1px solid #292f35!important}
+.hero:before,.home-masthead-photo,.history-hero-photo,.shop-photo,.wallet-photo,.transfer-visual{
+ filter:grayscale(1) brightness(.48)!important
+}
+.hero .muted,.home-masthead p,.history-hero p,.shop-masthead p{color:#b6bdc4!important}
+.hero .eyebrow,.home-masthead .masthead-label,.history-hero .eyebrow,.shop-masthead .eyebrow{color:#e2e6e9!important}
+.btn{background:#171b1f!important;color:#f4f5f6!important;border-color:#353c43!important}
+.btn:hover,.iconbtn:hover,.linkbtn:hover{background:#252b31!important;color:#fff!important;border-color:#68727b!important}
+.btn.gold:hover{background:#d7dce0!important;color:#080a0c!important}
+.iconbtn{background:#111518!important;color:#f4f5f6!important;border-color:#30363c!important}
+.photo,.txicon,.coin-badge{background:#20262b!important;color:#f4f5f6!important}
+.info,.settingsrow,td{border-color:#282e34!important}
+th{color:#9ba3aa!important;border-color:#343a40!important}
+td{color:#e8eaec!important}
+.pill{background:#20262b!important;border-color:#3a4249!important;color:#e0e4e7!important}
+.notice{background:#171c20!important;border-color:#3a4249!important;color:#d4d9dd!important}
+.segmented button{color:#aeb5bc!important}
+.segmented button.active{background:#30373e!important;color:#fff!important}
+.market-strip{background:#101316!important;border-color:#292f35!important;color:#aeb5bc!important}
+.market-item b{color:#f4f5f6!important}
+.market-live,.positive{color:#b7f36b!important}.negative{color:#ff7777!important}
+.coin-stage{background:radial-gradient(circle,#252b30,#0e1113 70%)!important}
+#page-games .grid.twocol>article{background-image:linear-gradient(180deg,#101316 0%,#101316 72%)!important}
+.coin-face{background:linear-gradient(145deg,#454d55,#15191d)!important;box-shadow:0 12px 28px #0009!important}
+.coin-edge{background:#171b1f!important}
+.game-animation strong{color:#f4f5f6!important}
+.game-animation-label{color:#aeb5bc!important}
+.slot-reels b{color:#f4f5f6!important;background:#171b1f!important;border-color:#353c43!important}
+.mine-grid i{background:#424a51!important}
+.bubble.user{background:#252c32!important;color:#f4f5f6!important}
+.chat-messages{background:#0c0f11!important}
+.toast{background:#f1f3f4!important;color:#080a0c!important;border-color:#f1f3f4!important}
+.mobilebar,.mobile-more-menu{background:#0b0e10!important;border-color:#292f35!important}
+.mobilebar button,.mobile-more-menu button{color:#aeb5bc!important}
+.mobilebar button.active,.mobilebar button[aria-current="page"]{color:#fff!important}
+input::placeholder,textarea::placeholder{color:#737b83!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#aeb7bf!important}
+@media(prefers-reduced-motion:no-preference){.card,.btn,.nav button{transition:background .18s,border-color .18s,color .18s,transform .18s}}
+
 </style>
 </head>
 <body data-page="home">
