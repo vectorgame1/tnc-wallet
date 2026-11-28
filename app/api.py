@@ -1,5 +1,7 @@
 ﻿from app.routers.games import router as games_router
 from app.routers.games_extra import router as extra_games_router
+from app.routers.progress import router as progress_router
+from app.routers.social_games import router as social_games_router
 import asyncio
 import logging
 from contextlib import asynccontextmanager
@@ -19,6 +21,7 @@ from app.database.connection import init_database, get_db, engine
 from app.core.security import verify
 from app.services.accounts import get_or_create_user
 from app.services.wallet import balance, fmt, history, send, deposit, withdraw
+from app.services.experience import init_experience_tables, get_progress
 from app.services.game_tokens import (
     init_game_tables,
     get_balance as get_gt_balance,
@@ -35,6 +38,7 @@ from app.services.game_tokens import (
 async def lifespan(app):
     init_database()
     init_game_tables()
+    init_experience_tables()
 
     bot = None
     polling_task = None
@@ -51,9 +55,9 @@ async def lifespan(app):
                 close_bot_session=False,
             )
         )
-        logging.getLogger("tnc.api").info("Telegram bot polling started")
+        logging.getLogger("tokens.api").info("Telegram bot polling started")
     else:
-        logging.getLogger("tnc.api").warning("BOT_TOKEN is empty")
+        logging.getLogger("tokens.api").warning("BOT_TOKEN is empty")
 
     try:
         yield
@@ -74,13 +78,15 @@ async def lifespan(app):
 
 
 app = FastAPI(
-    title="TNC Ecosystem",
+    title="TOKENS Platform",
     version="1.1.0",
     lifespan=lifespan,
 )
 
 app.include_router(games_router)
 app.include_router(extra_games_router)
+app.include_router(progress_router)
+app.include_router(social_games_router)
 
 def auth(raw, db):
     try:
@@ -144,7 +150,7 @@ def readiness():
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
     except Exception:
-        logging.getLogger("tnc.api").exception("Database readiness check failed")
+        logging.getLogger("tokens.api").exception("Database readiness check failed")
         raise HTTPException(status_code=503, detail="Database unavailable")
     return {"status": "ready", "database": "ok"}
 
@@ -160,9 +166,10 @@ def profile(
         "username": user.username,
         "first_name": user.first_name,
         "balance": fmt(balance(db, user.telegram_id)),
-        "currency": "TNC",
+        "currency": "TKS",
         "game_tokens": get_gt_balance(user.telegram_id),
         "game_currency": "GT",
+        "progress": get_progress(user.telegram_id),
     }
 
 
@@ -200,7 +207,7 @@ def transfer(
             "status": "success",
             "operation_id": tx.operation_id,
             "amount": fmt(tx.amount_units),
-            "currency": "TNC",
+            "currency": "TKS",
         }
     except ValueError as error:
         raise HTTPException(400, str(error))
@@ -230,20 +237,20 @@ async def shop_invoice(
     bot = Bot(token=settings.BOT_TOKEN)
     try:
         invoice_url = await bot.create_invoice_link(
-            title="TNC Coin",
-            description=f"Пополнение баланса на {body.amount} TNC.",
+            title="TOKENS",
+            description=f"Пополнение баланса на {body.amount} TKS.",
             payload=payload,
             currency="XTR",
             prices=[
                 LabeledPrice(
-                    label=f"{body.amount} TNC",
+                    label=f"{body.amount} TKS",
                     amount=stars,
                 )
             ],
         )
     except Exception:
-        logging.getLogger("tnc.api").exception(
-            "TNC Stars invoice creation failed"
+        logging.getLogger("tokens.api").exception(
+            "TOKENS Stars invoice creation failed"
         )
         raise HTTPException(
             502,
@@ -306,7 +313,7 @@ async def games_stars_invoice(
     bot = Bot(token=settings.BOT_TOKEN)
     try:
         invoice_url = await bot.create_invoice_link(
-            title="TNC Game Tokens",
+            title="TOKENS Game Tokens",
             description=f"Покупка {tokens:,} GT за {body.stars} Stars.",
             payload=payload,
             currency="XTR",
@@ -318,7 +325,7 @@ async def games_stars_invoice(
             ],
         )
     except Exception:
-        logging.getLogger("tnc.api").exception(
+        logging.getLogger("tokens.api").exception(
             "GT Stars invoice creation failed"
         )
         raise HTTPException(

@@ -1,3 +1,15 @@
+# TOKENS product direction
+
+The product is being rebranded as **TOKENS**.
+
+- **TKS** is the primary internal platform currency. The existing `tnc_wallets` and `tnc_transactions` ledger is retained and displayed as TKS at a 1:1 unit mapping; no user balance or transaction is deleted or rewritten.
+- The existing **GT** balance is retained separately as **Game Tokens**. It is not silently merged into TKS.
+- **XP** is a separate progression metric with levels. XP is stored in additive `tokens_xp_profiles` and `tokens_xp_events` tables; daily claims are idempotent and award 25 XP once per UTC day.
+- Free Telegram social games are available in private chats and groups: `/games`, `/roulette`, `/dice`, and `/coin`. Social play awards at most 5 XP per user per UTC day and does not accept TKS/GT stakes or pay prizes.
+- Mini App profile includes XP progress and a daily claim control. Telegram Stars continue to use the existing confirmed-payment flow for primary-wallet top-ups; the current tariff remains 50 Stars per 1 TKS.
+- The bot's display name and public username are Telegram-side settings. Rename the existing bot through BotFather when the final username is confirmed; do not delete/recreate the bot or rotate its token just to rebrand it.
+
+The legacy database table names are intentionally unchanged to avoid a destructive migration. Existing GT chance-game endpoints are legacy functionality; before expanding or promoting paid-token wagering, review Telegram requirements and applicable law. Do not treat purchasable Stars-backed balances as permission to add cash-equivalent prizes or withdrawals.
 # TNC Ecosystem — runnable starter release
 
 ## Что уже работает

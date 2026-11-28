@@ -1,8 +1,8 @@
 ﻿{
   "id": "/app/",
-  "name": "TNC Wallet",
-  "short_name": "TNC",
-  "description": "Your TNC digital wallet",
+  "name": "TOKENS",
+  "short_name": "TOKENS",
+  "description": "TOKENS — digital wallet and games",
   "start_url": "/app/",
   "scope": "/app/",
   "display": "standalone",

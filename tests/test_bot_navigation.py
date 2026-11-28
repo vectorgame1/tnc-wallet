@@ -44,6 +44,21 @@ class BotNavigationTests(unittest.TestCase):
         for action in ("wallet", "transfer", "history", "account", "shop", "community", "games", "help", "miniapp", "more", "back"):
             self.assertIn(f'action == "{action}"', source)
 
+    def test_free_social_games_are_registered_without_wagers(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        self.assertIn('Command("roulette")', source)
+        self.assertIn('Command("dice")', source)
+        self.assertIn('Command("coin")', source)
+        self.assertIn("без ставок и денежных призов", source)
+
+    def test_social_game_commands_are_published_to_private_and_group_menus(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        self.assertIn('BotCommand(command="roulette"', source)
+        self.assertIn('BotCommand(command="dice"', source)
+        self.assertIn('BotCommand(command="coin"', source)
+        self.assertIn("BotCommandScopeAllPrivateChats()", source)
+        self.assertIn("BotCommandScopeAllGroupChats()", source)
+
 
 if __name__ == "__main__":
     unittest.main()
