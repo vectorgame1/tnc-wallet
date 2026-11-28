@@ -3,6 +3,8 @@
 import asyncio
 import html
 import logging
+import secrets
+import time
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command, CommandStart
@@ -48,23 +50,23 @@ dp = Dispatcher(storage=MemoryStorage())
 
 
 # --------------------------------------------------
-# TNC MENU
+# TOKENS MENU
 # --------------------------------------------------
 
-WALLET = "Кошелёк TNC"
-TRANSFER = "Перевести TNC"
+WALLET = "Кошелёк TKS"
+TRANSFER = "Перевести TKS"
 HISTORY = "История операций"
 ACCOUNT = "Мой аккаунт"
-GT_BALANCE = "Баланс GT"
-SHOP = "Магазин TNC"
+GT_BALANCE = "Баланс Game Tokens"
+SHOP = "Магазин TOKENS"
 COMMUNITY = "Реферальная ссылка"
 MINI_APP = "Открыть приложение"
 CANCEL = "Отмена"
 BACK = "Главное меню"
-SHOP_1 = "Пакет 1 TNC — 50 Stars"
-SHOP_10 = "Пакет 10 TNC — 500 Stars"
-SHOP_100 = "Пакет 100 TNC — 5 000 Stars"
-SHOP_1000 = "Пакет 1 000 TNC — 50 000 Stars"
+SHOP_1 = "Пакет 1 TKS — 50 Stars"
+SHOP_10 = "Пакет 10 TKS — 500 Stars"
+SHOP_100 = "Пакет 100 TKS — 5 000 Stars"
+SHOP_1000 = "Пакет 1 000 TKS — 50 000 Stars"
 TRANSFER_CONFIRM = "Подтвердить перевод"
 
 
@@ -93,7 +95,7 @@ def main_keyboard():
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Выберите действие TNC",
+        input_field_placeholder="Выберите действие TOKENS",
     )
 
 
@@ -132,7 +134,7 @@ def shop_keyboard():
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Выбери пакет пополнения TNC",
+        input_field_placeholder="Выбери пакет пополнения TOKENS",
     )
 
 
@@ -156,7 +158,7 @@ def ensure_user(tg_user):
             {
                 "id": tg_user.id,
                 "username": tg_user.username,
-                "first_name": tg_user.first_name or "TNC User",
+                "first_name": tg_user.first_name or "TOKENS User",
             },
         )
         db.commit()
@@ -182,13 +184,13 @@ async def send_section(
         # Use real editorial photography for bot section covers; the caption carries
         # the live account-specific information and the wallet remains server-backed.
         photo_by_section = {
-            "TNC ECOSYSTEM": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "TNC WALLET": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1280&q=90",
-            "TNC TRANSFER": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "TNC SUPPORT": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "TNC GAMES": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1280&q=90",
+            "TOKENS ECOSYSTEM": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
+            "TOKENS WALLET": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1280&q=90",
+            "TOKENS TRANSFER": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
+            "TOKENS SUPPORT": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
+            "TOKENS GAMES": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1280&q=90",
         }
-        photo_url = photo_by_section.get(section, photo_by_section["TNC ECOSYSTEM"])
+        photo_url = photo_by_section.get(section, photo_by_section["TOKENS ECOSYSTEM"])
         await message.answer_photo(
             photo=photo_url,
             caption=safe_caption,
@@ -238,7 +240,7 @@ async def send_operation_image(
             chat_id=chat_id,
             text=caption or (
                 f"<b>{html.escape(operation.title())}</b>\\n"
-                f"Сумма: <b>{amount:g} TNC</b>\\n"
+                f"Сумма: <b>{amount:g} TKS</b>\\n"
                 f"Операция: <code>{html.escape(operation_id)}</code>"
             ),
             parse_mode="HTML",
@@ -248,19 +250,19 @@ async def send_operation_image(
 async def show_home(message: Message, greeting=True):
     name = html.escape(message.from_user.first_name or "User")
     caption = (
-        f"<b>{'Добро пожаловать, ' + name + '.' if greeting else 'TNC / ЛИЧНЫЙ КАБИНЕТ'}</b>\n"
+        f"<b>{'Добро пожаловать, ' + name + '.' if greeting else 'TOKENS / ЛИЧНЫЙ КАБИНЕТ'}</b>\n"
         "<i>Ваш аккаунт. Ваш контроль.</i>\n\n"
         "<b>ФИНАНСЫ</b>\n"
         "Кошелёк · переводы · история операций · профиль.\n\n"
         "<b>ЭКОСИСТЕМА</b>\n"
         "Пополнение через Telegram Stars · игровые баллы GT · реферальная программа.\n\n"
-        "Нажмите <b>«Открыть приложение»</b>, чтобы перейти в полный интерфейс TNC. "
+        "Нажмите <b>«Открыть приложение»</b>, чтобы перейти в полный интерфейс TOKENS. "
         "Либо выберите нужное действие в меню ниже.\n\n"
-        "<i>TNC — внутренний учётный баланс. GT — отдельные игровые баллы; они не конвертируются в TNC и не выводятся.</i>"
+        "<i>TOKENS — внутренний учётный баланс. GT — отдельные игровые баллы; они не конвертируются в TOKENS и не выводятся.</i>"
     )
     if greeting:
         await send_section(
-            message, "TNC ECOSYSTEM", "YOUR TNC SPACE",
+            message, "TOKENS ECOSYSTEM", "YOUR TOKENS SPACE",
             "ACCOUNT · WALLET · ACTIVITY",
             "ONE ACCOUNT / ONE PLACE", caption,
         )
@@ -309,7 +311,7 @@ async def menu_callback(callback: CallbackQuery, state: FSMContext):
         await state.clear()
         await message.answer(
             "<b>Игры GT</b>\n\nОткройте Mini App, чтобы играть в Crash, Dice, Slots и Mines. "
-            "GT — отдельные игровые баллы: они не конвертируются в TNC и не выводятся.",
+            "GT — отдельные игровые баллы: они не конвертируются в TOKENS и не выводятся.",
             reply_markup=main_keyboard(),
             parse_mode="HTML",
         )
@@ -358,17 +360,17 @@ async def menu_handler(message: Message, state: FSMContext):
 async def help_handler(message: Message):
     await send_section(
         message,
-        "TNC SUPPORT",
+        "TOKENS SUPPORT",
         "HELP CENTER",
-        "Команды и возможности TNC Wallet",
+        "Команды и возможности TOKENS Wallet",
         "/start  •  /menu  •  /help",
         (
-            "<b>Помощь TNC</b>\n\n"
+            "<b>Помощь TOKENS</b>\n\n"
             "/start — запуск аккаунта\n"
             "/menu — главное меню\n"
             "/help — помощь\n\n"
             "Для перевода получатель должен запустить бота.\n"
-            "TNC Coin — внутренняя учётная валюта экосистемы."
+            "TOKENS Coin — внутренняя учётная валюта экосистемы."
         ),
     )
 
@@ -393,13 +395,13 @@ async def wallet_handler(message: Message):
 
         await send_section(
             message,
-            "TNC WALLET",
+            "TOKENS WALLET",
             "YOUR BALANCE",
-            f"{current_balance} TNC",
+            f"{current_balance} TKS",
             "SECURE INTERNAL ACCOUNT",
             (
-                " <b>TNC WALLET</b>\n\n"
-                f"Доступный баланс: <b>{current_balance} TNC</b>\n\n"
+                " <b>TOKENS WALLET</b>\n\n"
+                f"Доступный баланс: <b>{current_balance} TOKENS</b>\n\n"
                 "Здесь отображаются внутренние средства твоего аккаунта."
             ),
         )
@@ -424,7 +426,7 @@ async def gt_balance_handler(message: Message):
         amount = get_balance(message.from_user.id)
         await send_section(
             message,
-            "TNC GAMES",
+            "TOKENS GAMES",
             "GAME TOKEN BALANCE",
             f"{amount:,} GT",
             "CLOSED-LOOP GAME POINTS",
@@ -432,7 +434,7 @@ async def gt_balance_handler(message: Message):
                 "<b>Баланс игровых токенов</b>\\n\\n"
                 f"Доступно: <b>{amount:,} GT</b>\\n\\n"
                 "GT используются внутри игрового раздела. "
-                "Они не являются TNC Coin и не выводятся как деньги."
+                "Они не являются TOKENS Coin и не выводятся как деньги."
             ),
         )
     except Exception:
@@ -459,14 +461,14 @@ async def transfer_start(message: Message, state: FSMContext):
 
     await send_section(
         message,
-        "TNC TRANSFER",
-        "SEND TNC",
+        "TOKENS TRANSFER",
+        "SEND TOKENS",
         "Быстрый внутренний перевод",
         "RECIPIENT  →  AMOUNT  →  CONFIRMATION",
         (
             " <b>Новый перевод</b>\n\n"
             "Введи Telegram ID получателя.\n"
-            "Получатель должен предварительно запустить TNC Wallet."
+            "Получатель должен предварительно запустить TOKENS Wallet."
         ),
     )
 
@@ -500,10 +502,10 @@ async def transfer_receiver(message: Message, state: FSMContext):
 
     await send_section(
         message,
-        "TNC TRANSFER",
+        "TOKENS TRANSFER",
         "TRANSFER AMOUNT",
-        "Укажи сумму в TNC",
-        "MAXIMUM: 1 000 000 TNC",
+        "Укажи сумму в TOKENS",
+        "MAXIMUM: 1 000 000 TOKENS",
         f"Получатель: <code>{receiver_id}</code>\n\nТеперь введи сумму перевода.",
     )
 
@@ -530,7 +532,7 @@ async def transfer_amount(message: Message, state: FSMContext):
         if not amount_value.is_finite() or amount_value <= 0:
             raise InvalidOperation
         if amount_value > Decimal("1000000"):
-            await message.answer("Максимальная сумма одного перевода — 1 000 000 TNC.")
+            await message.answer("Максимальная сумма одного перевода — 1 000 000 TOKENS.")
             return
         if amount_value.as_tuple().exponent < -6:
             await message.answer("Максимальная точность суммы — 6 знаков после запятой.")
@@ -554,14 +556,14 @@ async def transfer_amount(message: Message, state: FSMContext):
     await state.set_state(TransferFlow.confirm)
     await send_section(
         message,
-        "TNC TRANSFER",
+        "TOKENS TRANSFER",
         "CONFIRM TRANSFER",
-        f"{amount_text} TNC",
+        f"{amount_text} TOKENS",
         f"RECIPIENT ID: {receiver_id}",
         (
             "<b>Проверь перевод перед списанием</b>\n\n"
             f"Получатель: <code>{receiver_id}</code>\n"
-            f"Сумма: <b>{html.escape(amount_text)} TNC</b>\n\n"
+            f"Сумма: <b>{html.escape(amount_text)} TOKENS</b>\n\n"
             "Средства будут списаны только после подтверждения."
         ),
     )
@@ -599,32 +601,32 @@ async def transfer_confirm(message: Message, state: FSMContext):
         operation_id = transaction.operation_id
         await send_operation_image(
             message.bot, message.from_user.id, amount, "sent",
-            message.from_user.first_name or "TNC USER", operation_id,
+            message.from_user.first_name or "TOKENS USER", operation_id,
             ("<b>Перевод выполнен</b>\n\n"
              f"Получатель: <code>{receiver_id}</code>\n"
-             f"Сумма: <b>{fmt(transaction.amount_units)} TNC</b>\n"
+             f"Сумма: <b>{fmt(transaction.amount_units)} TOKENS</b>\n"
              f"Операция: <code>{html.escape(str(operation_id))}</code>"),
         )
         try:
             with SessionLocal() as db:
                 recipient = db.get(User, receiver_id)
-                recipient_name = recipient.first_name if recipient else "TNC USER"
+                recipient_name = recipient.first_name if recipient else "TOKENS USER"
             await send_operation_image(
                 message.bot, receiver_id, amount, "received", recipient_name,
                 operation_id,
-                ("<b>Получен перевод TNC</b>\n\n"
+                ("<b>Получен перевод TOKENS</b>\n\n"
                  f"Отправитель: <code>{message.from_user.id}</code>\n"
-                 f"Сумма: <b>{fmt(transaction.amount_units)} TNC</b>\n"
+                 f"Сумма: <b>{fmt(transaction.amount_units)} TOKENS</b>\n"
                  f"Операция: <code>{html.escape(str(operation_id))}</code>"),
             )
         except Exception:
             logger.exception("Could not notify transfer recipient")
         await message.answer("Операция завершена. Главное меню ниже.", reply_markup=main_keyboard())
     except ValueError as error:
-        await send_section(message, "TNC TRANSFER", "TRANSFER FAILED", "Операция не выполнена", "Проверь данные", html.escape(str(error)))
+        await send_section(message, "TOKENS TRANSFER", "TRANSFER FAILED", "Операция не выполнена", "Проверь данные", html.escape(str(error)))
     except Exception:
         logger.exception("Transfer failed")
-        await send_section(message, "TNC TRANSFER", "TRANSFER ERROR", "Не удалось выполнить перевод", "Проверь историю перед повтором", "Не удалось подтвердить результат. Не отправляй перевод повторно, пока не проверишь историю операций.")
+        await send_section(message, "TOKENS TRANSFER", "TRANSFER ERROR", "Не удалось выполнить перевод", "Проверь историю перед повтором", "Не удалось подтвердить результат. Не отправляй перевод повторно, пока не проверишь историю операций.")
 
 
 # --------------------------------------------------
@@ -641,11 +643,11 @@ async def history_handler(message: Message):
 
         await send_section(
             message,
-            "TNC ACTIVITY",
+            "TOKENS ACTIVITY",
             "TRANSACTION HISTORY",
             "Все операции твоего аккаунта",
             f"{len(transactions)} последних записей",
-            " <b>История TNC Wallet</b>",
+            " <b>История TOKENS Wallet</b>",
         )
 
         if not transactions:
@@ -679,7 +681,7 @@ async def history_handler(message: Message):
 
             lines.append(
                 f"{icon} <b>{label}</b>\n"
-                f"{sign}{fmt(tx.amount_units)} TNC\n"
+                f"{sign}{fmt(tx.amount_units)} TOKENS\n"
                 f"<code>{tx.operation_id}</code>"
             )
 
@@ -715,16 +717,16 @@ async def account_handler(message: Message):
 
         await send_section(
             message,
-            "TNC ACCOUNT",
+            "TOKENS ACCOUNT",
             "YOUR PROFILE",
             html.escape(user.first_name),
             f"ID: {user.telegram_id}",
             (
-                " <b>Твой TNC Account</b>\n\n"
+                " <b>Твой TOKENS Account</b>\n\n"
                 f"Имя: {html.escape(user.first_name)}\n"
                 f"Username: {username}\n"
                 f"Telegram ID: <code>{user.telegram_id}</code>\n"
-                f"Баланс: <b>{current_balance} TNC</b>"
+                f"Баланс: <b>{current_balance} TOKENS</b>"
             ),
         )
 
@@ -743,12 +745,12 @@ async def community_handler(message: Message):
 
     await send_section(
         message,
-        "TNC COMMUNITY",
+        "TOKENS COMMUNITY",
         "JOIN THE COMMUNITY",
         "Развивай экосистему вместе с нами",
         "INVITE  •  CONNECT  •  GROW",
         (
-            " <b>TNC COMMUNITY</b>\n\n"
+            " <b>TOKENS COMMUNITY</b>\n\n"
             f"Твоя ссылка:\n"
             f"https://t.me/{me.username}?start=ref_{message.from_user.id}"
         ),
@@ -772,6 +774,75 @@ async def miniapp_handler(message: Message):
 
 
 # --------------------------------------------------
+# FREE SOCIAL GAMES — PRIVATE CHATS AND GROUPS
+# --------------------------------------------------
+
+def award_social_xp(user_id: int) -> int:
+    """Award at most 5 XP per user per UTC day for free social play."""
+    day = time.strftime("%Y-%m-%d", time.gmtime())
+    try:
+        from app.services.experience import grant_xp
+        result = grant_xp(
+            user_id, 5, "social_game",
+            f"social-game:{int(user_id)}:{day}",
+        )
+        return 5 if result["awarded"] else 0
+    except Exception:
+        logger.exception("Could not award social-game XP")
+        return 0
+
+
+@dp.message(Command("games"))
+async def social_games_help(message: Message):
+    await message.answer(
+        "<b>TOKENS · SOCIAL GAMES</b>\\n\\n"
+        "/roulette — бесплатная рулетка 0–36\\n"
+        "/dice — бросок кубика\\n"
+        "/coin — орёл или решка\\n\\n"
+        "Игры доступны в личке и группах. Это развлекательные раунды без ставок и денежных призов. "
+        "За активность можно получить до 5 XP в день.",
+        parse_mode="HTML",
+    )
+
+
+@dp.message(Command("roulette"))
+async def social_roulette(message: Message):
+    number = secrets.randbelow(37)
+    color = "зелёное" if number == 0 else ("красное" if number in {
+        1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36
+    } else "чёрное")
+    xp = award_social_xp(message.from_user.id)
+    await message.answer(
+        "<b>TOKENS · РУЛЕТКА</b>\\n\\n"
+        f"Результат: <b>{number}</b> · {color}\\n"
+        "Бесплатный социальный раунд — без ставок и денежных призов."
+        + (f"\\n\\n+{xp} XP за активность" if xp else ""),
+        parse_mode="HTML",
+    )
+
+
+@dp.message(Command("dice"))
+async def social_dice(message: Message):
+    result = await message.answer_dice(emoji="🎲")
+    xp = award_social_xp(message.from_user.id)
+    if xp:
+        await message.answer(f"Результат кубика: {result.dice.value}. +{xp} XP за активность.")
+    else:
+        await message.answer(f"Результат кубика: {result.dice.value}.")
+
+
+@dp.message(Command("coin"))
+async def social_coin(message: Message):
+    side = "ОРЁЛ" if secrets.randbelow(2) == 0 else "РЕШКА"
+    xp = award_social_xp(message.from_user.id)
+    await message.answer(
+        f"<b>TOKENS · МОНЕТКА</b>\\n\\nРезультат: <b>{side}</b>"
+        + (f"\\n+{xp} XP за активность" if xp else ""),
+        parse_mode="HTML",
+    )
+
+
+# --------------------------------------------------
 # ADMIN OPERATIONS
 # --------------------------------------------------
 
@@ -787,14 +858,14 @@ async def admin_panel_handler(message: Message):
 
     await send_section(
         message,
-        "TNC ADMIN",
+        "TOKENS ADMIN",
         "ADMIN CONTROL CENTER",
         "Управление аккаунтами и игровыми ограничениями",
-        "TNC  •  GT  •  AUDIT",
+        "TOKENS  •  GT  •  AUDIT",
         (
             "<b>Административная панель</b>\n\n"
-            "<code>/credit USER_ID AMOUNT</code> — начислить TNC\n"
-            "<code>/debit USER_ID AMOUNT</code> — списать TNC\n"
+            "<code>/credit USER_ID AMOUNT</code> — начислить TOKENS\n"
+            "<code>/debit USER_ID AMOUNT</code> — списать TOKENS\n"
             "<code>/gt_add USER_ID AMOUNT [reason]</code> — начислить GT\n"
             "<code>/gt_take USER_ID AMOUNT [reason]</code> — списать GT\n"
             "<code>/gt_balance USER_ID</code> — проверить GT\n"
@@ -836,15 +907,15 @@ async def admin_credit(message: Message):
             target_id,
             tx.amount_units / 1_000_000,
             "deposit",
-            "TNC WALLET",
+            "TOKENS WALLET",
             tx.operation_id,
-            " <b>На твой баланс зачислены TNC.</b>",
+            " <b>На твой баланс зачислены TOKENS.</b>",
         )
 
         await message.answer(
             " Пополнение выполнено.\n"
             f"Получатель: <code>{target_id}</code>\n"
-            f"Сумма: <b>{fmt(tx.amount_units)} TNC</b>",
+            f"Сумма: <b>{fmt(tx.amount_units)} TOKENS</b>",
             parse_mode="HTML",
             reply_markup=main_keyboard(),
         )
@@ -889,15 +960,15 @@ async def admin_debit(message: Message):
             target_id,
             tx.amount_units / 1_000_000,
             "withdraw",
-            "TNC WALLET",
+            "TOKENS WALLET",
             tx.operation_id,
-            " <b>С баланса списаны TNC.</b>",
+            " <b>С баланса списаны TOKENS.</b>",
         )
 
         await message.answer(
             " Списание выполнено.\n"
             f"Пользователь: <code>{target_id}</code>\n"
-            f"Сумма: <b>{fmt(tx.amount_units)} TNC</b>",
+            f"Сумма: <b>{fmt(tx.amount_units)} TOKENS</b>",
             parse_mode="HTML",
             reply_markup=main_keyboard(),
         )
@@ -911,7 +982,7 @@ async def admin_debit(message: Message):
 
 # --------------------------------------------------
 # --------------------------------------------------
-# TNC SHOP — TELEGRAM STARS
+# TOKENS SHOP — TELEGRAM STARS
 # --------------------------------------------------
 
 @dp.message(F.text == SHOP)
@@ -923,17 +994,17 @@ async def tnc_shop_button_handler(message: Message):
 async def tnc_shop_handler(message: Message):
     await send_section(
         message,
-        "TNC SHOP",
+        "TOKENS SHOP",
         "CHOOSE YOUR PACKAGE",
-        "Пополнение внутреннего баланса TNC",
-        "1 TNC = 50 Telegram Stars",
+        "Пополнение внутреннего баланса TOKENS",
+        "1 TKS = 50 Telegram Stars",
         (
-            "<b>Магазин TNC</b>\n\n"
+            "<b>Магазин TOKENS</b>\n\n"
             "Выбери пакет кнопкой внизу.\n\n"
-            "1 TNC — 50 Stars\n"
-            "10 TNC — 500 Stars\n"
-            "100 TNC — 5 000 Stars\n"
-            "1 000 TNC — 50 000 Stars\n\n"
+            "1 TKS — 50 Stars\n"
+            "10 TKS — 500 Stars\n"
+            "100 TKS — 5 000 Stars\n"
+            "1 000 TKS — 50 000 Stars\n\n"
             "Баланс зачисляется после подтверждения успешного платежа Telegram."
         ),
     )
@@ -948,14 +1019,14 @@ async def create_tnc_invoice(message: Message, package: int):
         if int(stars) != expected:
             raise ValueError("Стоимость заказа не совпадает с тарифом магазина.")
         await message.answer_invoice(
-            title=f"{package:,} TNC",
-            description=f"Пополнение внутреннего баланса TNC на {package:,} монет.",
+            title=f"{package:,} TOKENS",
+            description=f"Пополнение внутреннего баланса TOKENS на {package:,} монет.",
             payload=payload,
             currency="XTR",
-            prices=[LabeledPrice(label=f"{package:,} TNC", amount=int(stars))],
+            prices=[LabeledPrice(label=f"{package:,} TOKENS", amount=int(stars))],
         )
     except Exception:
-        logger.exception("Could not create TNC Stars invoice")
+        logger.exception("Could not create TOKENS Stars invoice")
         await message.answer("Не удалось создать счёт. Попробуй позже.", reply_markup=shop_keyboard())
 
 
@@ -1058,7 +1129,7 @@ async def tnc_successful_payment_handler(message: Message):
         if credited:
             await message.answer(
                 " <b>Оплата прошла успешно!</b>\n\n"
-                "TNC зачислены на твой баланс.\n"
+                "TOKENS зачислены на твой баланс.\n"
                 "Проверить баланс можно в разделе «Кошелёк».",
                 parse_mode="HTML",
             )
@@ -1076,7 +1147,7 @@ async def tnc_successful_payment_handler(message: Message):
         )
 
 # --------------------------------------------------
-# TNC GAMES ADMIN COMMANDS
+# TOKENS GAMES ADMIN COMMANDS
 # --------------------------------------------------
 
 @dp.message(Command("gt_add"))
@@ -1210,7 +1281,7 @@ async def gt_admin_ban(message: Message):
         set_game_ban(message.from_user.id, user_id, True, reason)
 
         await message.answer(
-            f" Игрок <code>{user_id}</code> заблокирован в TNC Games.",
+            f" Игрок <code>{user_id}</code> заблокирован в TOKENS Games.",
             parse_mode="HTML",
         )
     except ValueError:
@@ -1241,7 +1312,7 @@ async def gt_admin_unban(message: Message):
         set_game_ban(message.from_user.id, user_id, False, reason)
 
         await message.answer(
-            f" Игрок <code>{user_id}</code> разблокирован в TNC Games.",
+            f" Игрок <code>{user_id}</code> разблокирован в TOKENS Games.",
             parse_mode="HTML",
         )
     except ValueError:
@@ -1263,17 +1334,17 @@ async def gt_admin_log_handler(message: Message):
         rows = get_admin_log(20)
         await send_section(
             message,
-            "TNC ADMIN AUDIT",
+            "TOKENS ADMIN AUDIT",
             "ADMIN ACTIVITY LOG",
             "Последние административные операции",
             f"{len(rows)} записей",
-            "Журнал действий администраторов TNC Games.",
+            "Журнал действий администраторов TOKENS Games.",
         )
         if not rows:
             await message.answer("Журнал административных действий пока пуст.")
             return
 
-        lines = ["<b>Журнал TNC Games — последние 20 действий</b>"]
+        lines = ["<b>Журнал TOKENS Games — последние 20 действий</b>"]
         for row in rows:
             lines.append(
                 f"\n<code>{row['action']}</code>"
@@ -1317,7 +1388,7 @@ async def main():
 
     bot = Bot(token=settings.BOT_TOKEN)
 
-    logger.info("TNC Bot is starting...")
+    logger.info("TOKENS Bot is starting...")
 
     try:
         await dp.start_polling(bot)
