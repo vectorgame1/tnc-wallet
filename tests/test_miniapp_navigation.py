@@ -16,7 +16,7 @@ class MiniAppNavigationTests(unittest.TestCase):
 
     def test_all_product_sections_are_recomposed(self):
         for page in ("home", "wallet", "transfer", "history", "market", "trading",
-                     "assistant", "shop", "games", "rewards", "admin", "profile"):
+                     "shop", "games", "rewards", "admin", "profile"):
             self.assertIn(f'id="page-{page}"', self.html)
         self.assertIn('id="mobile-more-menu"', self.html)
         self.assertIn('data-page="home"', self.html)
@@ -31,7 +31,7 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn("data-shop-amount=", self.html)
 
     def test_transfer_form_has_client_side_safety_checks(self):
-        self.assertIn("Нельзя отправить TNC самому себе.", self.html)
+        self.assertIn("Нельзя отправить TKS самому себе.", self.html)
         self.assertIn("Недостаточно средств.", self.html)
         self.assertIn("не более 6 знаков после запятой", self.html)
         self.assertIn("Завершённый перевод нельзя отменить.", self.html)
@@ -39,7 +39,7 @@ class MiniAppNavigationTests(unittest.TestCase):
     def test_new_forest_and_copper_visual_system_replaces_old_themes(self):
         self.assertIn("--canvas:#f2f0e9", self.html)
         self.assertIn("--forest:#173b32", self.html)
-        self.assertIn("TNC — Your Account", self.html)
+        self.assertIn("TOKENS — Your Account", self.html)
         self.assertIn("PRIVATE ACCOUNT", self.html)
         self.assertNotIn("--blue:#2855d9", self.html)
         self.assertNotIn("TNC REDLINE visual system", self.html)
@@ -59,7 +59,7 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn('id="mobile-more-menu"', self.html)
         self.assertIn("mobile-more-menu", self.html)
         self.assertIn("grid-template-columns:repeat(5,minmax(0,1fr))", self.html)
-        for page in ("home", "wallet", "transfer", "history", "market", "trading", "assistant", "shop", "games", "rewards", "profile"):
+        for page in ("home", "wallet", "transfer", "history", "market", "trading", "shop", "games", "rewards", "profile"):
             self.assertIn(f'data-page="{page}"', self.html)
 
     def test_finance_screens_have_distinct_editorial_compositions(self):
@@ -72,7 +72,7 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn('id="history-search"', self.html)
         self.assertIn('id="shop-custom-buy"', self.html)
         for required_id in ("balance", "wallet-balance", "receiver", "amount", "send",
-                            "history-search", "market-btc-main", "trade-asset", "assistant-form",
+                            "history-search", "market-btc-main", "trade-asset",
                             "shop-custom-amount", "gt-balance", "weekly-leaderboard",
                             "admin-tnc-credit", "profile-id"):
             self.assertIn(f'id="{required_id}"', self.html)
@@ -87,8 +87,8 @@ class MiniAppNavigationTests(unittest.TestCase):
 
     def test_bot_uses_compact_reply_menu_and_secondary_destinations(self):
         bot_source = (Path(__file__).resolve().parents[1] / "bot.py").read_text(encoding="utf-8-sig")
-        for label in ("Кошелёк TNC", "Перевести TNC", "История операций", "Мой аккаунт",
-                      "Баланс GT", "Магазин TNC", "Реферальная ссылка", "Открыть приложение"):
+        for label in ("Кошелёк TKS", "Перевести TKS", "История операций", "Мой аккаунт",
+                      "Баланс Game Tokens", "Магазин TOKENS", "Реферальная ссылка", "Открыть приложение"):
             self.assertIn(label, bot_source)
         self.assertIn("def main_keyboard():", bot_source)
         self.assertIn("WebAppInfo(url=webapp_url)", bot_source)
