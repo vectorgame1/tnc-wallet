@@ -1,7 +1,7 @@
 ﻿{
   "id": "/app/",
   "name": "TOKENS",
-  "short_name": "TKS",
+  "short_name": "TOKENS",
   "description": "TOKENS — digital wallet and games",
   "start_url": "/app/",
   "scope": "/app/",
