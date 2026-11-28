@@ -189,6 +189,12 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;colo
 </section>
 
 <section class="page" id="page-games"><div class="pageintro"><div class="eyebrow">TOKENS PLAY / SERVER CONTROLLED</div><h2>Игры GT</h2><p>GT — отдельные закрытые игровые баллы. Они не являются TKS, не конвертируются в TKS и не выводятся.</p></div>
+<article class="card social-games-card" style="margin-bottom:16px">
+ <div class="cardhead"><div><div class="eyebrow">TOKENS SOCIAL / FREE PLAY</div><h3 style="margin:4px 0">Быстрые игры</h3><p class="muted tiny">Рулетка, кости и монетка. Без ставок и платного входа.</p></div><span class="pill">FREE</span></div>
+ <div class="quickrow" style="margin-top:14px"><button class="btn" data-social-game="roulette">Рулетка</button><button class="btn" data-social-game="dice">Кости</button><button class="btn" data-social-game="coin">Монетка</button></div>
+ <div id="social-game-result" class="result" aria-live="polite" style="margin-top:14px">Выбери игру — результат будет рассчитан на сервере.</div>
+ <div class="muted tiny" id="social-game-xp" style="margin-top:8px">До +5 XP в день за социальные игры.</div>
+</article>
 <div class="card game-wallet" style="margin-bottom:16px"><div class="cardhead"><div><div class="eyebrow">GT WALLET</div><div class="balance" id="gt-balance" style="font-size:clamp(32px,5vw,48px)">—</div><div class="currency">GAME TOKENS</div></div><button class="btn" id="gt-refresh">Обновить баланс</button></div><div class="notice">Курс пополнения: 1 Telegram Star = 5 000 GT. Зачисление подтверждается Telegram.</div><div class="quickrow" style="margin-top:14px"><input id="gt-stars" type="number" min="1" max="10000" value="10" class="search" style="max-width:150px" aria-label="Количество Stars"><button class="btn gold" id="gt-buy">Пополнить за Stars</button></div></div>
 <div class="grid twocol game-grid">
 <article class="card game-card"><div class="eyebrow">01 / CRASH</div><h3>Crash</h3><p class="muted tiny">Серверный раунд с целевым множителем.</p><div class="field"><label for="crash-stake">Ставка GT</label><input id="crash-stake" type="number" min="1" max="100000000" value="100"></div><div class="field"><label for="crash-target">Целевой множитель</label><input id="crash-target" type="number" min="1.1" max="10" step="0.01" value="2"></div><button class="btn gold block game-action" data-game="crash">Играть в Crash</button></article>
@@ -340,6 +346,7 @@ async function playGame(game){
  finally{btn.disabled=false;btn.textContent=label}
 }
 $('dice-chance')?.addEventListener('input',e=>$('dice-chance-label').textContent=e.target.value);
+document.querySelectorAll('[data-social-game]').forEach(btn=>btn.addEventListener('click',async()=>{const game=btn.dataset.socialGame,all=[...document.querySelectorAll('[data-social-game]')],result=$('social-game-result'),xp=$('social-game-xp');all.forEach(x=>x.disabled=true);result.textContent='Запускаем раунд…';try{const d=await api('/api/social-games/'+game,{method:'POST'});if(game==='roulette'){const color={red:'красное',black:'чёрное',green:'зелёное'}[d.result.color]||d.result.color;result.textContent='РУЛЕТКА · '+d.result.number+' · '+color;}else if(game==='dice'){result.textContent='КОСТИ · выпало '+d.result.value;}else{result.textContent='МОНЕТКА · '+(d.result.side==='heads'?'ОРЁЛ':'РЕШКА');}xp.textContent=d.xp_awarded?'Получено +'+d.xp_awarded+' XP · всего '+d.xp+' XP · уровень '+d.level:'Сегодня лимит XP за социальные игры уже получен · всего '+d.xp+' XP';}catch(e){result.textContent=e.message;}finally{all.forEach(x=>x.disabled=false);}}));
 document.querySelectorAll('.game-action').forEach(b=>b.addEventListener('click',()=>playGame(b.dataset.game)));
 $('gt-refresh')?.addEventListener('click',()=>refreshGT().catch(e=>toast(e.message)));
 $('gt-history-refresh')?.addEventListener('click',()=>refreshGTHistory().catch(e=>toast(e.message)));
