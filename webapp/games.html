@@ -28,6 +28,31 @@ button:disabled{opacity:.5}
 .item{padding:13px 0;border-bottom:1px solid #29272e;font-size:13px;display:flex;justify-content:space-between;gap:12px}
 .win{color:#8fdb9a}.lose{color:#ed8585}
 .notice{color:#c8ced4;font-size:12px;margin-top:14px;line-height:1.5}
+
+/* TOKENS unified game center */
+:root{color-scheme:dark;--bg:#07090b;--panel:#11161a;--panel2:#171d22;--line:#2c353c;--text:#f2f4f5;--muted:#929ca4;--accent:#e7ebee}
+html,body{background:var(--bg)!important;color:var(--text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif!important}
+body{max-width:980px;margin:0 auto;padding:24px 18px 48px!important}
+header{margin:4px 0 34px!important}
+.logo{font-size:20px!important;letter-spacing:.24em!important;color:#f2f4f5!important}
+.back{color:#b4bdc4!important;padding:10px 14px;border:1px solid var(--line);border-radius:10px}
+.back:hover{background:#171d22;color:#fff}
+.eyebrow{color:#aab4bc!important;font-size:9px!important;letter-spacing:.2em!important;font-weight:800}
+h1{font-size:clamp(32px,6vw,48px)!important;font-weight:850!important;letter-spacing:-.06em!important;margin:12px 0!important}
+.sub{color:var(--muted)!important;max-width:560px}
+.card{background:linear-gradient(145deg,#141a1e,#0d1114)!important;border:1px solid var(--line)!important;border-radius:20px!important;padding:24px!important;margin-top:16px!important;box-shadow:0 16px 42px #0006!important}
+.balance strong{font-size:clamp(27px,5vw,36px)!important;color:#f2f4f5!important}
+.balance span,.muted,label{color:var(--muted)!important}
+.game-title{font-size:22px!important;font-weight:850!important;letter-spacing:-.04em}
+input{background:#090c0f!important;border:1px solid #343e46!important;border-radius:11px!important;color:#f4f6f7!important;padding:14px!important}
+input:focus{outline:2px solid #aeb8bf!important;outline-offset:2px}
+button{background:#edf0f2!important;color:#090b0d!important;border-radius:11px!important;padding:15px!important;font-weight:850!important;letter-spacing:.04em}
+button:hover{background:#cbd2d8!important}
+button:disabled{opacity:.5}
+.result{background:#090d10!important;border:1px solid #303940!important;border-radius:12px!important;color:#e8ecef!important}
+.item{border-color:#293139!important;color:#e8ecef!important}
+.win{color:#b7efc5!important}.lose{color:#ff9a9a!important}
+.notice{color:#c3ccd2!important;background:#171d22!important;border:1px solid #303940!important;border-radius:12px!important;padding:13px!important}
 </style>
 </head>
 <body>
