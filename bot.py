@@ -175,7 +175,15 @@ def _wallet_balance_for_user(user_id: int) -> str:
 
 def _history_for_user(user_id: int, limit: int = 15):
     with SessionLocal() as db:
-        return history(db, user_id, limit)
+        return [
+            {
+                "sender_id": tx.sender_id,
+                "kind": tx.kind,
+                "amount_units": tx.amount_units,
+                "operation_id": tx.operation_id,
+            }
+            for tx in history(db, user_id, limit)
+        ]
 
 
 def _account_for_user(user_id: int):
@@ -411,7 +419,7 @@ async def cancel_handler(message: Message, state: FSMContext):
 @dp.message(F.text == WALLET)
 async def wallet_handler(message: Message):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
 
         current_balance = await asyncio.to_thread(_wallet_balance_for_user, message.from_user.id)
 
@@ -442,7 +450,7 @@ async def wallet_handler(message: Message):
 @dp.message(F.text == GT_BALANCE)
 async def gt_balance_handler(message: Message):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
         amount = await asyncio.to_thread(_gt_balance_for_user, message.from_user.id)
         await send_section(
             message,
@@ -472,7 +480,7 @@ async def gt_balance_handler(message: Message):
 @dp.message(F.text == TRANSFER)
 async def transfer_start(message: Message, state: FSMContext):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
     except ValueError as error:
         await message.answer(str(error))
         return
@@ -632,7 +640,7 @@ async def transfer_confirm(message: Message, state: FSMContext):
                 operation_id,
                 ("<b>Получен перевод TOKENS</b>\n\n"
                  f"Отправитель: <code>{message.from_user.id}</code>\n"
-                 f"Сумма: <b>{fmt(transaction.amount_units)} TKS</b>\n"
+                 f"Сумма: <b>{fmt(amount_units)} TKS</b>\n"
                  f"Операция: <code>{html.escape(str(operation_id))}</code>"),
             )
         except Exception:
@@ -652,7 +660,7 @@ async def transfer_confirm(message: Message, state: FSMContext):
 @dp.message(F.text == HISTORY)
 async def history_handler(message: Message):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
 
         transactions = await asyncio.to_thread(_history_for_user, message.from_user.id, 15)
 
@@ -675,13 +683,13 @@ async def history_handler(message: Message):
         lines = ["<b>Последние операции:</b>\n"]
 
         for tx in transactions:
-            outgoing = tx.sender_id == message.from_user.id
+            outgoing = tx["sender_id"] == message.from_user.id
 
-            if tx.kind == "deposit":
+            if tx["kind"] == "deposit":
                 icon = ""
                 label = "Пополнение"
                 sign = "+"
-            elif tx.kind == "withdraw":
+            elif tx["kind"] == "withdraw":
                 icon = ""
                 label = "Списание"
                 sign = "−"
@@ -696,8 +704,8 @@ async def history_handler(message: Message):
 
             lines.append(
                 f"{icon} <b>{label}</b>\n"
-                f"{sign}{fmt(tx.amount_units)} TKS\n"
-                f"<code>{tx.operation_id}</code>"
+                f"{sign}{fmt(tx["amount_units"])} TKS\n"
+                f"<code>{tx["operation_id"]}</code>"
             )
 
         await message.answer(
@@ -718,13 +726,13 @@ async def history_handler(message: Message):
 @dp.message(F.text == ACCOUNT)
 async def account_handler(message: Message):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
 
         user = await asyncio.to_thread(_account_for_user, message.from_user.id)
 
         username = (
             f"@{html.escape(user['username'])}"
-            if user.username
+            if user["username"]
             else "Не указан"
         )
 
