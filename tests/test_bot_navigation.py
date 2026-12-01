@@ -62,6 +62,12 @@ class BotNavigationTests(unittest.TestCase):
         self.assertIn(bot.SUPPORT, labels)
         self.assertNotIn(bot.SHOP, labels)
 
+    def test_admin_wallet_adjustment_handlers_keep_orm_transaction_fields(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        admin_source = source.split('@dp.message(Command("credit"))', 1)[1].split("# TOKENS SHOP", 1)[0]
+        self.assertIn("fmt(tx.amount_units)", admin_source)
+        self.assertNotIn('tx["amount_units"]', admin_source)
+
     def test_support_ticket_flow_and_admin_reply_are_registered(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
         self.assertIn("class SupportFlow(StatesGroup)", source)
