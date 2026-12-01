@@ -5,6 +5,7 @@
 
 import asyncio
 import html
+from functools import lru_cache
 import logging
 import secrets
 import time
@@ -217,6 +218,11 @@ def _recipient_name(user_id: int):
         return recipient.first_name if recipient else "TOKENS USER"
 
 
+@lru_cache(maxsize=32)
+def _section_image_bytes(section: str, title: str, subtitle: str, detail: str = b""):
+    return create_section_image(section, title, subtitle, detail).getvalue()
+
+
 # --------------------------------------------------
 # IMAGE HELPERS
 # --------------------------------------------------
@@ -233,10 +239,10 @@ async def send_section(
     text = caption or f"<b>{html.escape(title)}</b>\n\n{html.escape(subtitle)}"
     try:
         image = await asyncio.to_thread(
-            create_section_image, section, title, subtitle, detail
+            _section_image_bytes, section, title, subtitle, detail
         )
         await message.answer_photo(
-            BufferedInputFile(image.getvalue(), filename="tokens-section.png"),
+            BufferedInputFile(image, filename="tokens-section.png"),
             caption=text,
             reply_markup=main_keyboard(),
             parse_mode="HTML",
@@ -298,14 +304,14 @@ async def show_home(message: Message, greeting=True):
     if greeting:
         try:
             cover = await asyncio.to_thread(
-                create_section_image,
+                _section_image_bytes,
                 "TOKENS · ЛИЧНЫЙ КАБИНЕТ",
                 "ВАШ TOKENS",
                 "АККАУНТ · БАЛАНС · ИСТОРИЯ",
                 "ОДИН ПРОСТОЙ ИНТЕРФЕЙС",
             )
             await message.answer_photo(
-                BufferedInputFile(cover.getvalue(), filename="tokens-welcome.png"),
+                BufferedInputFile(cover, filename="tokens-welcome.png"),
                 caption=caption,
                 reply_markup=main_keyboard(),
                 parse_mode="HTML",
