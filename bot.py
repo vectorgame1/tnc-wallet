@@ -219,7 +219,7 @@ def _recipient_name(user_id: int):
 
 
 @lru_cache(maxsize=32)
-def _section_image_bytes(section: str, title: str, subtitle: str, detail: str = b""):
+def _section_image_bytes(section: str, title: str, subtitle: str, detail: str = ""):
     return create_section_image(section, title, subtitle, detail).getvalue()
 
 
