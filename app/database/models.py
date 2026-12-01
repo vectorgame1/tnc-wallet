@@ -63,3 +63,26 @@ class DailyCaseClaim(Base):
     claim_day: Mapped[str] = mapped_column(String(10), index=True)
     car_id: Mapped[int] = mapped_column(ForeignKey("tokens_car_catalog.id"))
     created_at: Mapped[int] = mapped_column(Integer, default=ts)
+
+
+class MarketListing(Base):
+    __tablename__ = "tokens_market_listings"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    seller_id: Mapped[int] = mapped_column(ForeignKey("users.telegram_id"), index=True)
+    item_id: Mapped[int] = mapped_column(ForeignKey("tokens_collection_items.id"), unique=True, index=True)
+    note: Mapped[str] = mapped_column(String(240), default="")
+    status: Mapped[str] = mapped_column(String(16), default="active", index=True)
+    created_at: Mapped[int] = mapped_column(Integer, default=ts)
+    item: Mapped["CollectionItem"] = relationship()
+
+class MarketOffer(Base):
+    __tablename__ = "tokens_market_offers"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    listing_id: Mapped[int] = mapped_column(ForeignKey("tokens_market_listings.id"), index=True)
+    proposer_id: Mapped[int] = mapped_column(ForeignKey("users.telegram_id"), index=True)
+    offered_item_id: Mapped[int] = mapped_column(ForeignKey("tokens_collection_items.id"), index=True)
+    message: Mapped[str] = mapped_column(String(240), default="")
+    status: Mapped[str] = mapped_column(String(16), default="pending", index=True)
+    created_at: Mapped[int] = mapped_column(Integer, default=ts)
+    listing: Mapped["MarketListing"] = relationship()
+    offered_item: Mapped["CollectionItem"] = relationship()
