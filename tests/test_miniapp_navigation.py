@@ -97,7 +97,8 @@ class MiniAppNavigationTests(unittest.TestCase):
     def test_bot_uses_compact_reply_menu_and_secondary_destinations(self):
         bot_source = (Path(__file__).resolve().parents[1] / "bot.py").read_text(encoding="utf-8-sig")
         for label in ("Кошелёк TKS", "Перевести TKS", "История операций", "Мой аккаунт",
-                      "Баланс Game Tokens", "Магазин TOKENS", "Реферальная ссылка", "Открыть приложение"):
+                      "Баланс Game Tokens", "Магазин TOKENS", "Реферальная ссылка",
+                      "Открыть TOKENS", "Мини-игры", "Поддержка"):
             self.assertIn(label, bot_source)
         self.assertIn("def main_keyboard():", bot_source)
         self.assertIn("WebAppInfo(url=webapp_url)", bot_source)
@@ -111,6 +112,8 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn('F.text == MORE', bot_source)
         self.assertIn('KeyboardButton(text=MORE)', bot_source)
         self.assertIn('ReplyKeyboardMarkup(', bot_source)
+        self.assertIn('async def support_ticket_handler', bot_source)
+        self.assertIn('message.answer_dice(emoji=emoji)', bot_source)
 
 
 if __name__ == "__main__":
