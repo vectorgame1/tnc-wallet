@@ -124,6 +124,23 @@ input::placeholder,textarea::placeholder{color:#737b83!important}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#aeb7bf!important}
 @media(prefers-reduced-motion:no-preference){.card,.btn,.nav button{transition:background .18s,border-color .18s,color .18s,transform .18s}}
 
+
+/* NEW YEAR SEASON — TOKENS winter celebration */
+:root{--ny-gold:#f4d58a;--ny-ice:#dff6ff;--ny-red:#ef6c76;--ny-green:#83d7b1}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.32;background-image:radial-gradient(2px 2px at 17% 22%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 73% 13%,#dff6ff 50%,transparent 60%),radial-gradient(2px 2px at 88% 66%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 43% 82%,#f4d58a 50%,transparent 60%);background-size:240px 240px;animation:ny-drift 18s linear infinite}
+@keyframes ny-drift{to{background-position:0 240px,0 240px,0 240px,0 240px}}
+.ny-banner{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:clamp(20px,3vw,30px);margin:0 0 17px;border:1px solid #c69a4b55;border-radius:19px;background:radial-gradient(circle at 88% 12%,#f4d58a35,transparent 28%),linear-gradient(115deg,#15120d 0%,#202019 52%,#10241d 100%);box-shadow:0 14px 50px #0005}
+.ny-banner:before,.ny-banner:after{content:"✦";position:absolute;color:#f4d58a88;pointer-events:none}
+.ny-banner:before{font-size:74px;right:21%;top:-24px;animation:ny-glow 3s ease-in-out infinite}
+.ny-banner:after{font-size:30px;right:8%;bottom:10px}
+@keyframes ny-glow{50%{opacity:.35;transform:rotate(35deg) scale(.85)}}
+.ny-copy{position:relative;z-index:1}.ny-kicker{font-size:9px;letter-spacing:.24em;font-weight:950;color:var(--ny-gold)}.ny-title{font-family:Georgia,serif;font-size:clamp(27px,4vw,43px);line-height:1.02;letter-spacing:-.045em;margin:9px 0;color:#fff7e6}.ny-title span{color:var(--ny-gold)}.ny-copy p{font-size:11px;color:#d3d1c7;margin:0;max-width:520px}.ny-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ny-actions .btn{border-color:#f4d58a66}.ny-actions .btn.gold{background:linear-gradient(110deg,#f6dfaa,#c99745)!important;color:#17120a!important;border:0!important;box-shadow:0 5px 22px #d8ad5b35!important}
+.ny-countdown{position:relative;z-index:1;min-width:132px;padding:14px;border:1px solid #f4d58a55;border-radius:15px;background:#080a0c88;text-align:center;backdrop-filter:blur(8px)}.ny-countdown small{display:block;color:#d9c89f;font-size:8px;letter-spacing:.15em}.ny-countdown strong{display:block;font-family:Georgia,serif;color:#fff1c9;font-size:29px;letter-spacing:.04em;margin-top:4px}.ny-countdown span{font-size:9px;color:#c5c1b6}
+.ny-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 19px}.ny-event{position:relative;overflow:hidden;padding:17px;border:1px solid #b9914b44;border-radius:15px;background:linear-gradient(145deg,#17191a,#101315 72%);min-height:132px}.ny-event:after{content:attr(data-spark);position:absolute;right:12px;top:7px;font-size:34px;color:#f4d58a55}.ny-event b{display:block;font-size:12px;color:#f4e4bd;margin:8px 0 4px}.ny-event p{font-size:10px;line-height:1.5;color:#aeb4b4;margin:0}.ny-event .ny-tag{font-size:8px;letter-spacing:.16em;color:#8bd9b6;font-weight:900}
+.ny-season-label{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#e6cc91;font-size:9px;font-weight:900;letter-spacing:.18em}.ny-season-label:before{content:"";width:22px;height:1px;background:#c89e54}
+@media(max-width:650px){.ny-banner{grid-template-columns:1fr;gap:13px;padding:19px}.ny-countdown{display:flex;align-items:center;justify-content:space-between;text-align:left;min-width:0}.ny-countdown strong{font-size:23px}.ny-event-grid{grid-template-columns:1fr}.ny-event{min-height:0}.ny-banner:before{right:10%;font-size:60px}}
+@media(prefers-reduced-motion:reduce){body:before,.ny-banner:before{animation:none!important}}
+
 </style>
 </head>
 <body data-page="home">
@@ -152,6 +169,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="notice authbanner" id="auth-banner" hidden></div>
 
 <section class="page active" id="page-home">
+
+  <section class="ny-banner" aria-label="Новогодний сезон TOKENS">
+    <div class="ny-copy">
+      <div class="ny-kicker">✦ TOKENS WINTER SEASON 2026 ✦</div>
+      <h2 class="ny-title">Время сиять.<br><span>Новый год близко.</span></h2>
+      <p>Зимнее оформление, праздничные задания и сезон достижений — присоединяйся к новогоднему событию TOKENS.</p>
+      <div class="ny-actions"><button class="btn gold" data-go="rewards">Открыть достижения</button><button class="btn" data-go="profile">Мой аккаунт</button></div>
+    </div>
+    <div class="ny-countdown"><div><small>ДО НОВОГО ГОДА</small><strong id="ny-countdown">--:--:--</strong><span id="ny-countdown-date">31 декабря 2026</span></div></div>
+  </section>
+  <div class="ny-season-label">ПРАЗДНИЧНЫЙ СЕЗОН / TOKENS</div>
+  <section class="ny-event-grid" aria-label="Новогодние активности">
+    <article class="ny-event" data-spark="❄"><span class="ny-tag">01 / DAILY</span><b>Зимние задания</b><p>Заглядывай каждый день за новыми заданиями и прокачивай свой XP.</p></article>
+    <article class="ny-event" data-spark="✧"><span class="ny-tag">02 / COLLECTION</span><b>Коллекция достижений</b><p>Собирай сезонные отметки активности в профиле TOKENS.</p></article>
+    <article class="ny-event" data-spark="🎁"><span class="ny-tag">03 / COMMUNITY</span><b>Праздник сообщества</b><p>Следи за официальными новостями TOKENS — условия событий публикуются отдельно.</p></article>
+  </section>
   <div class="home-masthead">
     <div class="home-masthead-copy">
       <span class="masthead-label">TOKENS / PRIVATE ACCOUNT</span>
@@ -252,6 +285,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <script>
 'use strict';
 (()=>{
+
+function updateNewYearCountdown(){
+ const node=document.getElementById('ny-countdown');if(!node)return;
+ const target=new Date('2027-01-01T00:00:00');
+ const diff=Math.max(0,target.getTime()-Date.now());
+ const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
+ node.textContent=days+'д '+String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');
+}
+updateNewYearCountdown();setInterval(updateNewYearCountdown,1000);
+
 const $=id=>document.getElementById(id);const tg=window.Telegram?.WebApp||null;let initData=tg?.initData||'';let profile=null;let transactions=[];let filter='all';let toastTimer;
 const titles={home:'Добро пожаловать',wallet:'Мой кошелёк',transfer:'Перевод TOKENS',history:'История операций',shop:'Пополнение TOKENS',games:'TOKENS Games',rewards:'Прогресс и достижения',profile:'Мой профиль',admin:'Администрирование'};
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3400)}
