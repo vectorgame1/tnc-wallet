@@ -73,7 +73,7 @@ class BotNavigationTests(unittest.TestCase):
     def test_telegram_animation_games_are_free_and_have_no_currency_prizes(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
         self.assertIn('message.answer_dice(emoji=emoji)', source)
-        self.assertIn("без ставок, платежей", source)
+        self.assertIn("Никаких ставок, платежей", source)
         for emoji in ("🎲", "🎯", "🏀", "⚽", "🎳"):
             self.assertIn(emoji, source)
 
