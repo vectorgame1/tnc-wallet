@@ -47,7 +47,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
 )
-logger = logging.getLogger("tnc.bot")
+logger = logging.getLogger("tokens.bot")
 
 dp = Dispatcher(storage=MemoryStorage())
 
@@ -962,11 +962,13 @@ def award_social_xp(user_id: int) -> int:
 async def social_games_help(message: Message):
     await message.answer(
         "<b>TOKENS · SOCIAL GAMES</b>\n\n"
-        "/roulette — бесплатная рулетка 0–36\n"
-        "/dice — бросок кубика\n"
-        "/coin — орёл или решка\n\n"
-        "Игры доступны в личке и группах. Это развлекательные раунды без ставок и денежных призов. "
-        "За активность можно получить до 5 XP в день.",
+        "/dice — кубик 🎲\n"
+        "/dart — дартс 🎯\n"
+        "/basketball — баскетбол 🏀\n"
+        "/football — футбол ⚽\n"
+        "/bowling — боулинг 🎳\n\n"
+        "Это анимации Telegram без ставок и списаний TKS/GT. "
+        "Доступны в личных чатах и группах.",
         parse_mode="HTML",
     )
 
@@ -1017,7 +1019,7 @@ async def show_games(message: Message):
     await message.answer(
         "<b>TOKENS · МИНИ-ИГРЫ</b>\n\n"
         "Это короткие развлекательные анимации Telegram. Никаких ставок, платежей, "
-        "списаний TKS/GT или денежных и иных призов нет.\n\n"
+        "списаний TKS/GT или денежных призов нет. Анимации не влияют на баланс.\n\n"
         "Выбери анимацию:",
         reply_markup=ReplyKeyboardMarkup(
             keyboard=[
@@ -1043,7 +1045,6 @@ async def send_fun_animation(message: Message, emoji: str, label: str):
 
 
 @dp.message(F.text == "🎲 Кубик")
-@dp.message(Command("dice"))
 async def fun_dice_handler(message: Message):
     await send_fun_animation(message, "🎲", "Кубик")
 
