@@ -5,17 +5,17 @@ import bot
 
 
 class BotNavigationTests(unittest.TestCase):
-    def test_main_keyboard_is_compact_with_mini_app_and_more(self):
-        with patch.object(bot.settings, "WEBAPP_URL", "https://example.test/app/"):
+    def test_main_keyboard_is_compact_with_autoria_mini_app(self):
+        with patch.object(bot.settings, "WEBAPP_URL", "https://example.test"):
             keyboard = bot.main_keyboard()
 
         labels = [button.text for row in keyboard.keyboard for button in row]
-        self.assertEqual(len(labels), 8)
-        self.assertTrue({bot.WALLET, bot.TRANSFER, bot.MINI_APP, bot.HISTORY, bot.ACCOUNT, bot.GAMES, bot.SUPPORT, bot.MORE}.issubset(set(labels)))
-        self.assertNotIn(bot.SHOP, labels)
+        self.assertEqual(len(labels), 7)
+        self.assertTrue({"🚗 AUTORIA · Гараж и маркет", "🚗 Мой гараж", "📚 Мой альбом",
+                         "🎁 Бесплатный кейс", "👤 Профиль", bot.SUPPORT, "Помощь"}.issubset(set(labels)))
         mini_app = next(button for row in keyboard.keyboard for button in row if button.text == bot.MINI_APP)
         self.assertIsNotNone(mini_app.web_app)
-        self.assertEqual(mini_app.web_app.url, "https://example.test/app/")
+        self.assertEqual(mini_app.web_app.url, "https://example.test/app/garage/")
         self.assertEqual(keyboard.is_persistent, True)
 
     def test_mini_app_remains_reachable_when_url_is_not_configured(self):
@@ -25,10 +25,10 @@ class BotNavigationTests(unittest.TestCase):
         mini_app = next(button for row in keyboard.keyboard for button in row if button.text == bot.MINI_APP)
         self.assertIsNone(mini_app.web_app)
         labels = {button.text for row in keyboard.keyboard for button in row}
-        self.assertIn(bot.WALLET, labels)
-        self.assertIn(bot.TRANSFER, labels)
-        self.assertIn(bot.MORE, labels)
-        self.assertIn(bot.HISTORY, labels)
+        self.assertIn("🚗 Мой гараж", labels)
+        self.assertIn("📚 Мой альбом", labels)
+        self.assertIn("🎁 Бесплатный кейс", labels)
+        self.assertIn("👤 Профиль", labels)
 
     def test_secondary_menu_is_reply_keyboard_and_contains_less_used_actions(self):
         keyboard = bot.more_keyboard()
@@ -55,18 +55,19 @@ class BotNavigationTests(unittest.TestCase):
         self.assertIn("asyncio.to_thread", section_source)
         self.assertIn("asyncio.to_thread", receipt_source)
 
-    def test_main_menu_exposes_support_and_free_animation_games(self):
+    def test_main_menu_exposes_autoria_shortcuts_and_support(self):
         keyboard = bot.main_keyboard()
         labels = {button.text for row in keyboard.keyboard for button in row}
-        self.assertIn(bot.GAMES, labels)
+        self.assertIn("🚗 AUTORIA · Гараж и маркет", labels)
+        self.assertIn("🎁 Бесплатный кейс", labels)
         self.assertIn(bot.SUPPORT, labels)
         self.assertNotIn(bot.SHOP, labels)
 
-    def test_welcome_screen_uses_winter_edition_branding(self):
+    def test_welcome_screen_uses_autoria_branding(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
-        self.assertIn("Зимний выпуск TOKENS", source)
-        self.assertIn("TOKENS · WINTER EDITION", source)
-        self.assertIn("АККАУНТ · БАЛАНС · ПЕРЕВОДЫ", source)
+        self.assertIn("AUTORIA — мир автомобильных коллекций.", source)
+        self.assertIn("ТВОЙ АВТОМОБИЛЬНЫЙ МИР", source)
+        self.assertIn("бесплатный ежедневный кейс", source)
 
     def test_admin_wallet_adjustment_handlers_keep_orm_transaction_fields(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
