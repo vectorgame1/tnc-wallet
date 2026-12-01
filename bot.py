@@ -305,10 +305,10 @@ async def show_home(message: Message, greeting=True):
         try:
             cover = await asyncio.to_thread(
                 _section_image_bytes,
-                "TOKENS · ЛИЧНЫЙ КАБИНЕТ",
+                "TOKENS · WINTER EDITION",
                 "ВАШ TOKENS",
-                "АККАУНТ · БАЛАНС · ИСТОРИЯ",
-                "ОДИН ПРОСТОЙ ИНТЕРФЕЙС",
+                "АККАУНТ · БАЛАНС · ПЕРЕВОДЫ",
+                "ЛИЧНОЕ ПРОСТРАНСТВО TOKENS",
             )
             await message.answer_photo(
                 BufferedInputFile(cover, filename="tokens-welcome.png"),
