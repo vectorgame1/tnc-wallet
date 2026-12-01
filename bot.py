@@ -855,7 +855,7 @@ async def history_handler(message: Message):
 
             lines.append(
                 f"{icon} <b>{label}</b>\n"
-                f"{sign}{fmt(tx["amount_units"])} TKS\n"
+                f"{sign}{fmt(tx['amount_units'])} TKS\n"
                 f"<code>{tx["operation_id"]}</code>"
             )
 
@@ -1157,7 +1157,7 @@ async def admin_credit(message: Message):
         await message.answer(
             " Пополнение выполнено.\n"
             f"Получатель: <code>{target_id}</code>\n"
-            f"Сумма: <b>{fmt(tx["amount_units"])} TKS</b>",
+            f"Сумма: <b>{fmt(tx.amount_units)} TKS</b>",
             parse_mode="HTML",
             reply_markup=main_keyboard(),
         )
@@ -1210,7 +1210,7 @@ async def admin_debit(message: Message):
         await message.answer(
             " Списание выполнено.\n"
             f"Пользователь: <code>{target_id}</code>\n"
-            f"Сумма: <b>{fmt(tx["amount_units"])} TKS</b>",
+            f"Сумма: <b>{fmt(tx.amount_units)} TKS</b>",
             parse_mode="HTML",
             reply_markup=main_keyboard(),
         )
