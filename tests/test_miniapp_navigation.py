@@ -28,8 +28,8 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn('id="page-season"', self.html)
         self.assertIn('data-page="season"', self.html)
         self.assertIn('id="season-countdown"', self.html)
-        self.assertIn('aria-label="Обратный отсчёт до Нового года"', self.html)
-        self.assertIn("Winter quests", self.html)
+        self.assertIn('aria-label="Обратный отсчёт до 1 января 2027"', self.html)
+        self.assertIn("Сезонные задания", self.html)
 
     def test_transfer_form_has_client_side_safety_checks(self):
         self.assertIn("Нельзя отправить TOKENS самому себе.", self.html)
