@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#173b32">
+<meta name="theme-color" content="#080c12">
 <meta name="description" content="TOKENS — единое пространство цифровой экосистемы">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>TOKENS — Your Account</title>
+<title>TOKENS — Winter Edition</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 
@@ -317,6 +317,405 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .nav button,.btn,.card{transition:none!important}
 }
 
+
+/* TOKENS WINTER EDITION — seasonal visual layer, interaction-safe and reduced-motion aware */
+:root{
+ --tokens-night:#080c12;--tokens-panel:#111820;--tokens-panel-raised:#17212a;
+ --tokens-gold:#e3c78c;--tokens-gold-bright:#f2dfb3;--tokens-ice:#a9c8dc;
+ --tokens-snow:#e8f0f5;--tokens-border:#2c3943;
+}
+body:not([data-page="games"]){background:var(--tokens-night)!important}
+body:not([data-page="games"]){background:
+ radial-gradient(ellipse at 82% 0%,#20344845 0,transparent 34rem),
+ radial-gradient(ellipse at 4% 92%,#6d54251b 0,transparent 30rem),
+ var(--tokens-night)!important}
+body:not([data-page="games"])::before{
+ content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.24;
+ background-image:
+ radial-gradient(2px 2px at 18px 32px,#f5f8ff 55%,transparent 70%),
+ radial-gradient(1.5px 1.5px at 92px 118px,#c8d9e6 55%,transparent 70%),
+ radial-gradient(1px 1px at 164px 72px,#fff 55%,transparent 70%),
+ radial-gradient(2px 2px at 236px 176px,#dce8f0 55%,transparent 70%);
+ background-size:280px 220px;
+ animation:tokens-snow-drift 24s linear infinite;
+}
+@keyframes tokens-snow-drift{to{background-position:0 220px}}
+body:not([data-page="games"]) .shell,
+body:not([data-page="games"]) main{background:transparent!important}
+body:not([data-page="games"]) .sidebar{
+ background:linear-gradient(180deg,#111a22f5,#090e14f8)!important;
+ border-right:1px solid #33414b!important;
+}
+body:not([data-page="games"]) .brandmark{
+ background:linear-gradient(145deg,#f1dfb5,#b38b4e)!important;
+ color:#15130e!important;box-shadow:0 8px 26px #d8b97830!important;
+}
+body:not([data-page="games"]) .brandmark::after{
+ content:"✧";position:absolute;margin: -34px 0 0 34px;font-size:12px;color:#dceaf3;
+}
+body:not([data-page="games"]) .brandname{color:#f4f0e7!important}
+body:not([data-page="games"]) .brandtag{color:#aab9c3!important}
+body:not([data-page="games"]) .nav button.active{
+ background:linear-gradient(110deg,#e9d6a9,#b68d50)!important;
+ color:#17140d!important;border-color:#e8d5a8!important;
+ box-shadow:0 8px 24px #d6b46b20!important;
+}
+body:not([data-page="games"]) .nav button:hover:not(.active){background:#dceaf20d!important;color:#f4e8c9!important}
+body:not([data-page="games"]) .topbar{position:relative}
+body:not([data-page="games"]) .topbar::after{
+ content:"✦  WINTER EDITION 2026  ·  SEASON OF LIGHT";
+ position:absolute;right:0;bottom:-13px;color:#9db9cc;
+ font-size:8px;font-weight:800;letter-spacing:.17em;
+}
+body:not([data-page="games"]) .topbar .eyebrow,
+body:not([data-page="games"]) .pageintro .eyebrow{color:var(--tokens-gold)!important}
+body:not([data-page="games"]) .topbar h1{color:#f3f1ec!important}
+body:not([data-page="games"]) .card,
+body:not([data-page="games"]) .stat{
+ background:linear-gradient(145deg,#17212a,#10171e 78%)!important;
+ border:1px solid var(--tokens-border)!important;
+ box-shadow:0 16px 42px #0006,inset 0 1px #ffffff0a!important;
+}
+body:not([data-page="games"]) .hero,
+body:not([data-page="games"]) .home-masthead,
+body:not([data-page="games"]) .history-hero,
+body:not([data-page="games"]) .shop-masthead{
+ background:
+ radial-gradient(ellipse at 82% 14%,#b7d6e52b,transparent 35%),
+ linear-gradient(115deg,#17242d,#0b1118 70%)!important;
+ border:1px solid #56616a88!important;
+}
+body:not([data-page="games"]) .hero::before,
+body:not([data-page="games"]) .home-masthead-photo,
+body:not([data-page="games"]) .history-hero-photo,
+body:not([data-page="games"]) .shop-photo,
+body:not([data-page="games"]) .wallet-photo,
+body:not([data-page="games"]) .transfer-visual{
+ background-image:
+ radial-gradient(ellipse at 72% 24%,#b5d4e52b,transparent 38%),
+ linear-gradient(135deg,#243847,#101821 65%,#10151c)!important;
+ filter:none!important;
+}
+body:not([data-page="games"]) .home-masthead h2 span{color:var(--tokens-gold-bright)!important}
+body:not([data-page="games"]) .masthead-label,
+body:not([data-page="games"]) .hero .eyebrow,
+body:not([data-page="games"]) .history-hero .eyebrow,
+body:not([data-page="games"]) .shop-masthead .eyebrow{color:var(--tokens-gold)!important}
+body:not([data-page="games"]) .hero .muted,
+body:not([data-page="games"]) .home-masthead p,
+body:not([data-page="games"]) .history-hero p,
+body:not([data-page="games"]) .shop-masthead p{color:#c3d0d9!important}
+body:not([data-page="games"]) .btn.gold{
+ background:linear-gradient(110deg,#efdfb9,#c49c5b)!important;
+ color:#17140e!important;border-color:#e8d5a8!important;
+ box-shadow:0 8px 22px #c8a45a22!important;
+}
+body:not([data-page="games"]) .btn:not(.gold){
+ background:#1a2731!important;border-color:#40515d!important;color:#e9eef1!important;
+}
+body:not([data-page="games"]) .btn:hover{border-color:var(--tokens-gold)!important}
+body:not([data-page="games"]) .pill{background:#202d37!important;border-color:#455865!important;color:#e8d6a9!important}
+body:not([data-page="games"]) .tx,
+body:not([data-page="games"]) .online,
+body:not([data-page="games"]) .market-strip{
+ background:#121b23!important;border-color:#30414c!important;
+}
+body:not([data-page="games"]) .txicon,
+body:not([data-page="games"]) .photo,
+body:not([data-page="games"]) .coin-badge{
+ background:#263744!important;color:#e7d3a3!important;border-color:#536675!important;
+}
+body:not([data-page="games"]) .field input,
+body:not([data-page="games"]) .field select,
+body:not([data-page="games"]) .field textarea,
+body:not([data-page="games"]) .search{
+ background:#0b1219!important;border-color:#344651!important;color:#f1f3f4!important;
+}
+body:not([data-page="games"]) .field label{color:#c5b58f!important}
+body:not([data-page="games"]) .notice{background:#1b2022!important;border-color:#685638!important;color:#e8ddc4!important}
+body:not([data-page="games"]) .mobilebar{
+ background:#080e14f5!important;border-top:1px solid #485866!important;
+ backdrop-filter:blur(22px);
+}
+body:not([data-page="games"]) .mobilebar button.active,
+body:not([data-page="games"]) .mobilebar button.active span{color:var(--tokens-gold-bright)!important}
+body:not([data-page="games"]) .toast{background:#e8d6aa!important;color:#17140d!important;border-color:#e8d6aa!important}
+@media(max-width:650px){
+ body:not([data-page="games"]) .topbar::after{font-size:7px;bottom:-12px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:not([data-page="games"])::before{animation:none!important}
+}
+
+
+/* Winter finish — compact chrome, progress and achievement details */
+body:not([data-page="games"]) .iconbtn{
+ background:linear-gradient(145deg,#1b2933,#10171e)!important;
+ border-color:#40515c!important;color:#d8c59d!important;
+ box-shadow:inset 0 1px #ffffff0c,0 5px 16px #0004;
+}
+body:not([data-page="games"]) .iconbtn:hover{
+ border-color:#d9bd82!important;color:#f5e5c1!important;
+ background:linear-gradient(145deg,#263945,#15212a)!important;
+}
+body:not([data-page="games"]) .avatar{
+ background:linear-gradient(145deg,#f0dfb8,#a98249)!important;
+ color:#17140e!important;border:1px solid #f3e2bc!important;
+ box-shadow:0 0 0 4px #e3c78c12,0 8px 22px #0005;
+}
+body:not([data-page="games"]) .progress-grid .card,
+body:not([data-page="games"]) .achievement-card{
+ background:linear-gradient(145deg,#182630,#10171e)!important;
+ border-color:#45535c!important;
+}
+body:not([data-page="games"]) .progress-grid .balance,
+body:not([data-page="games"]) .achievement-card .value{
+ color:#f0d9a7!important;
+}
+body:not([data-page="games"]) .progress-grid progress,
+body:not([data-page="games"]) .progress-grid .progress,
+body:not([data-page="games"]) .achievement-card progress{
+ accent-color:#d7b878;
+}
+body:not([data-page="games"]) .ny-banner{
+ background:
+  radial-gradient(ellipse at 78% 16%,#b8d7e52b,transparent 38%),
+  linear-gradient(118deg,#1c303b,#101821 68%,#12171d)!important;
+ border:1px solid #52636c!important;
+ box-shadow:0 22px 58px #0006,inset 0 1px #ffffff12!important;
+}
+body:not([data-page="games"]) .ny-kicker{color:#e3c78c!important}
+body:not([data-page="games"]) .ny-title{color:#f3f1eb!important}
+body:not([data-page="games"]) .ny-title span{color:#e8d4a8!important}
+body:not([data-page="games"]) .ny-banner p{color:#c1cdd4!important}
+body:not([data-page="games"]) .ny-banner .btn:not(.gold){background:#1c2b35!important}
+body:not([data-page="games"]) .ny-season-label{color:#b7cfdd!important}
+
+/* Winter account polish — secondary screens, forms and compact layouts */
+body:not([data-page="games"]){color-scheme:dark}
+body:not([data-page="games"]) .pageintro{border-color:#2b3943}
+body:not([data-page="games"]) .pageintro h2,
+body:not([data-page="games"]) .sectionhead h2,
+body:not([data-page="games"]) .card h2,
+body:not([data-page="games"]) .card h3{color:#f0eee8}
+body:not([data-page="games"]) .pageintro p,
+body:not([data-page="games"]) .card p,
+body:not([data-page="games"]) .muted{color:#aebbc4}
+body:not([data-page="games"]) .info,
+body:not([data-page="games"]) .settingsrow{border-color:#2a3740;color:#e6e9e9}
+body:not([data-page="games"]) .info strong{color:#f0eee8}
+body:not([data-page="games"]) .positive{color:#83d1b1}
+body:not([data-page="games"]) .negative{color:#ee898d}
+body:not([data-page="games"]) .table-wrap{border:1px solid #2c3943;border-radius:13px;background:#101820;overflow-x:auto}
+body:not([data-page="games"]) table{color:#e9edef}
+body:not([data-page="games"]) th{color:#a9bdca;border-color:#34434d;background:#15212a}
+body:not([data-page="games"]) td{border-color:#293740;color:#dce3e7}
+body:not([data-page="games"]) .segmented{background:#0d151c;border-color:#33434e}
+body:not([data-page="games"]) .segmented button{color:#aebbc4}
+body:not([data-page="games"]) .segmented button.active{background:#293945;color:#f1dfb6;box-shadow:inset 0 0 0 1px #65717a}
+body:not([data-page="games"]) .linkbtn{color:#e5cf9e}
+body:not([data-page="games"]) .empty{color:#a9b7c0}
+body:not([data-page="games"]) .profilehero .photo{background:linear-gradient(145deg,#e8d7b1,#9d7844);color:#15130e;border:1px solid #f1dfb5}
+body:not([data-page="games"]) .profilehero h3{color:#f5f0e7}
+body:not([data-page="games"]) .profilehero p{color:#aebbc4}
+body:not([data-page="games"]) .season-feature{
+ background:radial-gradient(ellipse at 78% 20%,#b9d8e52a,transparent 36%),
+ linear-gradient(120deg,#172832,#0c131a 72%)!important;
+ border:1px solid #465762!important;border-radius:18px;color:#f2f1ec!important;
+ box-shadow:0 18px 44px #0005,inset 0 1px #ffffff0c;
+}
+body:not([data-page="games"]) .season-feature h3{color:#f2eee5}
+body:not([data-page="games"]) .season-feature p{color:#bfccd4}
+body:not([data-page="games"]) .season-kicker,
+body:not([data-page="games"]) .season-countdown span{color:#e3c78c}
+body:not([data-page="games"]) .season-countdown strong{color:#f4e6c6}
+body:not([data-page="games"]) .season-art{
+ background:radial-gradient(circle at 50% 42%,#d6e7ef24,transparent 48%),
+ linear-gradient(145deg,#263b49,#111a22)!important;
+ border-left:1px solid #ffffff18;
+}
+body:not([data-page="games"]) .season-art b{color:#e4d0a6;text-shadow:0 8px 36px #d9c18a30}
+body:not([data-page="games"]) .season-art i,
+body:not([data-page="games"]) .season-art span{color:#c4dbe8}
+body:not([data-page="games"]) .season-card{background:linear-gradient(145deg,#17222b,#10171e)!important}
+body:not([data-page="games"]) .season-card h3{color:#f1eee7}
+body:not([data-page="games"]) .season-card p{color:#aebbc4}
+body:not([data-page="games"]) .season-icon{color:#e4ce9e}
+body:not([data-page="games"]) .season-tag,
+body:not([data-page="games"]) .season-note{color:#b9cbd6}
+body:not([data-page="games"]) .season-notice{background:#18232b!important;color:#e6ddc8!important}
+body:not([data-page="games"]) .mobile-more{
+ background:linear-gradient(155deg,#17232c,#0b1118)!important;
+ border:1px solid #465762!important;
+ box-shadow:0 22px 60px #000a!important;
+}
+body:not([data-page="games"]) .mobile-more button{
+ background:#1b2a34!important;border:1px solid #3c4e59!important;
+ color:#e7edf0!important;border-radius:10px;
+}
+body:not([data-page="games"]) .mobile-more button:active{border-color:#e3c78c;color:#f2dfb3}
+body:not([data-page="games"]) .authbanner{background:#202b32!important;color:#e7dfcb!important}
+body:not([data-page="games"]) .field input::placeholder,
+body:not([data-page="games"]) .search::placeholder{color:#778994}
+body:not([data-page="games"]) .field input:focus,
+body:not([data-page="games"]) .field select:focus,
+body:not([data-page="games"]) .field textarea:focus,
+body:not([data-page="games"]) .search:focus{
+ border-color:#b89b67!important;box-shadow:0 0 0 3px #d9bd7b20!important;
+}
+body:not([data-page="games"]) .btn:focus-visible,
+body:not([data-page="games"]) .mobilebar button:focus-visible,
+body:not([data-page="games"]) .mobile-more button:focus-visible{
+ outline:2px solid #e3c78c!important;outline-offset:3px;
+}
+@media(max-width:650px){
+ body:not([data-page="games"]) .season-feature{grid-template-columns:1fr!important}
+ body:not([data-page="games"]) .season-art{min-height:150px;border-left:0;border-top:1px solid #ffffff18}
+ body:not([data-page="games"]) .mobile-more{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* WINTER EDITION — mobile layout hardening for account surfaces */
+@media(max-width:700px){
+ body:not([data-page="games"]) .dashboard,
+ body:not([data-page="games"]) .profilegrid,
+ body:not([data-page="games"]) .market-layout,
+ body:not([data-page="games"]) .paper-layout,
+ body:not([data-page="games"]) .wallet-layout,
+ body:not([data-page="games"]) .transfer-layout,
+ body:not([data-page="games"]) .history-hero,
+ body:not([data-page="games"]) .shop-masthead,
+ body:not([data-page="games"]) .season-feature{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body:not([data-page="games"]) .stats{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ body:not([data-page="games"]) .featuregrid,
+ body:not([data-page="games"]) .ny-event-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ body:not([data-page="games"]) .coin-lab{
+  grid-template-columns:76px minmax(0,1fr)!important;
+ }
+ body:not([data-page="games"]) .topbar h1{
+  font-size:clamp(25px,7vw,32px);
+ }
+ body:not([data-page="games"]) .topright{gap:6px}
+ body:not([data-page="games"]) .iconbtn,
+ body:not([data-page="games"]) .avatar{width:38px;height:38px}
+ body:not([data-page="games"]) .toolbar{align-items:stretch}
+ body:not([data-page="games"]) .toolbar .search{min-width:100%;flex-basis:100%}
+ body:not([data-page="games"]) .table-wrap{max-width:100%;overscroll-behavior-x:contain}
+ body:not([data-page="games"]) .ny-actions{display:flex;flex-wrap:wrap;gap:8px}
+ body:not([data-page="games"]) .ny-actions .btn{flex:1 1 145px}
+}
+@media(max-width:390px){
+ body:not([data-page="games"]) .featuregrid,
+ body:not([data-page="games"]) .ny-event-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body:not([data-page="games"]) .topbar{gap:8px}
+ body:not([data-page="games"]) .topbar h1{font-size:24px}
+ body:not([data-page="games"]) .card{padding:14px}
+ body:not([data-page="games"]) .stats{gap:8px}
+}
+
+/* WINTER EDITION — final non-game surface consistency pass */
+body:not([data-page="games"]) .hero:before,
+body:not([data-page="games"]) .home-masthead-photo,
+body:not([data-page="games"]) .coin-stage{
+  background-image:
+    radial-gradient(ellipse at 72% 24%,#9db9cc28,transparent 42%),
+    linear-gradient(145deg,#1b2a36,#101820 68%,#26313a)!important;
+}
+body:not([data-page="games"]) .home-masthead-photo{
+  min-height:260px;position:relative;overflow:hidden;
+}
+body:not([data-page="games"]) .home-masthead-photo:before{
+  content:"";position:absolute;inset:12% 10% 8% 18%;
+  border:1px solid #e3c78c55;border-radius:48% 48% 12% 12%;
+  transform:rotate(-9deg);box-shadow:0 0 0 18px #a9c8dc09,0 0 70px #a9c8dc18;
+}
+body:not([data-page="games"]) .home-masthead-photo:after{
+  content:"✧";position:absolute;inset:0;display:grid;place-items:center;
+  color:#e3c78c;font:clamp(90px,14vw,170px)/1 Georgia,serif;
+  background:linear-gradient(135deg,transparent,#dff6ff08);
+}
+body:not([data-page="games"]) .sidebar{
+  background:linear-gradient(180deg,#111a22,#080c12 82%)!important;
+  border-right-color:#2c3943!important;
+}
+body:not([data-page="games"]) .sidebottom .online{
+  background:#111b24!important;border-color:#2c3943!important;color:#dce6eb;
+}
+body:not([data-page="games"]) .nav button{color:#aebbc4}
+body:not([data-page="games"]) .nav button:hover{background:#dff6ff0c;color:#f2ead8}
+body:not([data-page="games"]) .nav button.active{
+  background:linear-gradient(110deg,#e3c78c,#b99151)!important;
+  border-color:#e3c78c!important;color:#10151a!important;
+  box-shadow:0 8px 22px #0005!important;
+}
+body:not([data-page="games"]) .brandname{color:#f3f1ec}
+body:not([data-page="games"]) .brandtag,
+body:not([data-page="games"]) .navlabel,
+body:not([data-page="games"]) .sideversion{color:#8194a1}
+body:not([data-page="games"]) .iconbtn,
+body:not([data-page="games"]) .avatar{
+  background:#17212a!important;border-color:#34434e!important;color:#f2ead8!important;
+}
+body:not([data-page="games"]) .avatar{background:linear-gradient(145deg,#e3c78c,#9a7137)!important;color:#111820!important}
+body:not([data-page="games"]) .btn{
+  background:#17212a!important;border-color:#394954!important;color:#e8edf0!important;
+}
+body:not([data-page="games"]) .btn:hover{background:#202e39!important;border-color:#a9c8dc!important;color:#fff!important}
+body:not([data-page="games"]) .btn.gold{
+  background:linear-gradient(115deg,#e8d19c,#b99151)!important;
+  border-color:#d9bd7f!important;color:#111820!important;
+}
+body:not([data-page="games"]) .field input,
+body:not([data-page="games"]) .field select,
+body:not([data-page="games"]) .field textarea,
+body:not([data-page="games"]) .search{
+  background:#0d141b!important;border-color:#34434e!important;color:#f0eee8!important;
+}
+body:not([data-page="games"]) .field label{color:#a9bac5!important}
+body:not([data-page="games"]) .field input::placeholder,
+body:not([data-page="games"]) .field textarea::placeholder,
+body:not([data-page="games"]) .search::placeholder{color:#71818d!important}
+body:not([data-page="games"]) .tx{
+  background:#111a22!important;border-color:#2c3943!important;color:#edf0ef!important;
+}
+body:not([data-page="games"]) .txicon{background:#26343d!important;color:#e3c78c!important}
+body:not([data-page="games"]) .pill{
+  background:#e3c78c18!important;border-color:#e3c78c55!important;color:#e8d19c!important;
+}
+body:not([data-page="games"]) .notice{
+  background:#a9c8dc0c!important;border-color:#a9c8dc44!important;color:#c8d8e1!important;
+}
+body:not([data-page="games"]) .segmented{
+  background:#0c131a!important;border-color:#2c3943!important;
+}
+body:not([data-page="games"]) .segmented button{color:#aebbc4}
+body:not([data-page="games"]) .segmented button.active{
+  background:#26343d!important;color:#f3e4bd!important;
+}
+body:not([data-page="games"]) .toast{
+  background:#17232c!important;border-color:#526878!important;color:#f2ead8!important;
+}
+@media(max-width:700px){
+  body:not([data-page="games"]) .sidebar{display:none}
+  body:not([data-page="games"]) main{padding-left:15px;padding-right:15px;padding-bottom:calc(100px + var(--safeB))}
+  body:not([data-page="games"]) .home-masthead{grid-template-columns:1fr}
+  body:not([data-page="games"]) .home-masthead-photo{min-height:120px}
+  body:not([data-page="games"]) .topbar{align-items:flex-start}
+  body:not([data-page="games"]) .topbar::after{font-size:6px;letter-spacing:.1em}
+  body:not([data-page="games"]) .card{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not([data-page="games"]) .home-masthead-photo:before{transition:none}
+}
+
 </style>
 </head>
 <body data-page="home">
@@ -592,7 +991,7 @@ document.querySelectorAll('.game-action').forEach(b=>b.addEventListener('click',
 $('gt-refresh')?.addEventListener('click',()=>refreshGT().catch(e=>toast(e.message)));
 $('gt-history-refresh')?.addEventListener('click',()=>refreshGTHistory().catch(e=>toast(e.message)));
 $('gt-buy')?.addEventListener('click',async()=>{const stars=Number($('gt-stars').value);if(!Number.isSafeInteger(stars)||stars<1){toast('Введите количество Stars от 1.');return}try{const d=await api('/api/games/stars/invoice',{method:'POST',body:JSON.stringify({stars})});if(tg?.openInvoice){tg.openInvoice(d.invoice_url,status=>{if(status==='paid'){toast('Платёж подтверждён Telegram. Обновляем GT…');setTimeout(()=>{refreshGT().catch(()=>{});refreshGTHistory().catch(()=>{})},1200)}else if(status==='failed')toast('Telegram не подтвердил оплату.');});}else if(d.invoice_url)window.open(d.invoice_url,'_blank','noopener');}catch(e){toast(e.message)}});
-function initTelegram(){if(!tg)return;try{tg.ready();tg.expand();tg.setHeaderColor?.('#e8e5db');tg.setBackgroundColor?.('#f2f0e9');tg.setBottomBarColor?.('#e8e5db');if(tg.requestFullscreen)tg.requestFullscreen().catch(()=>{})}catch(e){console.warn('Telegram WebApp init',e)}}
+function initTelegram(){if(!tg)return;try{tg.ready();tg.expand();tg.setHeaderColor?.('#080c12');tg.setBackgroundColor?.('#080c12');tg.setBottomBarColor?.('#080c12');if(tg.requestFullscreen)tg.requestFullscreen().catch(()=>{})}catch(e){console.warn('Telegram WebApp init',e)}}
 async function fullscreen(){try{if(tg?.requestFullscreen){await tg.requestFullscreen();return}if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('Полноэкранный режим не поддерживается.')}catch{toast('Полноэкранный режим недоступен в этом клиенте.')}}
 let spinLevel=0;const spinButton=$('spin-toggle'),spinCoin=$('spin-coin');if(spinButton&&spinCoin){spinButton.addEventListener('click',()=>{spinLevel=(spinLevel+1)%3;spinCoin.classList.remove('fast','hyper');if(spinLevel===1){spinCoin.classList.add('fast');spinButton.textContent=' Турбо-вращение'}else if(spinLevel===2){spinCoin.classList.add('hyper');spinButton.textContent=' Максимальная скорость'}else{spinButton.textContent='⟳ Ускорить вращение'};});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));

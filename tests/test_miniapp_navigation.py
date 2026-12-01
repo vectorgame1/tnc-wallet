@@ -40,7 +40,7 @@ class MiniAppNavigationTests(unittest.TestCase):
     def test_new_forest_and_copper_visual_system_replaces_old_themes(self):
         self.assertIn("--canvas:#f2f0e9", self.html)
         self.assertIn("--forest:#173b32", self.html)
-        self.assertIn("TOKENS — Your Account", self.html)
+        self.assertIn("TOKENS — Winter Edition", self.html)
         self.assertIn("PRIVATE ACCOUNT", self.html)
         self.assertNotIn("--blue:#2855d9", self.html)
         self.assertNotIn("TNC REDLINE visual system", self.html)
@@ -49,6 +49,8 @@ class MiniAppNavigationTests(unittest.TestCase):
     def test_home_uses_new_editorial_dashboard_and_architecture_photos(self):
         self.assertIn('class="home-masthead"', self.html)
         self.assertIn("Ваш счёт.", self.html)
+        self.assertIn("TOKENS WINTER EDITION", self.html)
+        self.assertIn("WINTER EDITION 2026", self.html)
         self.assertIn(".home-masthead-photo", self.html)
         self.assertIn("images.unsplash.com", self.html)
         self.assertNotIn("COMPLETE TNC VISUAL RESET", self.html)
@@ -80,6 +82,22 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn("QUICK ACCESS", self.html)
         self.assertNotIn("img.src=user.photo_url", self.html)
 
+
+
+    def test_winter_theme_does_not_override_game_page_background(self):
+        winter_css = self.html.split("/* TOKENS WINTER EDITION — seasonal visual layer", 1)[1]
+        self.assertIn('body:not([data-page="games"]){background:var(--tokens-night)!important}', winter_css)
+        self.assertNotIn("html,body{background:var(--tokens-night)!important}", winter_css)
+
+    def test_winter_account_layouts_have_small_screen_fallbacks(self):
+        self.assertIn("WINTER EDITION — mobile layout hardening", self.html)
+        self.assertIn('@media(max-width:700px)', self.html)
+        self.assertIn('@media(max-width:390px)', self.html)
+        for layout in ("dashboard", "profilegrid", "wallet-layout",
+                       "transfer-layout", "history-hero", "ny-event-grid"):
+            self.assertIn(f".{layout}", self.html)
+        self.assertIn("overscroll-behavior-x:contain", self.html)
+        self.assertIn("prefers-reduced-motion:reduce", self.html)
 
     def test_tokens_social_games_are_available_without_stakes(self):
         self.assertIn("TOKENS SOCIAL / FREE PLAY", self.html)

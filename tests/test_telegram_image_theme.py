@@ -15,13 +15,13 @@ from app.services.transaction_image import (
 
 class TelegramImageThemeTests(unittest.TestCase):
     def test_obsidian_gold_palette_is_applied(self):
-        self.assertEqual(BG, (5, 7, 13))
-        self.assertEqual(PANEL, (15, 19, 30))
-        self.assertEqual(INK, (246, 247, 251))
-        self.assertEqual(MUTED, (151, 160, 178))
-        self.assertEqual(LIME, (238, 193, 96))
-        self.assertEqual(GOOD, (102, 218, 174))
-        self.assertEqual(BAD, (245, 119, 132))
+        self.assertEqual(BG, (7, 10, 16))
+        self.assertEqual(PANEL, (16, 23, 31))
+        self.assertEqual(INK, (245, 247, 250))
+        self.assertEqual(MUTED, (157, 170, 181))
+        self.assertEqual(LIME, (227, 199, 140))
+        self.assertEqual(GOOD, (127, 209, 177))
+        self.assertEqual(BAD, (236, 129, 133))
 
     def test_section_card_generates_valid_png(self):
         image = create_section_image("TNC WALLET", "YOUR WALLET", "Balance and transactions")

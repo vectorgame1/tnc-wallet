@@ -62,6 +62,12 @@ class BotNavigationTests(unittest.TestCase):
         self.assertIn(bot.SUPPORT, labels)
         self.assertNotIn(bot.SHOP, labels)
 
+    def test_welcome_screen_uses_winter_edition_branding(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        self.assertIn("Зимний выпуск TOKENS", source)
+        self.assertIn("TOKENS · WINTER EDITION", source)
+        self.assertIn("АККАУНТ · БАЛАНС · ПЕРЕВОДЫ", source)
+
     def test_admin_wallet_adjustment_handlers_keep_orm_transaction_fields(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
         admin_source = source.split('@dp.message(Command("credit"))', 1)[1].split("# TOKENS SHOP", 1)[0]

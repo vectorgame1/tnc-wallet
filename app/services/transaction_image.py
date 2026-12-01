@@ -5,13 +5,13 @@ from hashlib import sha256
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 WIDTH, HEIGHT = 1080, 720
-BG = (5, 7, 13)
-PANEL = (15, 19, 30)
-INK = (246, 247, 251)
-MUTED = (151, 160, 178)
-LIME = (238, 193, 96)
-GOOD = (102, 218, 174)
-BAD = (245, 119, 132)
+BG = (7, 10, 16)
+PANEL = (16, 23, 31)
+INK = (245, 247, 250)
+MUTED = (157, 170, 181)
+LIME = (227, 199, 140)
+GOOD = (127, 209, 177)
+BAD = (236, 129, 133)
 
 
 def get_font(size, bold=False):
@@ -30,41 +30,59 @@ def money(value):
 
 
 def base_image(variant="account"):
+    """Premium winter artwork: quiet aurora, alpine horizon and champagne detailing."""
     image = Image.new("RGB", (WIDTH, HEIGHT), BG)
+    pixels = image.load()
+    # Deep navy vertical gradient; deterministic and inexpensive to render.
+    for y in range(HEIGHT):
+        t = y / max(1, HEIGHT - 1)
+        row = (
+            int(7 + 5 * t),
+            int(11 + 8 * t),
+            int(18 + 12 * t),
+        )
+        for x in range(WIDTH):
+            pixels[x, y] = row
+
     glow = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    gd.ellipse((590, -300, 1340, 440), fill=(238, 177, 76, 38))
-    gd.ellipse((-320, 420, 440, 1100), fill=(67, 121, 206, 34))
-    gd.ellipse((360, 260, 940, 840), fill=(73, 89, 126, 15))
-    glow = glow.filter(ImageFilter.GaussianBlur(100))
+    gd.ellipse((500, -430, 1370, 430), fill=(119, 164, 194, 46))
+    gd.ellipse((690, -280, 1190, 260), fill=(225, 199, 140, 28))
+    gd.ellipse((-360, 380, 500, 1120), fill=(80, 125, 157, 25))
+    glow = glow.filter(ImageFilter.GaussianBlur(115))
     image = Image.alpha_composite(image.convert("RGBA"), glow)
     draw = ImageDraw.Draw(image, "RGBA")
 
-    # Editorial frame: no coin, neon outline, or generic crypto badge.
-    draw.rounded_rectangle((38, 38, 1042, 682), radius=34, fill=(*PANEL, 250), outline=(255, 255, 255, 25), width=2)
-    draw.rounded_rectangle((38, 38, 52, 682), radius=7, fill=(*LIME, 255))
-    draw.text((92, 80), "TOKENS  /  YOUR ACCOUNT", font=get_font(22, True), fill=INK)
-    draw.text((92, 119), "WALLET  •  TRANSFERS  •  ACTIVITY", font=get_font(14, True), fill=LIME)
-    draw.line((92, 164, 986, 164), fill=(255, 255, 255, 36), width=2)
-    for x in range(100, 980, 44):
-        draw.line((x, 177, x, 188), fill=(255, 255, 255, 13), width=1)
+    # Fine editorial frame and a quiet alpine silhouette, not a generic crypto emblem.
+    draw.rounded_rectangle(
+        (34, 34, 1046, 686), radius=30,
+        fill=(10, 17, 25, 188), outline=(220, 232, 240, 34), width=2
+    )
+    draw.line((76, 170, 1004, 170), fill=(220, 232, 240, 34), width=2)
+    draw.rounded_rectangle((76, 72, 82, 132), radius=3, fill=(*LIME, 255))
+    draw.text((104, 76), "TOKENS  /  WINTER EDITION", font=get_font(21, True), fill=INK)
+    draw.text((104, 113), "A QUIETER WAY TO MANAGE YOUR ACCOUNT", font=get_font(12, True), fill=(169, 200, 220, 230))
 
-    # Layered abstract glass monoliths give every account screen its own visual identity.
+    # Abstract distant mountain ridge and frozen lake, kept behind all copy.
+    ridge = [(650, 492), (748, 374), (810, 430), (886, 322), (1004, 466), (1004, 610), (650, 610)]
+    draw.polygon(ridge, fill=(32, 54, 68, 150))
+    draw.line(ridge[:5], fill=(180, 207, 220, 88), width=3)
+    draw.polygon([(650, 530), (820, 485), (1004, 530), (1004, 630), (650, 630)], fill=(104, 145, 164, 24))
+    draw.line((670, 568, 1000, 568), fill=(210, 226, 235, 24), width=2)
+
+    # Small snow points and restrained four-point stars.
     seed = sha256(str(variant).encode("utf-8")).digest()
-    slab = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(slab)
-    shift = seed[0] % 34
-    points = [(710+shift, 238), (934, 282+shift), (1005, 536), (786-shift, 604), (680, 448)]
-    sd.polygon([(x+15,y+20) for x,y in points], fill=(0,0,0,100))
-    sd.polygon(points, fill=(198,151,77,45), outline=(246,211,143,150))
-    sd.line([points[0],points[1],points[2]], fill=(255,237,193,205), width=5)
-    sd.line([points[2],points[3],points[4]], fill=(111,151,218,135), width=4)
-    sd.polygon([(752,274),(913,314),(964,493),(802,548)], fill=(236,198,121,28))
-    sd.line([(752,274),(802,548)], fill=(255,255,255,70), width=2)
-    slab = slab.filter(ImageFilter.GaussianBlur(1.2))
-    image = Image.alpha_composite(image, slab)
-    draw = ImageDraw.Draw(image, "RGBA")
-    draw.text((92, 625), "TOKENS  /  YOUR ACCOUNT. YOUR CONTROL.", font=get_font(14, True), fill=MUTED)
+    for index in range(34):
+        x = 650 + ((seed[index % len(seed)] * 13 + index * 47) % 350)
+        y = 205 + ((seed[(index + 7) % len(seed)] * 5 + index * 29) % 360)
+        radius = 1 if index % 4 else 2
+        draw.ellipse((x-radius, y-radius, x+radius, y+radius), fill=(220, 235, 244, 105))
+    for x, y, size in ((920, 230, 10), (990, 390, 6), (735, 285, 5)):
+        draw.line((x-size, y, x+size, y), fill=(227, 199, 140, 115), width=2)
+        draw.line((x, y-size, x, y+size), fill=(227, 199, 140, 115), width=2)
+
+    draw.text((78, 632), "TOKENS  /  YOUR ACCOUNT. YOUR SEASON.", font=get_font(12, True), fill=MUTED)
+    draw.text((1000, 632), "2026", font=get_font(12, True), fill=(169, 200, 220, 190), anchor="ra")
     return image
 
 
@@ -82,7 +100,7 @@ def create_section_image(section, title, subtitle, detail=""):
     draw.text((90, 285), str(title)[:28], font=get_font(51, True), fill=INK)
     draw.text((94, 366), str(subtitle)[:54], font=get_font(24), fill=MUTED)
     if detail:
-        draw.rounded_rectangle((92, 445, 690, 525), radius=13, fill=(238, 193, 96, 22), outline=(238, 193, 96, 110), width=2)
+        draw.rounded_rectangle((92, 445, 690, 525), radius=13, fill=(227, 199, 140, 22), outline=(227, 199, 140, 110), width=2)
         draw.text((118, 485), str(detail)[:48], font=get_font(18, True), fill=LIME, anchor="lm")
     return finish(image)
 
