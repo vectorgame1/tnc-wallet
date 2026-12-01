@@ -127,3 +127,55 @@ def create_transaction_image(amount, operation="deposit", username="TNC USER", o
     if operation_id:
         draw.text((96, 576), f"REFERENCE  /  {str(operation_id)[:26]}", font=get_font(12), fill=MUTED)
     return finish(image)
+
+
+
+def create_autoria_section_image(section, title, subtitle, detail=""):
+    """Create local AUTORIA artwork for Telegram section cards."""
+    width, height = 1080, 720
+    image = Image.new("RGB", (width, height), (8, 13, 24))
+    pixels = image.load()
+    for y in range(height):
+        t = y / max(1, height - 1)
+        row = (int(9 + 10*t), int(18 + 16*t), int(35 + 28*t))
+        for x in range(width):
+            pixels[x, y] = row
+    glow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((600, -300, 1320, 420), fill=(39, 147, 226, 65))
+    gd.ellipse((-280, 350, 500, 1000), fill=(137, 82, 220, 45))
+    glow = glow.filter(ImageFilter.GaussianBlur(100))
+    image = Image.alpha_composite(image.convert("RGBA"), glow)
+    draw = ImageDraw.Draw(image, "RGBA")
+    draw.rounded_rectangle((30, 30, 1050, 690), radius=34,
+                           fill=(7, 13, 24, 190), outline=(120, 190, 240, 75), width=2)
+    draw.rounded_rectangle((74, 70, 82, 136), radius=4, fill=(91, 205, 255, 255))
+    draw.text((105, 73), "AUTORIA", font=get_font(34, True), fill=(244, 249, 255, 255))
+    draw.text((108, 119), "THE AUTOMOTIVE COLLECTION",
+              font=get_font(15, True), fill=(151, 201, 239, 255))
+    draw.line((76, 170, 1004, 170), fill=(130, 185, 225, 65), width=2)
+    draw.text((86, 220), str(section).upper()[:32],
+              font=get_font(17, True), fill=(111, 205, 255, 255))
+    draw.text((82, 280), str(title)[:26],
+              font=get_font(47, True), fill=(247, 250, 255, 255))
+    draw.text((88, 360), str(subtitle)[:52],
+              font=get_font(22), fill=(183, 205, 228, 255))
+    if detail:
+        draw.rounded_rectangle((86, 430, 760, 500), radius=16,
+                               fill=(54, 115, 170, 55), outline=(105, 190, 245, 115), width=2)
+        draw.text((112, 465), str(detail)[:58],
+                  font=get_font(17, True), fill=(166, 221, 255, 255), anchor="lm")
+    # A generic illustrated sports-car silhouette, not a photo of a specific model.
+    draw.ellipse((690, 540, 1010, 645), fill=(0, 0, 0, 75))
+    draw.rounded_rectangle((720, 515, 970, 585), radius=28,
+                           fill=(25, 67, 103, 230), outline=(113, 204, 255, 230), width=3)
+    draw.polygon([(760, 520), (812, 472), (900, 472), (950, 520)],
+                 fill=(36, 91, 137, 235), outline=(113, 204, 255, 230))
+    draw.line((812, 480, 890, 480), fill=(160, 222, 255, 180), width=3)
+    for cx in (780, 920):
+        draw.ellipse((cx-26, 560, cx+26, 612), fill=(5, 10, 18, 255),
+                     outline=(150, 205, 240, 255), width=5)
+        draw.ellipse((cx-10, 576, cx+10, 596), fill=(102, 169, 215, 255))
+    draw.text((86, 635), "COLLECT · DISCOVER · EXCHANGE",
+              font=get_font(13, True), fill=(151, 180, 209, 230))
+    return finish(image)
