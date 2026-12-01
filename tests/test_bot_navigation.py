@@ -54,6 +54,13 @@ class BotNavigationTests(unittest.TestCase):
         self.assertIn("message.answer(", section_source)
         self.assertIn("bot.send_message(", receipt_source)
 
+    def test_primary_account_handlers_offload_database_work(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        for helper in ("_wallet_balance_for_user", "_history_for_user", "_account_for_user", "_execute_transfer"):
+            self.assertIn(f"asyncio.to_thread({helper}", source)
+        self.assertIn("await asyncio.to_thread(ensure_user, message.from_user)", source)
+        self.assertIn("await asyncio.to_thread(\n            _execute_transfer", source)
+
     def test_menu_callbacks_route_to_existing_handlers(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
         self.assertIn('@dp.callback_query(F.data.startswith("menu:"))', source)
