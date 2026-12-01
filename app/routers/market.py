@@ -96,6 +96,9 @@ def cancel_listing(listing_id: int, raw: str = Header(alias="X-Telegram-Init-Dat
     if row.status != "active":
         raise HTTPException(409, "Объявление уже закрыто.")
     row.status = "cancelled"
+    db.query(MarketOffer).filter(
+        MarketOffer.listing_id == row.id, MarketOffer.status == "pending"
+    ).update({MarketOffer.status: "declined"}, synchronize_session=False)
     db.commit()
     return {"status": "cancelled"}
 
