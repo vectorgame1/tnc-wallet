@@ -10,9 +10,9 @@ class BotNavigationTests(unittest.TestCase):
             keyboard = bot.main_keyboard()
 
         labels = [button.text for row in keyboard.keyboard for button in row]
-        self.assertEqual(len(labels), 7)
+        self.assertEqual(len(labels), 9)
         self.assertTrue({"🚗 AUTORIA · Гараж и маркет", "🚗 Мой гараж", "📚 Мой альбом",
-                         "🎁 Бесплатный кейс", "👤 Профиль", bot.SUPPORT, "Помощь"}.issubset(set(labels)))
+                         "🏎 Автосалон", "🔄 Маркет", "🎁 Бесплатный кейс", "👤 Профиль", bot.SUPPORT, "Помощь"}.issubset(set(labels)))
         mini_app = next(button for row in keyboard.keyboard for button in row if button.text == bot.MINI_APP)
         self.assertIsNotNone(mini_app.web_app)
         self.assertEqual(mini_app.web_app.url, "https://example.test/app/garage/")
@@ -70,6 +70,8 @@ class BotNavigationTests(unittest.TestCase):
         labels = {button.text for row in keyboard.keyboard for button in row}
         self.assertIn("🚗 AUTORIA · Гараж и маркет", labels)
         self.assertIn("🎁 Бесплатный кейс", labels)
+        self.assertIn("🏎 Автосалон", labels)
+        self.assertIn("🔄 Маркет", labels)
         self.assertIn(bot.SUPPORT, labels)
         self.assertNotIn(bot.SHOP, labels)
 
