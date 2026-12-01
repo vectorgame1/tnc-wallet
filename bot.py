@@ -117,6 +117,7 @@ def main_keyboard():
         keyboard=[
             [app_button],
             [KeyboardButton(text="🚗 Мой гараж"), KeyboardButton(text="📚 Мой альбом")],
+            [KeyboardButton(text="🏎 Автосалон"), KeyboardButton(text="🔄 Маркет")],
             [KeyboardButton(text="🎁 Бесплатный кейс"), KeyboardButton(text="👤 Профиль")],
             [KeyboardButton(text=SUPPORT), KeyboardButton(text="Помощь")],
         ],
@@ -1654,12 +1655,14 @@ async def profile_entry_handler(message: Message):
 
 
 @dp.message(Command("catalog"))
+@dp.message(F.text == "🏎 Автосалон")
 async def catalog_entry_handler(message: Message):
     await send_autoria_section(message, "catalog", "АВТОСАЛОН",
         "Изучай автомобильный каталог", "Поиск, категории и редкость моделей")
 
 
 @dp.message(Command("market"))
+@dp.message(F.text == "🔄 Маркет")
 async def market_entry_handler(message: Message):
     await send_autoria_section(message, "market", "МАРКЕТ КОЛЛЕКЦИОНЕРОВ",
         "Обменивайся автомобилями с игроками", "Предложения и обмены внутри AUTORIA")
