@@ -83,6 +83,17 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertNotIn("img.src=user.photo_url", self.html)
 
 
+
+    def test_winter_account_layouts_have_small_screen_fallbacks(self):
+        self.assertIn("WINTER EDITION — mobile layout hardening", self.html)
+        self.assertIn('@media(max-width:700px)', self.html)
+        self.assertIn('@media(max-width:390px)', self.html)
+        for layout in ("dashboard", "profilegrid", "wallet-layout",
+                       "transfer-layout", "history-hero", "ny-event-grid"):
+            self.assertIn(f".{layout}", self.html)
+        self.assertIn("overscroll-behavior-x:contain", self.html)
+        self.assertIn("prefers-reduced-motion:reduce", self.html)
+
     def test_tokens_social_games_are_available_without_stakes(self):
         self.assertIn("TOKENS SOCIAL / FREE PLAY", self.html)
         for game in ("roulette", "dice", "coin"):
