@@ -55,6 +55,16 @@ class BotNavigationTests(unittest.TestCase):
         self.assertIn("asyncio.to_thread", section_source)
         self.assertIn("asyncio.to_thread", receipt_source)
 
+    def test_autoria_section_routes_have_real_deep_links_and_artwork(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        self.assertIn("async def send_autoria_section", source)
+        self.assertIn("create_autoria_section_image", source)
+        self.assertIn('Command("profile")', source)
+        self.assertIn('Command("catalog")', source)
+        self.assertIn('Command("market")', source)
+        self.assertIn("web_app=WebAppInfo(url=url)", source)
+        self.assertIn("message.answer_photo(", source)
+
     def test_main_menu_exposes_autoria_shortcuts_and_support(self):
         keyboard = bot.main_keyboard()
         labels = {button.text for row in keyboard.keyboard for button in row}
@@ -65,9 +75,9 @@ class BotNavigationTests(unittest.TestCase):
 
     def test_welcome_screen_uses_autoria_branding(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
-        self.assertIn("AUTORIA — мир автомобильных коллекций.", source)
+        self.assertIn("AUTORIA — THE AUTOMOTIVE COLLECTION.", source)
         self.assertIn("ТВОЙ АВТОМОБИЛЬНЫЙ МИР", source)
-        self.assertIn("бесплатный ежедневный кейс", source)
+        self.assertIn("бесплатные кейсы", source)
 
     def test_admin_wallet_adjustment_handlers_keep_orm_transaction_fields(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
