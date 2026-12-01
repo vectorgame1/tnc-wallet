@@ -64,7 +64,7 @@ ACCOUNT = "👤 Мой аккаунт"
 GT_BALANCE = "🎮 Баланс Game Tokens"
 SHOP = "Магазин TOKENS"
 COMMUNITY = "🔗 Реферальная ссылка"
-MINI_APP = "🚀 Открыть TOKENS"
+MINI_APP = "🚗 Открыть TOKENS Garage"
 GAMES = "🎲 Мини-игры"
 SUPPORT = "🆘 Поддержка"
 SUPPORT_WRITE = "✉️ Написать в поддержку"
@@ -91,24 +91,28 @@ MORE = "Все разделы"
 
 
 def main_keyboard():
-    """Clear one-tap command center for the most common account actions."""
-    webapp_url = (getattr(settings, "WEBAPP_URL", "") or "").strip()
-    app_button = (
-        KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=webapp_url))
-        if webapp_url.startswith("https://")
-        else KeyboardButton(text=MINI_APP)
-    )
+    """Compact command center for the automotive collection Mini App."""
+    base_url = (getattr(settings, "WEBAPP_URL", "") or "").strip().rstrip("/")
+    if base_url.startswith("https://"):
+        if base_url.endswith("/app"):
+            garage_url = base_url + "/garage/"
+        elif base_url.endswith("/app/garage"):
+            garage_url = base_url + "/"
+        else:
+            garage_url = base_url + "/app/garage/"
+        app_button = KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=garage_url))
+    else:
+        app_button = KeyboardButton(text=MINI_APP)
     return ReplyKeyboardMarkup(
         keyboard=[
             [app_button],
-            [KeyboardButton(text=WALLET), KeyboardButton(text=TRANSFER)],
-            [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
-            [KeyboardButton(text=GAMES), KeyboardButton(text=SUPPORT)],
-            [KeyboardButton(text=MORE)],
+            [KeyboardButton(text="🚗 Мой гараж"), KeyboardButton(text="📚 Мой альбом")],
+            [KeyboardButton(text="🎁 Бесплатный кейс"), KeyboardButton(text="👤 Профиль")],
+            [KeyboardButton(text=SUPPORT), KeyboardButton(text="Помощь")],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="TOKENS · выбери нужный раздел",
+        input_field_placeholder="Открой TOKENS и пополняй автомобильную коллекцию",
     )
 
 
@@ -283,48 +287,24 @@ async def send_operation_image(
 
 
 async def show_home(message: Message, greeting=True):
-    name = html.escape(message.from_user.first_name or "друг")
+    name = html.escape(message.from_user.first_name or "коллекционер")
+    greeting_line = f"Добро пожаловать, {name}!" if greeting else "ТВОЙ АВТОМОБИЛЬНЫЙ МИР"
     caption = (
-        f"<b>{'Добро пожаловать в TOKENS, ' + name + '!' if greeting else 'TOKENS · ГЛАВНОЕ МЕНЮ'}</b>\n"
-        "<i>Зимний выпуск TOKENS · Личный кабинет и внутренний баланс — в одном месте.</i>\n\n"
-        "<b>ВАШИ ВОЗМОЖНОСТИ</b>\n"
-        "• <b>Кошелёк TKS</b> — посмотреть текущий баланс.\n"
-        "• <b>Переводы</b> — отправить TKS другому зарегистрированному пользователю.\n"
-        "• <b>История</b> — проверить последние операции.\n"
-        "• <b>Аккаунт</b> — посмотреть профиль и Telegram ID.\n"
-        "• <b>Game Tokens (GT)</b> — отдельный игровой счёт.\n"
-        "• <b>Мини-игры</b> — бесплатные анимации 🎲 🎯 🏀 ⚽ 🎳 без ставок и призов.\n"
-        "• <b>Поддержка</b> — автоответы на частые вопросы и связь с командой.\n\n"
-        "<b>БЫСТРЫЙ СТАРТ</b>\n"
-        "Выбери нужный раздел кнопкой ниже. Частые действия вынесены в главное меню, "
-        "дополнительные настройки и сообщество — в «Все разделы».\n\n"
-        "<i>TKS — внутренние единицы учёта TOKENS, не банковский счёт и не криптовалюта. "
-        "GT — отдельные игровые баллы: они не равны TKS и не конвертируются в них.</i>"
+        f"<b>{greeting_line}</b>\\n\\n"
+        "<b>TOKENS — коллекционный гараж реальных автомобилей.</b>\\n"
+        "Собирай модели, открывай бесплатные кейсы, заполняй альбом, изучай настоящие машины "
+        "и оформляй собственный гараж.\\n\\n"
+        "<b>В Mini App тебя ждут:</b>\\n"
+        "• вращающиеся 3D-карточки автомобилей;\\n"
+        "• реальные фотографии и характеристики моделей;\\n"
+        "• личный альбом и тематические коллекции;\\n"
+        "• бесплатный ежедневный кейс;\\n"
+        "• достижения, гараж и коллекционный маркет.\\n\\n"
+        "<i>Игровые баллы не являются деньгами или криптовалютой. Кейсы бесплатные; "
+        "ставок и денежных призов нет.</i>"
     )
-    if greeting:
-        try:
-            cover = await asyncio.to_thread(
-                _section_image_bytes,
-                "TOKENS · WINTER EDITION",
-                "ВАШ TOKENS",
-                "АККАУНТ · БАЛАНС · ПЕРЕВОДЫ",
-                "ЛИЧНОЕ ПРОСТРАНСТВО TOKENS",
-            )
-            await message.answer_photo(
-                BufferedInputFile(cover, filename="tokens-welcome.png"),
-                caption=caption,
-                reply_markup=main_keyboard(),
-                parse_mode="HTML",
-            )
-            return
-        except Exception:
-            logger.exception("Local TOKENS welcome cover failed")
     await message.answer(caption, reply_markup=main_keyboard(), parse_mode="HTML")
 
-
-# --------------------------------------------------
-# START AND COMMANDS
-# --------------------------------------------------
 
 @dp.callback_query(F.data.startswith("menu:"))
 async def menu_callback(callback: CallbackQuery, state: FSMContext):
@@ -1602,6 +1582,17 @@ async def gt_admin_log_handler(message: Message):
         await message.answer("Не удалось загрузить журнал.")
 
 
+@dp.message(Command("garage"))
+@dp.message(Command("album"))
+@dp.message(Command("daily"))
+@dp.message(F.text.in_({"🚗 Мой гараж", "📚 Мой альбом", "🎁 Бесплатный кейс", "👤 Профиль"}))
+async def garage_entry_handler(message: Message):
+    await message.answer(
+        "Открой TOKENS Garage — здесь твой автомобильный альбом, 3D-карточки и бесплатный кейс.",
+        reply_markup=main_keyboard(),
+    )
+
+
 # UNKNOWN MESSAGE
 # --------------------------------------------------
 
@@ -1633,7 +1624,7 @@ async def main():
         BotCommand(command="start", description="Главное меню TOKENS"),
         BotCommand(command="menu", description="Открыть главное меню"),
         BotCommand(command="help", description="Инструкции по разделам"),
-        BotCommand(command="support", description="Автоответы и поддержка"),
+        BotCommand(command="support", description="Автоответы и поддержка"),\n        BotCommand(command="garage", description="Открыть автомобильный гараж"),\n        BotCommand(command="album", description="Открыть коллекционный альбом"),\n        BotCommand(command="daily", description="Бесплатный ежедневный кейс"),
         BotCommand(command="games", description="Бесплатные анимации"),
         BotCommand(command="dice", description="Анимация кубика"),
         BotCommand(command="dart", description="Анимация дартса"),
