@@ -15,8 +15,8 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertEqual(navigation - pages, set())
 
     def test_all_product_sections_are_recomposed(self):
-        for page in ("home", "wallet", "transfer", "history", "market", "trading",
-                     "shop", "games", "rewards", "admin", "profile"):
+        for page in ("home", "season", "wallet", "transfer", "history",
+                     "games", "rewards", "admin", "profile"):
             self.assertIn(f'id="page-{page}"', self.html)
         self.assertIn('id="mobile-more-menu"', self.html)
         self.assertIn('data-page="home"', self.html)
@@ -24,11 +24,12 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn('id="home-photo"', self.html)
         self.assertNotIn("img.src=user.photo_url", self.html)
 
-    def test_tnc_shop_uses_existing_server_invoice_endpoint(self):
-        self.assertIn('id="page-shop"', self.html)
-        self.assertIn("'/api/shop/invoice'", self.html)
-        self.assertIn("tg.openInvoice", self.html)
-        self.assertIn("data-shop-amount=", self.html)
+    def test_season_page_is_reachable_and_has_accessible_countdown(self):
+        self.assertIn('id="page-season"', self.html)
+        self.assertIn('data-page="season"', self.html)
+        self.assertIn('id="season-countdown"', self.html)
+        self.assertIn('aria-label="Обратный отсчёт до Нового года"', self.html)
+        self.assertIn("Winter quests", self.html)
 
     def test_transfer_form_has_client_side_safety_checks(self):
         self.assertIn("Нельзя отправить TOKENS самому себе.", self.html)
@@ -59,21 +60,20 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn('id="mobile-more-menu"', self.html)
         self.assertIn("mobile-more-menu", self.html)
         self.assertIn("grid-template-columns:repeat(5,minmax(0,1fr))", self.html)
-        for page in ("home", "wallet", "transfer", "history", "market", "trading", "shop", "games", "rewards", "profile"):
+        for page in ("home", "wallet", "transfer", "history", "games", "rewards", "profile", "season"):
             self.assertIn(f'data-page="{page}"', self.html)
 
     def test_finance_screens_have_distinct_editorial_compositions(self):
         self.assertIn("wallet-layout", self.html)
         self.assertIn("transfer-layout", self.html)
         self.assertIn("history-hero", self.html)
-        self.assertIn("shop-masthead", self.html)
+        self.assertIn("page-season", self.html)
         self.assertIn('id="receiver"', self.html)
         self.assertIn('id="amount"', self.html)
         self.assertIn('id="history-search"', self.html)
-        self.assertIn('id="shop-custom-buy"', self.html)
+        self.assertIn('id="season-countdown"', self.html)
         for required_id in ("balance", "wallet-balance", "receiver", "amount", "send",
-                            "history-search", "market-btc-main", "trade-asset",
-                            "shop-custom-amount", "gt-balance", "weekly-leaderboard",
+                            "history-search", "gt-balance", "weekly-leaderboard",
                             "admin-tnc-credit", "profile-id"):
             self.assertIn(f'id="{required_id}"', self.html)
         self.assertIn("Ваш счёт.", self.html)
