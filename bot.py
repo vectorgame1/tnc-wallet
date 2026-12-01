@@ -40,6 +40,7 @@ from app.services.wallet import (
 )
 from app.services.transaction_image import (
     create_section_image,
+    create_autoria_section_image,
     create_transaction_image,
 )
 
@@ -90,16 +91,25 @@ class SupportFlow(StatesGroup):
 MORE = "Все разделы"
 
 
-def main_keyboard():
-    """Compact command center for the automotive collection Mini App."""
+def autoria_url(view="home"):
+    """Build a supported AUTORIA Mini App destination."""
     base_url = (getattr(settings, "WEBAPP_URL", "") or "").strip().rstrip("/")
-    if base_url.startswith("https://"):
-        if base_url.endswith("/app"):
-            garage_url = base_url + "/garage/"
-        elif base_url.endswith("/app/garage"):
-            garage_url = base_url + "/"
-        else:
-            garage_url = base_url + "/app/garage/"
+    if not base_url.startswith("https://"):
+        return ""
+    for suffix in ("/app/garage", "/app"):
+        if base_url.endswith(suffix):
+            base_url = base_url[:-len(suffix)]
+            break
+    if view == "market":
+        return base_url + "/app/market/"
+    query = "" if view == "home" else f"?view={view}"
+    return base_url + "/app/garage/" + query
+
+
+def main_keyboard():
+    """Compact AUTORIA command center with a real Mini App launch button."""
+    garage_url = autoria_url("home")
+    if garage_url:
         app_button = KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=garage_url))
     else:
         app_button = KeyboardButton(text=MINI_APP)
@@ -227,6 +237,40 @@ def _section_image_bytes(section: str, title: str, subtitle: str, detail: str = 
     return create_section_image(section, title, subtitle, detail).getvalue()
 
 
+@lru_cache(maxsize=32)
+def _autoria_image_bytes(section: str, title: str, subtitle: str, detail: str = ""):
+    return create_autoria_section_image(section, title, subtitle, detail).getvalue()
+
+
+async def send_autoria_section(message: Message, view: str, title: str,
+                               subtitle: str, detail: str = "", caption: str = ""):
+    """Send AUTORIA artwork with a working Telegram Mini App deep link."""
+    url = autoria_url(view)
+    if not url:
+        await message.answer("AUTORIA Mini App пока недоступен: проверь настройку WEBAPP_URL.",
+                             reply_markup=main_keyboard())
+        return
+    text = caption or (f"<b>{html.escape(title)}</b>\\n\\n"
+                       f"{html.escape(subtitle)}\\n<i>{html.escape(detail)}</i>")
+    try:
+        image = await asyncio.to_thread(_autoria_image_bytes, view, title, subtitle, detail)
+        await message.answer_photo(
+            BufferedInputFile(image, filename="autoria-section.png"),
+            caption=text,
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
+                InlineKeyboardButton(text="ОТКРЫТЬ AUTORIA ↗", web_app=WebAppInfo(url=url))
+            ]]),
+            parse_mode="HTML",
+        )
+        await message.answer("Навигация AUTORIA:", reply_markup=main_keyboard())
+    except Exception:
+        logger.exception("AUTORIA section artwork failed; sending working link fallback")
+        await message.answer(text, reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
+            InlineKeyboardButton(text="ОТКРЫТЬ AUTORIA ↗", web_app=WebAppInfo(url=url))
+        ]]), parse_mode="HTML")
+        await message.answer("Меню:", reply_markup=main_keyboard())
+
+
 # --------------------------------------------------
 # IMAGE HELPERS
 # --------------------------------------------------
@@ -290,19 +334,16 @@ async def show_home(message: Message, greeting=True):
     name = html.escape(message.from_user.first_name or "коллекционер")
     greeting_line = f"Добро пожаловать, {name}!" if greeting else "ТВОЙ АВТОМОБИЛЬНЫЙ МИР"
     caption = (
-        f"<b>{greeting_line}</b>\n\n"
-        "<b>AUTORIA — мир автомобильных коллекций.</b>\n"
-        "Собирай модели, открывай бесплатные кейсы, заполняй альбом, изучай настоящие машины "
-        "и оформляй собственный гараж.\n\n"
-        "<b>В Mini App тебя ждут:</b>\n"
-        "• личный гараж и автомобильный альбом;\n"
-        "• автосалон с поиском и фильтрами;\n"
-        "• маркет коллекционеров и обмен автомобилями;\n"
-        "• бесплатный ежедневный кейс.\n\n"
-        "<i>Это коллекционная игра: игровые предметы не имеют денежной стоимости, "
-        "а ежедневные кейсы бесплатные.</i>"
+        f"<b>{greeting_line}</b>\\n\\n"
+        "<b>AUTORIA — THE AUTOMOTIVE COLLECTION.</b>\\n"
+        "Собирай автомобильные легенды, открывай бесплатные кейсы, заполняй альбом "
+        "и обменивайся автомобилями с другими коллекционерами.\\n\\n"
+        "<i>Игровые автомобили — коллекционные предметы без денежной стоимости.</i>"
     )
-    await message.answer(caption, reply_markup=main_keyboard(), parse_mode="HTML")
+    await send_autoria_section(
+        message, "home", "AUTORIA", "THE AUTOMOTIVE COLLECTION",
+        "GARAGE · CATALOG · MARKET · DAILY CASE", caption,
+    )
 
 
 @dp.callback_query(F.data.startswith("menu:"))
@@ -1582,14 +1623,46 @@ async def gt_admin_log_handler(message: Message):
 
 
 @dp.message(Command("garage"))
-@dp.message(Command("album"))
-@dp.message(Command("daily"))
-@dp.message(F.text.in_({"🚗 Мой гараж", "📚 Мой альбом", "🎁 Бесплатный кейс", "👤 Профиль"}))
+@dp.message(F.text == "🚗 Мой гараж")
 async def garage_entry_handler(message: Message):
-    await message.answer(
-        "Открой AUTORIA — здесь твой автомобильный гараж, коллекция легендарных машин и бесплатный ежедневный кейс.",
-        reply_markup=main_keyboard(),
-    )
+    await send_autoria_section(message, "garage", "МОЙ ГАРАЖ",
+        "Твоя личная коллекция автомобилей",
+        "Все собранные модели и дубликаты в одном месте")
+
+
+@dp.message(Command("album"))
+@dp.message(F.text == "📚 Мой альбом")
+async def album_entry_handler(message: Message):
+    await send_autoria_section(message, "garage", "КОЛЛЕКЦИОННЫЙ АЛЬБОМ",
+        "Собирай автомобильные легенды",
+        "Открой гараж и следи за своей коллекцией")
+
+
+@dp.message(Command("daily"))
+@dp.message(F.text == "🎁 Бесплатный кейс")
+async def daily_entry_handler(message: Message):
+    await send_autoria_section(message, "home", "ЕЖЕДНЕВНЫЙ КЕЙС",
+        "Каждый день — новое бесплатное открытие",
+        "Нажми «Открыть» в панели ежедневного кейса внутри AUTORIA")
+
+
+@dp.message(Command("profile"))
+@dp.message(F.text == "👤 Профиль")
+async def profile_entry_handler(message: Message):
+    await send_autoria_section(message, "profile", "ПРОФИЛЬ КОЛЛЕКЦИОНЕРА",
+        "Твой уровень, XP и достижения", "Личный прогресс в AUTORIA")
+
+
+@dp.message(Command("catalog"))
+async def catalog_entry_handler(message: Message):
+    await send_autoria_section(message, "catalog", "АВТОСАЛОН",
+        "Изучай автомобильный каталог", "Поиск, категории и редкость моделей")
+
+
+@dp.message(Command("market"))
+async def market_entry_handler(message: Message):
+    await send_autoria_section(message, "market", "МАРКЕТ КОЛЛЕКЦИОНЕРОВ",
+        "Обменивайся автомобилями с игроками", "Предложения и обмены внутри AUTORIA")
 
 
 # UNKNOWN MESSAGE
@@ -1620,13 +1693,16 @@ async def main():
 
     bot = Bot(token=settings.BOT_TOKEN)
     commands = [
-        BotCommand(command="start", description="Главное меню TOKENS"),
-        BotCommand(command="menu", description="Открыть главное меню"),
-        BotCommand(command="help", description="Инструкции по разделам"),
-        BotCommand(command="support", description="Автоответы и поддержка"),
+        BotCommand(command="start", description="Главное меню AUTORIA"),
+        BotCommand(command="menu", description="Открыть AUTORIA"),
+        BotCommand(command="help", description="Помощь по AUTORIA"),
+        BotCommand(command="support", description="Поддержка AUTORIA"),
         BotCommand(command="garage", description="Открыть автомобильный гараж"),
         BotCommand(command="album", description="Открыть коллекционный альбом"),
         BotCommand(command="daily", description="Бесплатный ежедневный кейс"),
+        BotCommand(command="profile", description="Профиль коллекционера"),
+        BotCommand(command="catalog", description="Автосалон и каталог"),
+        BotCommand(command="market", description="Маркет и обмены"),
         BotCommand(command="games", description="Бесплатные анимации"),
         BotCommand(command="dice", description="Анимация кубика"),
         BotCommand(command="dart", description="Анимация дартса"),
