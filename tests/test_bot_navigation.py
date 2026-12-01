@@ -77,7 +77,7 @@ class BotNavigationTests(unittest.TestCase):
         source = open(bot.__file__, encoding="utf-8-sig").read()
         self.assertIn("AUTORIA — THE AUTOMOTIVE COLLECTION.", source)
         self.assertIn("ТВОЙ АВТОМОБИЛЬНЫЙ МИР", source)
-        self.assertIn("бесплатный ежедневный кейс", source)
+        self.assertIn("бесплатные кейсы", source)
 
     def test_admin_wallet_adjustment_handlers_keep_orm_transaction_fields(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
