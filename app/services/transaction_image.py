@@ -82,7 +82,7 @@ def create_section_image(section, title, subtitle, detail=""):
     draw.text((90, 285), str(title)[:28], font=get_font(51, True), fill=INK)
     draw.text((94, 366), str(subtitle)[:54], font=get_font(24), fill=MUTED)
     if detail:
-        draw.rounded_rectangle((92, 445, 690, 525), radius=13, fill=(200, 241, 105, 18), outline=(200, 241, 105, 90), width=2)
+        draw.rounded_rectangle((92, 445, 690, 525), radius=13, fill=(238, 193, 96, 22), outline=(238, 193, 96, 110), width=2)
         draw.text((118, 485), str(detail)[:48], font=get_font(18, True), fill=LIME, anchor="lm")
     return finish(image)
 
