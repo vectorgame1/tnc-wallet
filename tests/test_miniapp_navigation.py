@@ -40,7 +40,7 @@ class MiniAppNavigationTests(unittest.TestCase):
     def test_new_forest_and_copper_visual_system_replaces_old_themes(self):
         self.assertIn("--canvas:#f2f0e9", self.html)
         self.assertIn("--forest:#173b32", self.html)
-        self.assertIn("TOKENS — Your Account", self.html)
+        self.assertIn("TOKENS — Winter Edition", self.html)
         self.assertIn("PRIVATE ACCOUNT", self.html)
         self.assertNotIn("--blue:#2855d9", self.html)
         self.assertNotIn("TNC REDLINE visual system", self.html)
@@ -49,6 +49,8 @@ class MiniAppNavigationTests(unittest.TestCase):
     def test_home_uses_new_editorial_dashboard_and_architecture_photos(self):
         self.assertIn('class="home-masthead"', self.html)
         self.assertIn("Ваш счёт.", self.html)
+        self.assertIn("TOKENS WINTER EDITION", self.html)
+        self.assertIn("WINTER EDITION 2026", self.html)
         self.assertIn(".home-masthead-photo", self.html)
         self.assertIn("images.unsplash.com", self.html)
         self.assertNotIn("COMPLETE TNC VISUAL RESET", self.html)
