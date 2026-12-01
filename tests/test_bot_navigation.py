@@ -34,9 +34,25 @@ class BotNavigationTests(unittest.TestCase):
     def test_secondary_menu_is_reply_keyboard_and_contains_less_used_actions(self):
         keyboard = bot.more_keyboard()
         labels = [button.text for row in keyboard.keyboard for button in row]
-        self.assertEqual(len(labels), 7)
-        self.assertTrue({bot.HISTORY, bot.ACCOUNT, bot.SHOP, bot.GT_BALANCE, bot.COMMUNITY, "Помощь", "← Главное меню"}.issubset(set(labels)))
+        self.assertEqual(len(labels), 6)
+        self.assertTrue({bot.HISTORY, bot.ACCOUNT, bot.GT_BALANCE, bot.COMMUNITY, "Помощь", "← Главное меню"}.issubset(set(labels)))
+        self.assertNotIn(bot.SHOP, labels)
 
+
+    def test_more_menu_uses_clear_label_and_does_not_promote_paid_or_game_sections(self):
+        self.assertEqual(bot.MORE, "Все разделы")
+        keyboard = bot.more_keyboard()
+        labels = {button.text for row in keyboard.keyboard for button in row}
+        self.assertNotIn(bot.SHOP, labels)
+
+    def test_section_and_receipt_messages_do_not_depend_on_external_photo_hosts(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        section_source = source.split("async def send_section(", 1)[1].split("async def send_operation_image(", 1)[0]
+        receipt_source = source.split("async def send_operation_image(", 1)[1].split("async def show_home(", 1)[0]
+        self.assertNotIn("unsplash.com", section_source)
+        self.assertNotIn("unsplash.com", receipt_source)
+        self.assertIn("message.answer(", section_source)
+        self.assertIn("bot.send_message(", receipt_source)
 
     def test_menu_callbacks_route_to_existing_handlers(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
