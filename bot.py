@@ -64,7 +64,7 @@ ACCOUNT = "👤 Мой аккаунт"
 GT_BALANCE = "🎮 Баланс Game Tokens"
 SHOP = "Магазин TOKENS"
 COMMUNITY = "🔗 Реферальная ссылка"
-MINI_APP = "🚗 Открыть AUTORIA"
+MINI_APP = "🚗 AUTORIA · Гараж и маркет"
 GAMES = "🎲 Мини-игры"
 SUPPORT = "🆘 Поддержка"
 SUPPORT_WRITE = "✉️ Написать в поддержку"
@@ -112,7 +112,7 @@ def main_keyboard():
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Открой TOKENS и пополняй автомобильную коллекцию",
+        input_field_placeholder="Открой AUTORIA: гараж, автосалон и маркет",
     )
 
 
