@@ -124,6 +124,199 @@ input::placeholder,textarea::placeholder{color:#737b83!important}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#aeb7bf!important}
 @media(prefers-reduced-motion:no-preference){.card,.btn,.nav button{transition:background .18s,border-color .18s,color .18s,transform .18s}}
 
+
+/* NEW YEAR SEASON — TOKENS winter celebration */
+:root{--ny-gold:#f4d58a;--ny-ice:#dff6ff;--ny-red:#ef6c76;--ny-green:#83d7b1}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.32;background-image:radial-gradient(2px 2px at 17% 22%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 73% 13%,#dff6ff 50%,transparent 60%),radial-gradient(2px 2px at 88% 66%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 43% 82%,#f4d58a 50%,transparent 60%);background-size:240px 240px;animation:ny-drift 18s linear infinite}
+@keyframes ny-drift{to{background-position:0 240px,0 240px,0 240px,0 240px}}
+.ny-banner{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:clamp(20px,3vw,30px);margin:0 0 17px;border:1px solid #c69a4b55;border-radius:19px;background:radial-gradient(circle at 88% 12%,#f4d58a35,transparent 28%),linear-gradient(115deg,#15120d 0%,#202019 52%,#10241d 100%);box-shadow:0 14px 50px #0005}
+.ny-banner:before,.ny-banner:after{content:"✦";position:absolute;color:#f4d58a88;pointer-events:none}
+.ny-banner:before{font-size:74px;right:21%;top:-24px;animation:ny-glow 3s ease-in-out infinite}
+.ny-banner:after{font-size:30px;right:8%;bottom:10px}
+@keyframes ny-glow{50%{opacity:.35;transform:rotate(35deg) scale(.85)}}
+.ny-copy{position:relative;z-index:1}.ny-kicker{font-size:9px;letter-spacing:.24em;font-weight:950;color:var(--ny-gold)}.ny-title{font-family:Georgia,serif;font-size:clamp(27px,4vw,43px);line-height:1.02;letter-spacing:-.045em;margin:9px 0;color:#fff7e6}.ny-title span{color:var(--ny-gold)}.ny-copy p{font-size:11px;color:#d3d1c7;margin:0;max-width:520px}.ny-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ny-actions .btn{border-color:#f4d58a66}.ny-actions .btn.gold{background:linear-gradient(110deg,#f6dfaa,#c99745)!important;color:#17120a!important;border:0!important;box-shadow:0 5px 22px #d8ad5b35!important}
+.ny-countdown{position:relative;z-index:1;min-width:132px;padding:14px;border:1px solid #f4d58a55;border-radius:15px;background:#080a0c88;text-align:center;backdrop-filter:blur(8px)}.ny-countdown small{display:block;color:#d9c89f;font-size:8px;letter-spacing:.15em}.ny-countdown strong{display:block;font-family:Georgia,serif;color:#fff1c9;font-size:29px;letter-spacing:.04em;margin-top:4px}.ny-countdown span{font-size:9px;color:#c5c1b6}
+.ny-event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 19px}.ny-event{position:relative;overflow:hidden;padding:17px;border:1px solid #b9914b44;border-radius:15px;background:linear-gradient(145deg,#17191a,#101315 72%);min-height:132px}.ny-event:after{content:attr(data-spark);position:absolute;right:12px;top:7px;font-size:34px;color:#f4d58a55}.ny-event b{display:block;font-size:12px;color:#f4e4bd;margin:8px 0 4px}.ny-event p{font-size:10px;line-height:1.5;color:#aeb4b4;margin:0}.ny-event .ny-tag{font-size:8px;letter-spacing:.16em;color:#8bd9b6;font-weight:900}
+.ny-season-label{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#e6cc91;font-size:9px;font-weight:900;letter-spacing:.18em}.ny-season-label:before{content:"";width:22px;height:1px;background:#c89e54}
+@media(max-width:650px){.ny-banner{grid-template-columns:1fr;gap:13px;padding:19px}.ny-countdown{display:flex;align-items:center;justify-content:space-between;text-align:left;min-width:0}.ny-countdown strong{font-size:23px}.ny-event-grid{grid-template-columns:1fr}.ny-event{min-height:0}.ny-banner:before{right:10%;font-size:60px}}
+@media(prefers-reduced-motion:reduce){body:before,.ny-banner:before{animation:none!important}}
+
+
+/* WINTER POLISH — seasonal treatment for account and community pages */
+:root{--ny-gold:#f4d58a;--ny-ice:#dff6ff;--ny-line:#6f5a35}
+.topbar .eyebrow{color:#e8c77f!important}
+.topbar h1{ text-shadow:0 0 24px #f4d58a18 }
+.brandmark{position:relative;overflow:hidden;background:linear-gradient(145deg,#f6dfaa,#a87934)!important;color:#17120a!important;box-shadow:0 0 22px #e6c47730!important}
+.brandmark:after{content:"✦";position:absolute;right:4px;top:1px;font-size:10px;color:#fff8df}
+.sidebar{background:linear-gradient(180deg,#101112,#090b0d 75%)!important}
+.sidebar:before{content:"";position:absolute;left:18px;right:18px;top:13px;height:2px;border-radius:4px;background:linear-gradient(90deg,#d7b46b,#f4e5b7,#9acdb8,#d7b46b);opacity:.85}
+.nav button.active{background:linear-gradient(110deg,#f5dfaa,#b98743)!important;color:#17120a!important;border-color:#f5dfaa!important}
+.nav button:hover{background:#f4d58a12!important;color:#f6e8c6!important}
+.card{border-color:#b18a4a38;box-shadow:0 8px 28px #0004, inset 0 1px #ffffff05}
+#page-wallet .card,#page-transfer .card,#page-history .card,#page-rewards .card,#page-profile .card,#page-admin .card{position:relative;overflow:hidden}
+#page-wallet .card:before,#page-transfer .card:before,#page-history .card:before,#page-rewards .card:before,#page-profile .card:before,#page-admin .card:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#f4d58a99,#dff6ff66,transparent);pointer-events:none}
+#page-wallet .pageintro .eyebrow,#page-transfer .pageintro .eyebrow,#page-history .pageintro .eyebrow,#page-rewards .pageintro .eyebrow,#page-profile .pageintro .eyebrow,#page-admin .pageintro .eyebrow{color:#e8c77f!important}
+#page-rewards .pageintro{border-bottom-color:#9c793e66}
+#page-rewards .pageintro h2:after{content:"  ✧";color:#e8c77f;font-size:.65em;vertical-align:top}
+#page-rewards .progress-grid .balance{color:#f4d58a}
+#page-rewards .achievement-card,#page-rewards #achievement-list>article{border-color:#b18a4a55}
+#page-history .tx,#page-wallet .tx{background:linear-gradient(110deg,#141719,#101214);border-color:#34302a}
+#page-history .txicon,#page-wallet .txicon{background:#292319;color:#f4d58a}
+#page-profile .photo{border:1px solid #d5ae64;box-shadow:0 0 18px #e4c17a22}
+#page-profile .settingsrow{border-bottom-color:#34302a}
+#page-transfer .transfer-visual{border:1px solid #a17a3d;border-radius:18px}
+.btn{transition:transform .18s,border-color .18s,box-shadow .18s}
+#page-wallet .btn:hover,#page-transfer .btn:hover,#page-history .btn:hover,#page-rewards .btn:hover,#page-profile .btn:hover{transform:translateY(-1px);border-color:#e4c17a;box-shadow:0 5px 18px #d8ad5b18}
+#page-rewards .btn.gold,#page-wallet .btn.gold,#page-transfer .btn.gold{background:linear-gradient(110deg,#f6dfaa,#c99745)!important;color:#17120a!important;border-color:#e9c77f!important}
+.mobilebar{background:#0c0e10f2!important;border-top-color:#57472d!important}
+.mobilebar button.active{color:#f4d58a!important}
+.mobilebar button.active span{color:#f4d58a!important}
+.mobile-more{background:#111416!important;border-color:#6d5734!important}
+.mobile-more button{background:#171a1d!important;color:#f3f0e7!important;border-color:#39332a!important}
+.ny-season-label{margin-top:2px}
+@media(hover:hover){#page-wallet .card:hover,#page-transfer .card:hover,#page-history .card:hover,#page-rewards .card:hover,#page-profile .card:hover{border-color:#b9924e88}}
+
+
+.season-feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:18px;align-items:center;min-height:240px;padding:clamp(22px,4vw,38px);border-radius:19px;background:radial-gradient(circle at 82% 18%,#6b5938 0,#28251f 26%,#111416 70%);color:#f7f0df;overflow:hidden}
+.season-kicker,.season-tag{font-size:9px;letter-spacing:.18em;font-weight:900;color:#d9b976}
+.season-feature h3{font:500 clamp(30px,4vw,48px)/1 Georgia,serif;letter-spacing:-.05em;margin:13px 0}
+.season-feature p{max-width:530px;color:#d1cbbd;font-size:12px}
+.season-countdown{display:grid;gap:4px;margin-top:18px}.season-countdown span{font-size:8px;letter-spacing:.18em;color:#c5b58f}.season-countdown strong{font:500 25px Georgia,serif;color:#f1d99e}
+.season-art{position:relative;min-height:165px;display:grid;place-items:center;border:1px solid #c5a76a55;border-radius:16px;background:linear-gradient(145deg,#ffffff0c,#ffffff02)}
+.season-art b{font:500 clamp(56px,8vw,92px) Georgia,serif;letter-spacing:-.08em;color:#e8d5a8;text-shadow:0 0 35px #e7ca8255}.season-art span,.season-art i{position:absolute;color:#e8d5a8;font-style:normal;font-size:25px}.season-art span{top:18px;left:22px}.season-art i{right:24px;bottom:16px}
+.season-grid{margin-bottom:16px}.season-card{background:linear-gradient(160deg,#fffefa,#f4f0e6);border-color:#d9cfb9}.season-icon{font-size:24px;color:#a9823f;margin-bottom:10px}.season-card h3{margin:8px 0;font-size:17px}.season-card p{min-height:55px}.season-note{font-size:9px;font-weight:850;letter-spacing:.08em;color:#876b39}.season-notice{border-color:#d8c9a8;background:#f7f1e4}.season-notice p{margin-bottom:0}
+@media(max-width:700px){.season-feature{grid-template-columns:1fr}.season-art{min-height:125px}.season-card p{min-height:0}}
+
+/* Winter season refinement — scoped to the seasonal page only */
+#page-season .pageintro .eyebrow{color:#c9a45d}
+#page-season .sectionhead{margin-top:25px}
+#page-season .sectionhead h2{color:#f2ead8}
+#page-season .sectionhead .pill{border-color:#b9924e66;background:#b9924e18;color:#e8cf98}
+#page-season .season-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#1d2225,#111517 72%);border:1px solid #b9924e55;color:#f2ead8;box-shadow:0 12px 32px #0003}
+#page-season .season-card:after{content:"";position:absolute;width:110px;height:110px;right:-54px;top:-58px;border:1px solid #d6b66d35;border-radius:50%;box-shadow:0 0 0 14px #d6b66d08,0 0 0 29px #d6b66d05;pointer-events:none}
+#page-season .season-card h3{color:#f5e8c8}
+#page-season .season-card p{color:#b9c0c0}
+#page-season .season-card .season-note{color:#d7bd82}
+#page-season .season-icon{color:#e5c77f}
+#page-season .season-notice{background:linear-gradient(120deg,#1a2021,#141819);border:1px solid #b9924e55;color:#eee4ce}
+#page-season .season-notice .eyebrow{color:#d5b66f}
+#page-season .season-notice .muted{color:#b8bfbd}
+#page-season .season-card .btn{background:#d9bd7d;color:#171614;border:1px solid #e8d49f;font-weight:800}
+@media(hover:hover){#page-season .season-card:hover{transform:translateY(-3px);border-color:#e0bd70;box-shadow:0 18px 42px #0005}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none!important}#page-season .season-card{transition:none!important}}
+
+
+
+
+/* TOKENS VISUAL SYSTEM — complete account-area refresh; presentation only */
+:root{
+ --tokens-bg:#080a0c;--tokens-panel:#111518;--tokens-panel-2:#171d21;
+ --tokens-border:#293137;--tokens-gold:#e6c477;--tokens-gold-2:#f4dda5;
+ --tokens-text:#f2f0e9;--tokens-muted:#9ca5a8;
+}
+html,body{background:var(--tokens-bg)!important;color:var(--tokens-text)!important}
+body{background-image:radial-gradient(ellipse at 18% -8%,#d0a34a12,transparent 34%),radial-gradient(ellipse at 100% 45%,#8a713512,transparent 30%)!important}
+.shell{background:transparent!important;max-width:1920px;grid-template-columns:264px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#101417 0%,#090c0e 100%)!important;border-right:1px solid var(--tokens-border)!important;padding:28px 17px 22px}
+.brand{padding-bottom:34px}.brandmark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#f3dda6,#a87935)!important;color:#17130b!important;font-size:25px;box-shadow:0 8px 24px #d6b36525!important}
+.brandname{color:#f5f0e4;letter-spacing:.22em}.brandtag{color:#a39a83}
+.navlabel{color:#827a68}.nav{gap:7px}.nav button{min-height:44px;padding:11px 13px;border-radius:12px;color:#aab2b4;border-color:transparent}
+.nav button.active{background:linear-gradient(105deg,#f1d99e,#bb914c)!important;color:#17140e!important;border-color:#f0d99e!important;box-shadow:0 8px 24px #d5ae5b22!important}
+.nav button:hover:not(.active){background:#ffffff09!important;color:#f4e5bd!important;border-color:#ffffff0c}
+.navicon{font-size:16px}
+.sidebottom .online{background:#12181b;border-color:#30383d;color:#dce0dc;border-radius:13px}
+.sideversion{color:#747e81}
+main{max-width:1640px;padding:34px clamp(18px,4vw,68px) 100px}
+.topbar{margin-bottom:28px}.topbar .eyebrow,.pageintro .eyebrow{color:var(--tokens-gold)!important;letter-spacing:.22em}
+.topbar h1{font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;font-weight:760;letter-spacing:-.055em;color:#f5f2e9;text-shadow:none}
+.topright .iconbtn{background:#151b1f;border:1px solid #303a40;color:#e8d39d}
+.topright .avatar{background:linear-gradient(145deg,#e9d08f,#9b7138);color:#17130c}
+.page:not(#page-games){animation:tokens-page-in .24s ease both}
+@keyframes tokens-page-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .card,
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .stat{
+ background:linear-gradient(145deg,#151a1e,#101417 78%)!important;
+ border:1px solid #2d363b!important;border-radius:18px!important;
+ box-shadow:0 12px 34px #0004,inset 0 1px #ffffff08!important;
+ color:#f0eee6;
+}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .card h2,
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .card h3{color:#f2ead8}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .muted{color:#a6afb1}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .pageintro{border-bottom-color:#30383d}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .pageintro h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:clamp(25px,3vw,36px);font-weight:760;letter-spacing:-.055em;color:#f5f1e7}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .sectionhead h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:720;color:#f0e8d7}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .btn{
+ min-height:42px;border-radius:11px;border-color:#394248;background:#1b2226;color:#e9e8e1;font-weight:750;
+}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .btn:hover{border-color:#d4b46e;color:#f6e5b8;background:#242a2d}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .btn.gold{
+ background:linear-gradient(110deg,#f0d99f,#bb914b)!important;color:#17130b!important;border-color:#e7c982!important;box-shadow:0 7px 22px #c9a85b20!important
+}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .pill{background:#27241d;border-color:#665638;color:#e6cf96}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .field input,
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .field select,
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .field textarea,
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .search{
+ background:#0c1012!important;border:1px solid #354047!important;border-radius:11px!important;color:#f2f0e9!important;min-height:44px
+}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .field label{color:#c2b28c}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .tx{background:#11171a;border-color:#2b3439;border-radius:13px}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .txicon{background:#29251c;color:#e8ce8c}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .info,
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .settingsrow{border-color:#2b3439}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .photo{background:#29251c;color:#f0d99f;border:1px solid #675638}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .notice{background:#191811;border-color:#625234;color:#e3d7b8}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .segmented{background:#0d1113;border-color:#2e383e}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .segmented button{color:#aeb7b8}
+:is(#page-home,#page-wallet,#page-transfer,#page-history,#page-rewards,#page-admin,#page-profile,#page-season) .segmented button.active{background:#28241a;color:#f3d994;box-shadow:inset 0 0 0 1px #655333}
+#page-home .home-masthead{border:1px solid #7b643b66;border-radius:22px;box-shadow:0 18px 46px #0005}
+#page-home .home-masthead h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:800;letter-spacing:-.065em}
+#page-home .home-masthead h2 span{color:#f0d69a}
+#page-home .market-strip{background:#11171a;border-color:#30383d;border-radius:13px}
+#page-wallet .balance,#page-rewards .balance{color:#f0d99f}
+#page-profile .profilehero .photo{box-shadow:0 0 0 5px #d7b66d12,0 0 24px #d7b66d18}
+#page-season .season-feature{border:1px solid #80683e88;box-shadow:0 18px 48px #0005}
+#page-season .season-card{border-radius:18px}
+table{border-color:#2e373c}th{color:#c5b58d}td{border-color:#283136}
+.toast{background:#f0d99f;color:#17130b;border:1px solid #f0d99f;font-weight:750}
+.mobilebar{background:#090c0ef2!important;border-top:1px solid #4a3d28!important;backdrop-filter:blur(22px)}
+.mobilebar button{min-height:46px;color:#9da7a9!important}
+.mobilebar button.active,.mobilebar button.active span{color:#f0d99f!important}
+.mobile-more{background:#11171a!important;border:1px solid #685633!important;box-shadow:0 20px 60px #000a}
+.mobile-more button{min-height:44px;background:#1a2024!important;border:1px solid #303a40!important;color:#eee8d8!important;border-radius:11px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e6c477aa!important;outline-offset:3px}
+@media(max-width:1050px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .sidebar{display:none}
+ main{padding:24px 22px calc(104px + var(--safeB))}
+}
+@media(max-width:650px){
+ main{padding:calc(15px + var(--safeT)) 13px calc(100px + var(--safeB))}
+ .topbar{gap:9px;margin-bottom:20px}
+ .topbar h1{font-size:25px;letter-spacing:-.05em}
+ .topright{gap:6px}
+ .card{padding:16px!important;border-radius:15px!important}
+ .sectionhead{align-items:flex-end}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobilebar{padding:8px 6px calc(8px + var(--safeB))}
+ .mobilebar button{font-size:9px;gap:4px}
+ .mobilebar button span{font-size:17px}
+ .mobile-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .toolbar .search{min-width:100%}
+ .ny-banner,.season-feature{border-radius:16px}
+}
+@media(max-width:380px){
+ .topbar h1{font-size:22px}
+ .topright .iconbtn{width:35px;height:35px}
+ .stats{grid-template-columns:1fr 1fr}
+ .mobilebar button{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page:not(#page-games){animation:none!important}
+ .nav button,.btn,.card{transition:none!important}
+}
+
 </style>
 </head>
 <body data-page="home">
@@ -143,6 +336,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <nav class="nav" aria-label="Экосистема">
     <button data-page="games"><span class="navicon">◇</span>Игры GT</button>
     <button data-page="rewards"><span class="navicon">✧</span>Прогресс</button>
+    <button data-page="season"><span class="navicon">❄</span>Новогодний сезон</button>
     <button data-page="admin" id="admin-nav" hidden><span class="navicon">⚙</span>Администрирование</button>
   </nav>
   <div class="sidebottom"><div class="online"><div class="tiny"><i class="dot"></i><span id="connection-label">Подключение</span></div><div class="muted tiny" style="margin-top:7px">Ваш единый аккаунт TOKENS</div></div><div class="sideversion">TOKENS · ACCOUNT PLATFORM</div></div>
@@ -152,6 +346,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="notice authbanner" id="auth-banner" hidden></div>
 
 <section class="page active" id="page-home">
+
+  <section class="ny-banner" aria-label="Новогодний сезон TOKENS">
+    <div class="ny-copy">
+      <div class="ny-kicker">✦ TOKENS WINTER SEASON 2026 ✦</div>
+      <h2 class="ny-title">Время сиять.<br><span>Новый год близко.</span></h2>
+      <p>Зимнее оформление, праздничные задания и сезон достижений — присоединяйся к новогоднему событию TOKENS.</p>
+      <div class="ny-actions"><button class="btn gold" data-go="rewards">Открыть достижения</button><button class="btn" data-go="profile">Мой аккаунт</button></div>
+    </div>
+    <div class="ny-countdown"><div><small>ДО НОВОГО ГОДА</small><strong id="ny-countdown" role="timer" aria-live="off" aria-label="Обратный отсчёт до 1 января 2027">--:--:--</strong><span id="ny-countdown-date">31 декабря 2026</span></div></div>
+  </section>
+  <div class="ny-season-label">ПРАЗДНИЧНЫЙ СЕЗОН / TOKENS</div>
+  <section class="ny-event-grid" aria-label="Новогодние активности">
+    <article class="ny-event" data-spark="❄"><span class="ny-tag">01 / DAILY</span><b>Зимние задания</b><p>Заглядывай каждый день за новыми заданиями и прокачивай свой XP.</p></article>
+    <article class="ny-event" data-spark="✧"><span class="ny-tag">02 / COLLECTION</span><b>Коллекция достижений</b><p>Собирай сезонные отметки активности в профиле TOKENS.</p></article>
+    <article class="ny-event" data-spark="🎁"><span class="ny-tag">03 / COMMUNITY</span><b>Праздник сообщества</b><p>Следи за официальными новостями TOKENS — условия событий публикуются отдельно.</p></article>
+  </section>
   <div class="home-masthead">
     <div class="home-masthead-copy">
       <span class="masthead-label">TOKENS / PRIVATE ACCOUNT</span>
@@ -185,6 +395,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <article class="card note-card"><div class="eyebrow">TOKENS ECOSYSTEM</div><p>Один аккаунт для внутренних переводов, истории и дополнительных инструментов.</p></article>
     </div>
   </div>
+</section>
+
+<section class="page" id="page-season">
+ <div class="pageintro"><div class="eyebrow">TOKENS / WINTER SEASON 2026</div><h2>Новогодний сезон</h2><p>Сезонная страница с официальными обновлениями, заданиями сообщества и информацией о специальных предложениях TOKENS.</p></div>
+ <section class="season-feature">
+  <div><span class="season-kicker">✦ WINTER EDITION / 2026</span><h3>Праздник начинается здесь.</h3><p>Следи за обновлениями сезона. Все реальные условия, сроки и доступность специальных предложений публикуются только в официальных объявлениях TOKENS.</p><div class="season-countdown"><span>ДО 1 ЯНВАРЯ 2027</span><strong id="season-countdown" role="timer" aria-live="off" aria-label="Обратный отсчёт до 1 января 2027">--:--:--</strong></div></div>
+  <div class="season-art" aria-hidden="true"><span>✧</span><b>2027</b><i>❄</i></div>
+ </section>
+ <div class="sectionhead"><h2>Что будет в сезоне</h2><span class="pill">ОБНОВЛЯЕТСЯ</span></div>
+ <div class="grid featuregrid season-grid">
+  <article class="card season-card"><div class="season-icon">✦</div><span class="season-tag">01 / COMMUNITY</span><h3>Сезонные задания</h3><p>Информационные и творческие активности сообщества. Условия и доступность будут объявлены отдельно.</p><span class="season-note">Без платного участия</span></article>
+  <article class="card season-card"><div class="season-icon">◇</div><span class="season-tag">02 / OFFERS</span><h3>Специальные предложения</h3><p>Если появятся скидки или промокоды, здесь будут опубликованы точные условия и срок действия.</p><span class="season-note">Только подтверждённые условия</span></article>
+  <article class="card season-card"><div class="season-icon">❄</div><span class="season-tag">03 / COLLECTION</span><h3>Коллекция достижений</h3><p>Отмечай участие в сезонных активностях и следи за обновлениями раздела достижений.</p><span class="season-note">Сезонные отметки и прогресс</span><button class="btn" type="button" data-go="rewards" style="margin-top:14px">Открыть достижения →</button></article>
+ </div>
+ <article class="card season-notice"><div class="eyebrow">ВАЖНО</div><b>Проверяй официальные объявления.</b><p class="muted tiny">На этой странице не публикуются выдуманные скидки, гарантированные награды или неподтверждённые розыгрыши. Если условия события изменятся, информация появится здесь после официального подтверждения.</p></article>
 </section>
 
 <section class="page" id="page-wallet">
@@ -245,15 +470,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="wallet"><span>◈</span>Кошелёк</button><button data-page="transfer"><span>⇄</span>Перевод</button><button data-page="history"><span>◷</span>История</button><button type="button" id="mobile-more"><span>•••</span>Ещё</button>
 </nav>
 <div class="mobile-more" id="mobile-more-menu" aria-label="Дополнительные разделы">
-<button data-page="games">Игры GT</button><button data-page="rewards">Прогресс</button><button data-page="profile">Профиль</button><button data-page="admin" id="admin-mobile" hidden>Админ</button>
+<button data-page="games">Игры GT</button><button data-page="rewards">Прогресс</button><button data-page="season">Новогодний сезон</button><button data-page="profile">Профиль</button><button data-page="admin" id="admin-mobile" hidden>Админ</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
 (()=>{
+
+function updateNewYearCountdown(){
+ const node=document.getElementById('ny-countdown');const seasonNode=document.getElementById('season-countdown');if(!node&&!seasonNode)return;
+ const target=new Date('2027-01-01T00:00:00');
+ const diff=Math.max(0,target.getTime()-Date.now());
+ const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
+ const value=days+'д '+String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');if(node)node.textContent=value;if(seasonNode)seasonNode.textContent=value;
+}
+updateNewYearCountdown();setInterval(updateNewYearCountdown,1000);
+
 const $=id=>document.getElementById(id);const tg=window.Telegram?.WebApp||null;let initData=tg?.initData||'';let profile=null;let transactions=[];let filter='all';let toastTimer;
-const titles={home:'Добро пожаловать',wallet:'Мой кошелёк',transfer:'Перевод TOKENS',history:'История операций',shop:'Пополнение TOKENS',games:'TOKENS Games',rewards:'Прогресс и достижения',profile:'Мой профиль',admin:'Администрирование'};
+const titles={home:'Добро пожаловать',wallet:'Мой кошелёк',transfer:'Перевод TOKENS',history:'История операций',shop:'Пополнение TOKENS',games:'TOKENS Games',rewards:'Прогресс и достижения',season:'Новогодний сезон',profile:'Мой профиль',admin:'Администрирование'};
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3400)}
 function money(v){const n=Number(String(v??0).replace(',','.'));return Number.isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}):'0,00'}
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
