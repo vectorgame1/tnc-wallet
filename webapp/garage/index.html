@@ -59,6 +59,34 @@
 .empty{border-color:#38506a;background:linear-gradient(145deg,#151f2d,#11151d)}
 @media(hover:hover){.feature:hover,.car:hover{transform:translateY(-3px);border-color:var(--accent,#76bfff);transition:transform .2s,border-color .2s,box-shadow .2s}.feature:hover{box-shadow:0 12px 28px #0005}}
 
+
+.case-opening{text-align:center;padding:9px 2px 5px;overflow:hidden;position:relative}
+.case-opening:before,.case-opening:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;left:50%;top:105px;transform:translateX(-50%);pointer-events:none}
+.case-opening:before{background:radial-gradient(circle,#7b8fff55,transparent 68%);filter:blur(12px);animation:casePulse 2.1s ease-in-out infinite}
+.case-opening:after{border:1px solid #8cbcff35;box-shadow:0 0 0 22px #9b7cff12,0 0 0 48px #55caff0b;animation:caseSpin 13s linear infinite}
+.case-eyebrow{font-size:9px;letter-spacing:.24em;color:#9bd9ff;font-weight:900}
+.case-box{position:relative;z-index:1;width:180px;height:180px;margin:18px auto 20px;display:grid;place-items:center;border-radius:35px;background:linear-gradient(145deg,#243d65,#5b3b83 58%,#bd6c80);border:1px solid #b7c9ff88;box-shadow:0 18px 55px #6c79ff38,inset 0 1px #ffffff66;animation:caseFloat 2.8s ease-in-out infinite}
+.case-box:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff48;border-radius:27px}
+.case-box span{font:76px Georgia,serif;color:#e7f5ff;text-shadow:0 0 25px #9bdcff;animation:caseSpark 1.5s ease-in-out infinite alternate}
+.case-opening h2{position:relative;z-index:1;font:500 31px Georgia,serif;margin:0 0 8px}
+.case-opening p{position:relative;z-index:1;color:#aab4c5;font-size:11px;line-height:1.6;margin:0 auto 17px;max-width:290px}
+.case-reward{position:relative;z-index:1;border:1px solid var(--accent,#9bcfff);border-radius:18px;overflow:hidden;background:linear-gradient(155deg,#1b2b43,#141723);box-shadow:0 0 36px #819dff20;animation:rewardPop .65s cubic-bezier(.2,.9,.2,1) both}
+.case-reward .car-art{height:205px}
+.case-reward .car-art img{max-height:190px}
+.case-reward .car-info{text-align:left;padding:16px 17px 18px}
+.case-reward .model{font:500 24px Georgia,serif;margin-top:6px}
+.case-reward .make{font-size:9px;letter-spacing:.2em}
+.case-reward .year{font-size:10px;margin-top:7px}
+.case-action{width:100%;margin-top:15px;position:relative;z-index:2}
+.case-loading{height:4px;background:#ffffff18;border-radius:9px;overflow:hidden;margin:20px auto 0;max-width:190px}
+.case-loading:after{content:"";display:block;height:100%;width:35%;background:linear-gradient(90deg,#65d9ff,#c59aff);border-radius:9px;animation:caseLoad 1.1s ease-in-out infinite}
+@keyframes caseFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes casePulse{0%,100%{opacity:.5;transform:translateX(-50%) scale(.88)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+@keyframes caseSpin{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes caseSpark{from{transform:scale(.93);opacity:.8}to{transform:scale(1.08);opacity:1}}
+@keyframes rewardPop{from{opacity:0;transform:translateY(22px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes caseLoad{from{transform:translateX(-120%)}to{transform:translateX(340%)}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -98,7 +126,8 @@ function renderHome(){const recent=collection.slice(0,3).map(x=>x.car);$('home-g
 function go(view){current=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===view));if(view==='garage')renderGarage();if(view==='catalog')renderCatalog();window.scrollTo({top:0,behavior:'smooth'})}
 function openDetail(id){const car=catalog.find(x=>x.id===id)||collection.find(x=>x.car.id===id)?.car;if(!car)return;const owned=collection.filter(x=>x.car.id===id).length;$('detail').innerHTML='<div class="detail"><div class="detail-visual">'+art(car)+'</div><div class="kicker">'+esc(rarity[car.rarity]||car.rarity)+' · '+esc(car.category)+'</div><h2>'+esc(car.make)+' '+esc(car.model)+'</h2><div class="muted">Дебют модели: '+esc(car.debut_year)+' · В твоём гараже: '+owned+'</div><div class="facts"><div class="fact"><span>МАРКА</span><b>'+esc(car.make)+'</b></div><div class="fact"><span>МОДЕЛЬ</span><b>'+esc(car.model)+'</b></div><div class="fact"><span>ГОД ДЕБЮТА</span><b>'+esc(car.debut_year)+'</b></div><div class="fact"><span>3D-МОДЕЛЬ</span><b>'+(car.has_licensed_3d_asset?'Доступна':'Скоро появится')+'</b></div></div><p class="notice">Подробные характеристики, фотографии и 3D-материалы будут добавляться после проверки достоверности данных и прав на использование.</p></div>';$('modal').classList.add('open')}
 async function refresh(){try{const [c,i,o]=await Promise.all([api('/api/garage/catalog'),api('/api/garage/collection'),api('/api/garage/overview')]);catalog=c.cars||[];collection=i.items||[];const total=o.total_cards??i.total??collection.length;const unique=o.unique_cars??i.unique_cars??new Set(collection.map(x=>x.car.id)).size;$('total-cards').textContent=total;$('unique-cars').textContent=unique;$('catalog-count').textContent=catalog.length;$('profile-total').textContent=total;$('profile-unique').textContent=unique;const available=!!o.daily_case_available;$('daily-open').disabled=!available;$('daily-open').textContent=available?'ОТКРЫТЬ':'УЖЕ ОТКРЫТ';$('daily-title').textContent=available?'Легенда ждёт тебя':'До новой встречи';$('daily-sub').textContent=available?'Один бесплатный автомобильный кейс каждый день':'Следующее бесплатное открытие — завтра';renderHome();renderGarage();renderCatalog()}catch(e){['home-grid','garage-grid','catalog-grid'].forEach(id=>$(id).innerHTML='<div class="empty">'+esc(e.message)+'</div>');toast(e.message)}}
-async function daily(){const b=$('daily-open');b.disabled=true;try{const d=await api('/api/garage/cases/daily/open',{method:'POST'});toast('В коллекции новая машина: '+d.car.make+' '+d.car.model);await refresh();go('garage');openDetail(d.car.id)}catch(e){toast(e.message);b.disabled=false}}
+function showCaseReveal(car){const tone=({common:"common",uncommon:"uncommon",rare:"rare",epic:"epic",legendary:"legendary",mythic:"mythic"})[car.rarity]||"common";$('detail').innerHTML='<div class="case-opening"><div class="case-eyebrow">AUTORIA / DAILY DROP</div><div id="case-stage"><div class="case-box"><span>✧</span></div><h2>Кейс открыт!</h2><p>Новая машина уже добавлена в твою коллекцию. Секунду — раскрываем находку…</p><div class="case-loading"></div></div></div>';$('modal').classList.add('open');window.setTimeout(()=>{const stage=$('case-stage');if(!stage)return;stage.innerHTML='<div class="case-reward rarity-'+tone+'"><div class="car-art"><span class="rarity">'+esc(rarity[car.rarity]||car.rarity)+'</span>'+art(car)+'</div><div class="car-info"><div class="make">'+esc(car.make.toUpperCase())+'</div><div class="model">'+esc(car.model)+'</div><div class="year">'+esc(car.debut_year+' · '+car.category)+'</div></div></div><h2 style="margin-top:18px">Новая легенда!</h2><p>Автомобиль сохранён в твоём гараже. Продолжай собирать свою коллекцию.</p><button class="gold-btn case-action" id="case-to-garage">ПОСМОТРЕТЬ ГАРАЖ ↗</button>';$('case-to-garage').addEventListener('click',()=>{$('modal').classList.remove('open');go('garage')})},1050)}
+async function daily(){const b=$('daily-open');b.disabled=true;try{const d=await api('/api/garage/cases/daily/open',{method:'POST'});await refresh();showCaseReveal(d.car)}catch(e){toast(e.message);b.disabled=false}}
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.nav)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));document.querySelectorAll('[data-action="daily"]').forEach(b=>b.addEventListener('click',daily));$('daily-open').addEventListener('click',daily);$('catalog-search').addEventListener('input',renderCatalog);$('filters').querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$('filters').querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderCatalog()}));$('close').addEventListener('click',()=>$('modal').classList.remove('open'));$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
 if(tg){tg.ready();tg.expand();tg.setHeaderColor?.('#090a0c');tg.setBackgroundColor?.('#090a0c');const name=tg.initDataUnsafe?.user?.first_name||'COLLECTOR';$('profile-label').textContent=name;$('profile-name').textContent=name}refresh();
 })();
