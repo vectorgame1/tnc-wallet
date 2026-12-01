@@ -28,7 +28,7 @@ class BotNavigationTests(unittest.TestCase):
         self.assertIn(bot.WALLET, labels)
         self.assertIn(bot.TRANSFER, labels)
         self.assertIn(bot.MORE, labels)
-        self.assertNotIn(bot.HISTORY, labels)
+        self.assertIn(bot.HISTORY, labels)
 
     def test_secondary_menu_is_reply_keyboard_and_contains_less_used_actions(self):
         keyboard = bot.more_keyboard()
@@ -83,18 +83,17 @@ class BotNavigationTests(unittest.TestCase):
         for action in ("wallet", "transfer", "history", "account", "shop", "community", "games", "help", "miniapp", "more", "back"):
             self.assertIn(f'action == "{action}"', source)
 
-    def test_free_social_games_are_registered_without_wagers(self):
+    def test_telegram_animation_games_are_registered_without_stakes(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
-        self.assertIn('Command("roulette")', source)
-        self.assertIn('Command("dice")', source)
-        self.assertIn('Command("coin")', source)
-        self.assertIn("без ставок и денежных призов", source)
+        for command in ("dice", "dart", "basketball", "football", "bowling"):
+            self.assertIn(f'Command("{command}")', source)
+        self.assertIn("без ставок и списаний TKS/GT", source)
+        self.assertIn("message.answer_dice(emoji=emoji)", source)
 
-    def test_social_game_commands_are_published_to_private_and_group_menus(self):
+    def test_bot_command_menu_exposes_help_support_and_free_animations(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
-        self.assertIn('BotCommand(command="roulette"', source)
-        self.assertIn('BotCommand(command="dice"', source)
-        self.assertIn('BotCommand(command="coin"', source)
+        for command in ("start", "menu", "help", "support", "games", "dice", "dart", "basketball", "football", "bowling"):
+            self.assertIn(f'BotCommand(command="{command}"', source)
         self.assertIn("BotCommandScopeAllPrivateChats()", source)
         self.assertIn("BotCommandScopeAllGroupChats()", source)
 
