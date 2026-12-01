@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#173b32">
+<meta name="theme-color" content="#080c12">
 <meta name="description" content="TOKENS — единое пространство цифровой экосистемы">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>TOKENS — Your Account</title>
+<title>TOKENS — Winter Edition</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 
@@ -315,6 +315,136 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(prefers-reduced-motion:reduce){
  .page:not(#page-games){animation:none!important}
  .nav button,.btn,.card{transition:none!important}
+}
+
+
+/* TOKENS WINTER EDITION — seasonal visual layer, interaction-safe and reduced-motion aware */
+:root{
+ --tokens-night:#080c12;--tokens-panel:#111820;--tokens-panel-raised:#17212a;
+ --tokens-gold:#e3c78c;--tokens-gold-bright:#f2dfb3;--tokens-ice:#a9c8dc;
+ --tokens-snow:#e8f0f5;--tokens-border:#2c3943;
+}
+html,body{background:var(--tokens-night)!important}
+body:not([data-page="games"]){background:
+ radial-gradient(ellipse at 82% 0%,#20344845 0,transparent 34rem),
+ radial-gradient(ellipse at 4% 92%,#6d54251b 0,transparent 30rem),
+ var(--tokens-night)!important}
+body:not([data-page="games"])::before{
+ content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.24;
+ background-image:
+ radial-gradient(2px 2px at 18px 32px,#f5f8ff 55%,transparent 70%),
+ radial-gradient(1.5px 1.5px at 92px 118px,#c8d9e6 55%,transparent 70%),
+ radial-gradient(1px 1px at 164px 72px,#fff 55%,transparent 70%),
+ radial-gradient(2px 2px at 236px 176px,#dce8f0 55%,transparent 70%);
+ background-size:280px 220px;
+ animation:tokens-snow-drift 24s linear infinite;
+}
+@keyframes tokens-snow-drift{to{background-position:0 220px}}
+body:not([data-page="games"]) .shell,
+body:not([data-page="games"]) main{background:transparent!important}
+body:not([data-page="games"]) .sidebar{
+ background:linear-gradient(180deg,#111a22f5,#090e14f8)!important;
+ border-right:1px solid #33414b!important;
+}
+body:not([data-page="games"]) .brandmark{
+ background:linear-gradient(145deg,#f1dfb5,#b38b4e)!important;
+ color:#15130e!important;box-shadow:0 8px 26px #d8b97830!important;
+}
+body:not([data-page="games"]) .brandmark::after{
+ content:"✧";position:absolute;margin: -34px 0 0 34px;font-size:12px;color:#dceaf3;
+}
+body:not([data-page="games"]) .brandname{color:#f4f0e7!important}
+body:not([data-page="games"]) .brandtag{color:#aab9c3!important}
+body:not([data-page="games"]) .nav button.active{
+ background:linear-gradient(110deg,#e9d6a9,#b68d50)!important;
+ color:#17140d!important;border-color:#e8d5a8!important;
+ box-shadow:0 8px 24px #d6b46b20!important;
+}
+body:not([data-page="games"]) .nav button:hover:not(.active){background:#dceaf20d!important;color:#f4e8c9!important}
+body:not([data-page="games"]) .topbar{position:relative}
+body:not([data-page="games"]) .topbar::after{
+ content:"✦  WINTER EDITION 2026  ·  SEASON OF LIGHT";
+ position:absolute;right:0;bottom:-13px;color:#9db9cc;
+ font-size:8px;font-weight:800;letter-spacing:.17em;
+}
+body:not([data-page="games"]) .topbar .eyebrow,
+body:not([data-page="games"]) .pageintro .eyebrow{color:var(--tokens-gold)!important}
+body:not([data-page="games"]) .topbar h1{color:#f3f1ec!important}
+body:not([data-page="games"]) .card,
+body:not([data-page="games"]) .stat{
+ background:linear-gradient(145deg,#17212a,#10171e 78%)!important;
+ border:1px solid var(--tokens-border)!important;
+ box-shadow:0 16px 42px #0006,inset 0 1px #ffffff0a!important;
+}
+body:not([data-page="games"]) .hero,
+body:not([data-page="games"]) .home-masthead,
+body:not([data-page="games"]) .history-hero,
+body:not([data-page="games"]) .shop-masthead{
+ background:
+ radial-gradient(ellipse at 82% 14%,#b7d6e52b,transparent 35%),
+ linear-gradient(115deg,#17242d,#0b1118 70%)!important;
+ border:1px solid #56616a88!important;
+}
+body:not([data-page="games"]) .hero::before,
+body:not([data-page="games"]) .home-masthead-photo,
+body:not([data-page="games"]) .history-hero-photo,
+body:not([data-page="games"]) .shop-photo,
+body:not([data-page="games"]) .wallet-photo,
+body:not([data-page="games"]) .transfer-visual{
+ background-image:
+ radial-gradient(ellipse at 72% 24%,#b5d4e52b,transparent 38%),
+ linear-gradient(135deg,#243847,#101821 65%,#10151c)!important;
+ filter:none!important;
+}
+body:not([data-page="games"]) .home-masthead h2 span{color:var(--tokens-gold-bright)!important}
+body:not([data-page="games"]) .masthead-label,
+body:not([data-page="games"]) .hero .eyebrow,
+body:not([data-page="games"]) .history-hero .eyebrow,
+body:not([data-page="games"]) .shop-masthead .eyebrow{color:var(--tokens-gold)!important}
+body:not([data-page="games"]) .hero .muted,
+body:not([data-page="games"]) .home-masthead p,
+body:not([data-page="games"]) .history-hero p,
+body:not([data-page="games"]) .shop-masthead p{color:#c3d0d9!important}
+body:not([data-page="games"]) .btn.gold{
+ background:linear-gradient(110deg,#efdfb9,#c49c5b)!important;
+ color:#17140e!important;border-color:#e8d5a8!important;
+ box-shadow:0 8px 22px #c8a45a22!important;
+}
+body:not([data-page="games"]) .btn:not(.gold){
+ background:#1a2731!important;border-color:#40515d!important;color:#e9eef1!important;
+}
+body:not([data-page="games"]) .btn:hover{border-color:var(--tokens-gold)!important}
+body:not([data-page="games"]) .pill{background:#202d37!important;border-color:#455865!important;color:#e8d6a9!important}
+body:not([data-page="games"]) .tx,
+body:not([data-page="games"]) .online,
+body:not([data-page="games"]) .market-strip{
+ background:#121b23!important;border-color:#30414c!important;
+}
+body:not([data-page="games"]) .txicon,
+body:not([data-page="games"]) .photo,
+body:not([data-page="games"]) .coin-badge{
+ background:#263744!important;color:#e7d3a3!important;border-color:#536675!important;
+}
+body:not([data-page="games"]) .field input,
+body:not([data-page="games"]) .field select,
+body:not([data-page="games"]) .field textarea,
+body:not([data-page="games"]) .search{
+ background:#0b1219!important;border-color:#344651!important;color:#f1f3f4!important;
+}
+body:not([data-page="games"]) .field label{color:#c5b58f!important}
+body:not([data-page="games"]) .notice{background:#1b2022!important;border-color:#685638!important;color:#e8ddc4!important}
+body:not([data-page="games"]) .mobilebar{
+ background:#080e14f5!important;border-top:1px solid #485866!important;
+ backdrop-filter:blur(22px);
+}
+body:not([data-page="games"]) .mobilebar button.active,
+body:not([data-page="games"]) .mobilebar button.active span{color:var(--tokens-gold-bright)!important}
+body:not([data-page="games"]) .toast{background:#e8d6aa!important;color:#17140d!important;border-color:#e8d6aa!important}
+@media(max-width:650px){
+ body:not([data-page="games"]) .topbar::after{font-size:7px;bottom:-12px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:not([data-page="games"])::before{animation:none!important}
 }
 
 </style>
