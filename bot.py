@@ -168,6 +168,46 @@ def ensure_user(tg_user):
         return user.telegram_id
 
 
+def _wallet_balance_for_user(user_id: int) -> str:
+    with SessionLocal() as db:
+        return fmt(balance(db, user_id))
+
+
+def _history_for_user(user_id: int, limit: int = 15):
+    with SessionLocal() as db:
+        return history(db, user_id, limit)
+
+
+def _account_for_user(user_id: int):
+    with SessionLocal() as db:
+        user = db.get(User, user_id)
+        if user is None:
+            raise ValueError("Аккаунт не найден.")
+        return {
+            "first_name": user.first_name,
+            "username": user.username,
+            "telegram_id": user.telegram_id,
+            "balance": fmt(balance(db, user_id)),
+        }
+
+
+def _gt_balance_for_user(user_id: int):
+    from app.services.game_tokens import get_balance
+    return get_balance(user_id)
+
+
+def _execute_transfer(sender_id: int, receiver_id: int, amount_text: str):
+    with SessionLocal() as db:
+        tx = send(db, sender_id, receiver_id, amount_text)
+        return tx.amount_units, tx.operation_id
+
+
+def _recipient_name(user_id: int):
+    with SessionLocal() as db:
+        recipient = db.get(User, user_id)
+        return recipient.first_name if recipient else "TOKENS USER"
+
+
 # --------------------------------------------------
 # IMAGE HELPERS
 # --------------------------------------------------
@@ -227,7 +267,8 @@ async def show_home(message: Message, greeting=True):
     )
     if greeting:
         try:
-            cover = create_section_image(
+            cover = await asyncio.to_thread(
+                create_section_image,
                 "TOKENS · ЛИЧНЫЙ КАБИНЕТ",
                 "ВАШ TOKENS",
                 "АККАУНТ · БАЛАНС · ИСТОРИЯ",
@@ -317,7 +358,7 @@ async def start_handler(message: Message, state: FSMContext):
     await state.clear()
 
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
     except ValueError as error:
         await message.answer(str(error))
         return
@@ -372,8 +413,7 @@ async def wallet_handler(message: Message):
     try:
         ensure_user(message.from_user)
 
-        with SessionLocal() as db:
-            current_balance = fmt(balance(db, message.from_user.id))
+        current_balance = await asyncio.to_thread(_wallet_balance_for_user, message.from_user.id)
 
         await send_section(
             message,
@@ -403,9 +443,7 @@ async def wallet_handler(message: Message):
 async def gt_balance_handler(message: Message):
     try:
         ensure_user(message.from_user)
-        from app.services.game_tokens import get_balance
-
-        amount = get_balance(message.from_user.id)
+        amount = await asyncio.to_thread(_gt_balance_for_user, message.from_user.id)
         await send_section(
             message,
             "TOKENS GAMES",
@@ -524,8 +562,7 @@ async def transfer_amount(message: Message, state: FSMContext):
         return
 
     try:
-        with SessionLocal() as db:
-            current_balance = Decimal(str(balance(db, message.from_user.id)))
+        current_balance = Decimal(str(await asyncio.to_thread(_wallet_balance_for_user, message.from_user.id)))
         if amount_value * Decimal("1000000") > current_balance:
             await message.answer("Недостаточно средств. Проверь баланс кошелька.")
             return
@@ -576,23 +613,20 @@ async def transfer_confirm(message: Message, state: FSMContext):
     # Prevent a second submission while the operation is executing.
     await state.clear()
     try:
-        with SessionLocal() as db:
-            transaction = send(db, message.from_user.id, receiver_id, amount_text)
-
-        amount = transaction.amount_units / 1_000_000
-        operation_id = transaction.operation_id
+        amount_units, operation_id = await asyncio.to_thread(
+            _execute_transfer, message.from_user.id, receiver_id, amount_text
+        )
+        amount = amount_units / 1_000_000
         await send_operation_image(
             message.bot, message.from_user.id, amount, "sent",
             message.from_user.first_name or "TOKENS USER", operation_id,
             ("<b>Перевод выполнен</b>\n\n"
              f"Получатель: <code>{receiver_id}</code>\n"
-             f"Сумма: <b>{fmt(transaction.amount_units)} TKS</b>\n"
+             f"Сумма: <b>{fmt(amount_units)} TKS</b>\n"
              f"Операция: <code>{html.escape(str(operation_id))}</code>"),
         )
         try:
-            with SessionLocal() as db:
-                recipient = db.get(User, receiver_id)
-                recipient_name = recipient.first_name if recipient else "TOKENS USER"
+            recipient_name = await asyncio.to_thread(_recipient_name, receiver_id)
             await send_operation_image(
                 message.bot, receiver_id, amount, "received", recipient_name,
                 operation_id,
@@ -620,8 +654,7 @@ async def history_handler(message: Message):
     try:
         ensure_user(message.from_user)
 
-        with SessionLocal() as db:
-            transactions = history(db, message.from_user.id, 15)
+        transactions = await asyncio.to_thread(_history_for_user, message.from_user.id, 15)
 
         await send_section(
             message,
@@ -687,12 +720,10 @@ async def account_handler(message: Message):
     try:
         ensure_user(message.from_user)
 
-        with SessionLocal() as db:
-            user = db.get(User, message.from_user.id)
-            current_balance = fmt(balance(db, message.from_user.id))
+        user = await asyncio.to_thread(_account_for_user, message.from_user.id)
 
         username = (
-            f"@{html.escape(user.username)}"
+            f"@{html.escape(user['username'])}"
             if user.username
             else "Не указан"
         )
@@ -701,14 +732,14 @@ async def account_handler(message: Message):
             message,
             "TOKENS ACCOUNT",
             "YOUR PROFILE",
-            html.escape(user.first_name),
+            html.escape(user['first_name']),
             f"ID: {user.telegram_id}",
             (
                 " <b>Твой TOKENS Account</b>\n\n"
-                f"Имя: {html.escape(user.first_name)}\n"
+                f"Имя: {html.escape(user['first_name'])}\n"
                 f"Username: {username}\n"
-                f"Telegram ID: <code>{user.telegram_id}</code>\n"
-                f"Баланс: <b>{current_balance} TKS</b>"
+                f"Telegram ID: <code>{user['telegram_id']}</code>\n"
+                f"Баланс: <b>{user['balance']} TKS</b>"
             ),
         )
 
