@@ -355,12 +355,7 @@ async def menu_callback(callback: CallbackQuery, state: FSMContext):
         await community_handler(message)
     elif action == "games":
         await state.clear()
-        await message.answer(
-            "<b>Игры GT</b>\n\nОткройте Mini App, чтобы играть в Crash, Dice, Slots и Mines. "
-            "GT — отдельные игровые баллы: они не конвертируются в TOKENS и не выводятся.",
-            reply_markup=main_keyboard(),
-            parse_mode="HTML",
-        )
+        await show_games(message)
     elif action == "help":
         await state.clear()
         await help_handler(message)
