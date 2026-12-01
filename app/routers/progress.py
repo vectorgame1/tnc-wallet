@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.security import verify
 from app.database.connection import get_db
 from app.services.accounts import get_or_create_user
-from app.services.experience import DAILY_XP, get_progress, grant_xp
+from app.services.experience import DAILY_XP, get_progress, grant_xp, init_experience_tables
 
 router = APIRouter(prefix="/api/progress", tags=["progress"])
 
@@ -33,6 +33,7 @@ def progress(user_id: int = Depends(current_user)):
 
 @router.get("/daily/status")
 def daily_status(user_id: int = Depends(current_user), db: Session = Depends(get_db)):
+    init_experience_tables()
     day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     reference = f"daily:{user_id}:{day}"
     claimed = db.execute(
