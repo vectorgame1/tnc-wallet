@@ -286,7 +286,7 @@ async def show_home(message: Message, greeting=True):
     name = html.escape(message.from_user.first_name or "друг")
     caption = (
         f"<b>{'Добро пожаловать в TOKENS, ' + name + '!' if greeting else 'TOKENS · ГЛАВНОЕ МЕНЮ'}</b>\n"
-        "<i>Личный кабинет и внутренний баланс — в одном месте.</i>\n\n"
+        "<i>Зимний выпуск TOKENS · Личный кабинет и внутренний баланс — в одном месте.</i>\n\n"
         "<b>ВАШИ ВОЗМОЖНОСТИ</b>\n"
         "• <b>Кошелёк TKS</b> — посмотреть текущий баланс.\n"
         "• <b>Переводы</b> — отправить TKS другому зарегистрированному пользователю.\n"
