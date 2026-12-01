@@ -250,8 +250,8 @@ async def send_autoria_section(message: Message, view: str, title: str,
         await message.answer("AUTORIA Mini App пока недоступен: проверь настройку WEBAPP_URL.",
                              reply_markup=main_keyboard())
         return
-    text = caption or (f"<b>{html.escape(title)}</b>\\n\\n"
-                       f"{html.escape(subtitle)}\\n<i>{html.escape(detail)}</i>")
+    text = caption or (f"<b>{html.escape(title)}</b>\n\n"
+                       f"{html.escape(subtitle)}\n<i>{html.escape(detail)}</i>")
     try:
         image = await asyncio.to_thread(_autoria_image_bytes, view, title, subtitle, detail)
         await message.answer_photo(
@@ -334,10 +334,10 @@ async def show_home(message: Message, greeting=True):
     name = html.escape(message.from_user.first_name or "коллекционер")
     greeting_line = f"Добро пожаловать, {name}!" if greeting else "ТВОЙ АВТОМОБИЛЬНЫЙ МИР"
     caption = (
-        f"<b>{greeting_line}</b>\\n\\n"
-        "<b>AUTORIA — THE AUTOMOTIVE COLLECTION.</b>\\n"
+        f"<b>{greeting_line}</b>\n\n"
+        "<b>AUTORIA — THE AUTOMOTIVE COLLECTION.</b>\n"
         "Собирай автомобильные легенды, открывай бесплатные кейсы, заполняй альбом "
-        "и обменивайся автомобилями с другими коллекционерами.\\n\\n"
+        "и обменивайся автомобилями с другими коллекционерами.\n\n"
         "<i>Игровые автомобили — коллекционные предметы без денежной стоимости.</i>"
     )
     await send_autoria_section(
