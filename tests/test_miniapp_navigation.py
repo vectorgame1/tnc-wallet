@@ -122,7 +122,7 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn("WebAppInfo(url=garage_url)", bot_source)
         self.assertIn("/app/garage/", bot_source)
         self.assertIn("def show_home(", bot_source)
-        self.assertIn("AUTORIA — мир автомобильных коллекций.", bot_source)
+        self.assertIn("AUTORIA — THE AUTOMOTIVE COLLECTION.", bot_source)
         self.assertIn('ReplyKeyboardMarkup(', bot_source)
         self.assertIn('async def support_ticket_handler', bot_source)
 
