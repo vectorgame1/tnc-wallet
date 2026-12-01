@@ -42,8 +42,8 @@ def base_image(variant="account"):
     # Editorial frame: no coin, neon outline, or generic crypto badge.
     draw.rounded_rectangle((38, 38, 1042, 682), radius=30, fill=(*PANEL, 248), outline=(255, 255, 255, 18), width=2)
     draw.rectangle((38, 38, 50, 682), fill=(*LIME, 255))
-    draw.text((92, 83), "TNC  /  PRIVATE ACCOUNT", font=get_font(21, True), fill=INK)
-    draw.text((92, 119), "DIGITAL FINANCE INTERFACE", font=get_font(13, True), fill=MUTED)
+    draw.text((92, 83), "TOKENS  /  PRIVATE ACCOUNT", font=get_font(21, True), fill=INK)
+    draw.text((92, 119), "PERSONAL ACCOUNT INTERFACE", font=get_font(13, True), fill=MUTED)
     draw.line((92, 164, 986, 164), fill=(255, 255, 255, 28), width=2)
 
     # Cinematic glass architecture instead of the previous flat geometric emblem.
@@ -60,7 +60,7 @@ def base_image(variant="account"):
     slab = slab.filter(ImageFilter.GaussianBlur(1.2))
     image = Image.alpha_composite(image, slab)
     draw = ImageDraw.Draw(image, "RGBA")
-    draw.text((92, 625), "TNC  /  INTERNAL ACCOUNT RECORD", font=get_font(14, True), fill=MUTED)
+    draw.text((92, 625), "TOKENS  /  INTERNAL ACCOUNT RECORD", font=get_font(14, True), fill=MUTED)
     return image
 
 
