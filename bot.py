@@ -64,7 +64,7 @@ ACCOUNT = "👤 Мой аккаунт"
 GT_BALANCE = "🎮 Баланс Game Tokens"
 SHOP = "Магазин TOKENS"
 COMMUNITY = "🔗 Реферальная ссылка"
-MINI_APP = "🚗 Открыть TOKENS Garage"
+MINI_APP = "🚗 Открыть AUTORIA"
 GAMES = "🎲 Мини-игры"
 SUPPORT = "🆘 Поддержка"
 SUPPORT_WRITE = "✉️ Написать в поддержку"
@@ -291,7 +291,7 @@ async def show_home(message: Message, greeting=True):
     greeting_line = f"Добро пожаловать, {name}!" if greeting else "ТВОЙ АВТОМОБИЛЬНЫЙ МИР"
     caption = (
         f"<b>{greeting_line}</b>\n\n"
-        "<b>TOKENS — коллекционный гараж реальных автомобилей.</b>\n"
+        "<b>AUTORIA — мир автомобильных коллекций.</b>\n"
         "Собирай модели, открывай бесплатные кейсы, заполняй альбом, изучай настоящие машины "
         "и оформляй собственный гараж.\n\n"
         "<b>В Mini App тебя ждут:</b>\n"
@@ -1588,7 +1588,7 @@ async def gt_admin_log_handler(message: Message):
 @dp.message(F.text.in_({"🚗 Мой гараж", "📚 Мой альбом", "🎁 Бесплатный кейс", "👤 Профиль"}))
 async def garage_entry_handler(message: Message):
     await message.answer(
-        "Открой TOKENS Garage — здесь твой автомобильный альбом, 3D-карточки и бесплатный кейс.",
+        "Открой AUTORIA — здесь твой автомобильный гараж, коллекция легендарных машин и бесплатный ежедневный кейс.",
         reply_markup=main_keyboard(),
     )
 
