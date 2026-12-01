@@ -2,6 +2,7 @@
 from app.routers.games_extra import router as extra_games_router
 from app.routers.progress import router as progress_router
 from app.routers.social_games import router as social_games_router
+from app.routers.garage import router as garage_router, init_garage_catalog
 import asyncio
 import logging
 from contextlib import asynccontextmanager
@@ -39,6 +40,7 @@ async def lifespan(app):
     init_database()
     init_game_tables()
     init_experience_tables()
+    init_garage_catalog()
 
     bot = None
     polling_task = None
@@ -87,6 +89,7 @@ app.include_router(games_router)
 app.include_router(extra_games_router)
 app.include_router(progress_router)
 app.include_router(social_games_router)
+app.include_router(garage_router)
 
 def auth(raw, db):
     try:
