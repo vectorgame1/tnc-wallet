@@ -704,8 +704,8 @@ async def history_handler(message: Message):
 
             lines.append(
                 f"{icon} <b>{label}</b>\n"
-                f"{sign}{fmt(tx["amount_units"])} TKS\n"
-                f"<code>{tx["operation_id"]}</code>"
+                f"{sign}{fmt(tx['amount_units'])} TKS\n"
+                f"<code>{tx['operation_id']}</code>"
             )
 
         await message.answer(
@@ -741,7 +741,7 @@ async def account_handler(message: Message):
             "TOKENS ACCOUNT",
             "YOUR PROFILE",
             html.escape(user['first_name']),
-            f"ID: {user.telegram_id}",
+            f"ID: {user['telegram_id']}",
             (
                 " <b>Твой TOKENS Account</b>\n\n"
                 f"Имя: {html.escape(user['first_name'])}\n"
