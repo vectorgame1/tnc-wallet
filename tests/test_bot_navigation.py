@@ -10,9 +10,8 @@ class BotNavigationTests(unittest.TestCase):
             keyboard = bot.main_keyboard()
 
         labels = [button.text for row in keyboard.keyboard for button in row]
-        self.assertEqual(len(labels), 4)
-        self.assertTrue({bot.WALLET, bot.TRANSFER, bot.MINI_APP, bot.MORE}.issubset(set(labels)))
-        self.assertNotIn(bot.HISTORY, labels)
+        self.assertEqual(len(labels), 8)
+        self.assertTrue({bot.WALLET, bot.TRANSFER, bot.MINI_APP, bot.HISTORY, bot.ACCOUNT, bot.GAMES, bot.SUPPORT, bot.MORE}.issubset(set(labels)))
         self.assertNotIn(bot.SHOP, labels)
         mini_app = next(button for row in keyboard.keyboard for button in row if button.text == bot.MINI_APP)
         self.assertIsNotNone(mini_app.web_app)
@@ -29,13 +28,13 @@ class BotNavigationTests(unittest.TestCase):
         self.assertIn(bot.WALLET, labels)
         self.assertIn(bot.TRANSFER, labels)
         self.assertIn(bot.MORE, labels)
-        self.assertNotIn(bot.HISTORY, labels)
+        self.assertIn(bot.HISTORY, labels)
 
     def test_secondary_menu_is_reply_keyboard_and_contains_less_used_actions(self):
         keyboard = bot.more_keyboard()
         labels = [button.text for row in keyboard.keyboard for button in row]
-        self.assertEqual(len(labels), 6)
-        self.assertTrue({bot.HISTORY, bot.ACCOUNT, bot.GT_BALANCE, bot.COMMUNITY, "Помощь", "← Главное меню"}.issubset(set(labels)))
+        self.assertEqual(len(labels), 4)
+        self.assertTrue({bot.GT_BALANCE, bot.COMMUNITY, "Помощь", "← Главное меню"}.issubset(set(labels)))
         self.assertNotIn(bot.SHOP, labels)
 
 
@@ -51,8 +50,38 @@ class BotNavigationTests(unittest.TestCase):
         receipt_source = source.split("async def send_operation_image(", 1)[1].split("async def show_home(", 1)[0]
         self.assertNotIn("unsplash.com", section_source)
         self.assertNotIn("unsplash.com", receipt_source)
-        self.assertIn("message.answer(", section_source)
-        self.assertIn("bot.send_message(", receipt_source)
+        self.assertIn("message.answer_photo(", section_source)
+        self.assertIn("bot.send_photo(", receipt_source)
+        self.assertIn("asyncio.to_thread", section_source)
+        self.assertIn("asyncio.to_thread", receipt_source)
+
+    def test_main_menu_exposes_support_and_free_animation_games(self):
+        keyboard = bot.main_keyboard()
+        labels = {button.text for row in keyboard.keyboard for button in row}
+        self.assertIn(bot.GAMES, labels)
+        self.assertIn(bot.SUPPORT, labels)
+        self.assertNotIn(bot.SHOP, labels)
+
+    def test_admin_wallet_adjustment_handlers_keep_orm_transaction_fields(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        admin_source = source.split('@dp.message(Command("credit"))', 1)[1].split("# TOKENS SHOP", 1)[0]
+        self.assertIn("fmt(tx.amount_units)", admin_source)
+        self.assertNotIn('tx["amount_units"]', admin_source)
+
+    def test_support_ticket_flow_and_admin_reply_are_registered(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        self.assertIn("class SupportFlow(StatesGroup)", source)
+        self.assertIn("async def support_ticket_handler", source)
+        self.assertIn('Command("support")', source)
+        self.assertIn('Command("reply")', source)
+        self.assertIn("ADMIN_IDS", source)
+
+    def test_telegram_animation_games_are_free_and_have_no_currency_prizes(self):
+        source = open(bot.__file__, encoding="utf-8-sig").read()
+        self.assertIn('message.answer_dice(emoji=emoji)', source)
+        self.assertIn("Никаких ставок, платежей", source)
+        for emoji in ("🎲", "🎯", "🏀", "⚽", "🎳"):
+            self.assertIn(emoji, source)
 
     def test_menu_callbacks_route_to_existing_handlers(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
@@ -60,18 +89,17 @@ class BotNavigationTests(unittest.TestCase):
         for action in ("wallet", "transfer", "history", "account", "shop", "community", "games", "help", "miniapp", "more", "back"):
             self.assertIn(f'action == "{action}"', source)
 
-    def test_free_social_games_are_registered_without_wagers(self):
+    def test_telegram_animation_games_are_registered_without_stakes(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
-        self.assertIn('Command("roulette")', source)
-        self.assertIn('Command("dice")', source)
-        self.assertIn('Command("coin")', source)
-        self.assertIn("без ставок и денежных призов", source)
+        for command in ("dice", "dart", "basketball", "football", "bowling"):
+            self.assertIn(f'Command("{command}")', source)
+        self.assertIn("без ставок и списаний TKS/GT", source)
+        self.assertIn("message.answer_dice(emoji=emoji)", source)
 
-    def test_social_game_commands_are_published_to_private_and_group_menus(self):
+    def test_bot_command_menu_exposes_help_support_and_free_animations(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
-        self.assertIn('BotCommand(command="roulette"', source)
-        self.assertIn('BotCommand(command="dice"', source)
-        self.assertIn('BotCommand(command="coin"', source)
+        for command in ("start", "menu", "help", "support", "games", "dice", "dart", "basketball", "football", "bowling"):
+            self.assertIn(f'BotCommand(command="{command}"', source)
         self.assertIn("BotCommandScopeAllPrivateChats()", source)
         self.assertIn("BotCommandScopeAllGroupChats()", source)
 

@@ -14,14 +14,14 @@ from app.services.transaction_image import (
 
 
 class TelegramImageThemeTests(unittest.TestCase):
-    def test_midnight_ice_palette_is_applied(self):
-        self.assertEqual(BG, (7, 13, 24))
-        self.assertEqual(PANEL, (13, 25, 43))
-        self.assertEqual(INK, (239, 246, 255))
-        self.assertEqual(MUTED, (137, 160, 190))
-        self.assertEqual(LIME, (139, 190, 255))
-        self.assertEqual(GOOD, (104, 220, 180))
-        self.assertEqual(BAD, (255, 128, 145))
+    def test_obsidian_gold_palette_is_applied(self):
+        self.assertEqual(BG, (5, 7, 13))
+        self.assertEqual(PANEL, (15, 19, 30))
+        self.assertEqual(INK, (246, 247, 251))
+        self.assertEqual(MUTED, (151, 160, 178))
+        self.assertEqual(LIME, (238, 193, 96))
+        self.assertEqual(GOOD, (102, 218, 174))
+        self.assertEqual(BAD, (245, 119, 132))
 
     def test_section_card_generates_valid_png(self):
         image = create_section_image("TNC WALLET", "YOUR WALLET", "Balance and transactions")

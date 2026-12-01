@@ -5,6 +5,7 @@
 
 import asyncio
 import html
+from functools import lru_cache
 import logging
 import secrets
 import time
@@ -47,7 +48,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
 )
-logger = logging.getLogger("tnc.bot")
+logger = logging.getLogger("tokens.bot")
 
 dp = Dispatcher(storage=MemoryStorage())
 
@@ -56,14 +57,17 @@ dp = Dispatcher(storage=MemoryStorage())
 # TOKENS MENU
 # --------------------------------------------------
 
-WALLET = "Кошелёк TKS"
-TRANSFER = "Перевести TKS"
-HISTORY = "История операций"
-ACCOUNT = "Мой аккаунт"
-GT_BALANCE = "Баланс Game Tokens"
+WALLET = "💼 Кошелёк TKS"
+TRANSFER = "↗️ Перевести TKS"
+HISTORY = "📜 История операций"
+ACCOUNT = "👤 Мой аккаунт"
+GT_BALANCE = "🎮 Баланс Game Tokens"
 SHOP = "Магазин TOKENS"
-COMMUNITY = "Реферальная ссылка"
-MINI_APP = "Открыть приложение"
+COMMUNITY = "🔗 Реферальная ссылка"
+MINI_APP = "🚀 Открыть TOKENS"
+GAMES = "🎲 Мини-игры"
+SUPPORT = "🆘 Поддержка"
+SUPPORT_WRITE = "✉️ Написать в поддержку"
 CANCEL = "Отмена"
 BACK = "Главное меню"
 SHOP_1 = "Пакет 1 TKS — 50 Stars"
@@ -79,11 +83,15 @@ class TransferFlow(StatesGroup):
     confirm = State()
 
 
+class SupportFlow(StatesGroup):
+    message = State()
+
+
 MORE = "Все разделы"
 
 
 def main_keyboard():
-    """Fast, compact navigation: Mini App, wallet, transfer and all sections."""
+    """Clear one-tap command center for the most common account actions."""
     webapp_url = (getattr(settings, "WEBAPP_URL", "") or "").strip()
     app_button = (
         KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=webapp_url))
@@ -94,26 +102,27 @@ def main_keyboard():
         keyboard=[
             [app_button],
             [KeyboardButton(text=WALLET), KeyboardButton(text=TRANSFER)],
+            [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
+            [KeyboardButton(text=GAMES), KeyboardButton(text=SUPPORT)],
             [KeyboardButton(text=MORE)],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Выберите действие TOKENS",
+        input_field_placeholder="TOKENS · выбери нужный раздел",
     )
 
 
 def more_keyboard():
-    """Secondary account actions are grouped in a compact reply keyboard."""
+    """Secondary tools remain available without crowding the main menu."""
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
-            [KeyboardButton(text=GT_BALANCE)],
-            [KeyboardButton(text=COMMUNITY), KeyboardButton(text="Помощь")],
+            [KeyboardButton(text=GT_BALANCE), KeyboardButton(text=COMMUNITY)],
+            [KeyboardButton(text="Помощь")],
             [KeyboardButton(text="← Главное меню")],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Дополнительные разделы",
+        input_field_placeholder="Дополнительные разделы TOKENS",
     )
 
 def cancel_keyboard():
@@ -168,6 +177,52 @@ def ensure_user(tg_user):
         return user.telegram_id
 
 
+
+def _wallet_balance_for_user(user_id: int) -> str:
+    with SessionLocal() as db:
+        return fmt(balance(db, user_id))
+
+
+def _history_for_user(user_id: int, limit: int = 15):
+    with SessionLocal() as db:
+        return [
+            {"sender_id": tx.sender_id, "kind": tx.kind,
+             "amount_units": tx.amount_units, "operation_id": tx.operation_id}
+            for tx in history(db, user_id, limit)
+        ]
+
+
+def _account_for_user(user_id: int):
+    with SessionLocal() as db:
+        user = db.get(User, user_id)
+        if user is None:
+            raise ValueError("Аккаунт не найден.")
+        return {"first_name": user.first_name, "username": user.username,
+                "telegram_id": user.telegram_id, "balance": fmt(balance(db, user_id))}
+
+
+def _gt_balance_for_user(user_id: int):
+    from app.services.game_tokens import get_balance
+    return get_balance(user_id)
+
+
+def _execute_transfer(sender_id: int, receiver_id: int, amount_text: str):
+    with SessionLocal() as db:
+        tx = send(db, sender_id, receiver_id, amount_text)
+        return tx.amount_units, tx.operation_id
+
+
+def _recipient_name(user_id: int):
+    with SessionLocal() as db:
+        recipient = db.get(User, user_id)
+        return recipient.first_name if recipient else "TOKENS USER"
+
+
+@lru_cache(maxsize=32)
+def _section_image_bytes(section: str, title: str, subtitle: str, detail: str = ""):
+    return create_section_image(section, title, subtitle, detail).getvalue()
+
+
 # --------------------------------------------------
 # IMAGE HELPERS
 # --------------------------------------------------
@@ -180,13 +235,21 @@ async def send_section(
     detail: str = "",
     caption: str = "",
 ):
-    """Send a fast text-first section; never wait for a third-party image host."""
+    """Send a locally rendered TOKENS section card without external image requests."""
     text = caption or f"<b>{html.escape(title)}</b>\n\n{html.escape(subtitle)}"
-    await message.answer(
-        text,
-        reply_markup=main_keyboard(),
-        parse_mode="HTML",
-    )
+    try:
+        image = await asyncio.to_thread(
+            _section_image_bytes, section, title, subtitle, detail
+        )
+        await message.answer_photo(
+            BufferedInputFile(image, filename="tokens-section.png"),
+            caption=text,
+            reply_markup=main_keyboard(),
+            parse_mode="HTML",
+        )
+    except Exception:
+        logger.exception("Local section artwork failed; sending text fallback")
+        await message.answer(text, reply_markup=main_keyboard(), parse_mode="HTML")
 
 
 async def send_operation_image(
@@ -198,13 +261,25 @@ async def send_operation_image(
     operation_id: str = "",
     caption: str = "",
 ):
-    """Deliver transaction receipts as text to avoid slow external photo downloads."""
+    """Deliver a branded local receipt image, with a text fallback."""
     text = caption or (
         f"<b>{html.escape(operation.title())}</b>\n"
         f"Сумма: <b>{amount:g} TKS</b>\n"
         f"Операция: <code>{html.escape(operation_id)}</code>"
     )
-    await bot.send_message(chat_id=chat_id, text=text, parse_mode="HTML")
+    try:
+        image = await asyncio.to_thread(
+            create_transaction_image, amount, operation, username, operation_id
+        )
+        await bot.send_photo(
+            chat_id=chat_id,
+            photo=BufferedInputFile(image.getvalue(), filename="tokens-receipt.png"),
+            caption=text,
+            parse_mode="HTML",
+        )
+    except Exception:
+        logger.exception("Local receipt artwork failed; sending text fallback")
+        await bot.send_message(chat_id=chat_id, text=text, parse_mode="HTML")
 
 
 async def show_home(message: Message, greeting=True):
@@ -218,23 +293,25 @@ async def show_home(message: Message, greeting=True):
         "• <b>История</b> — проверить последние операции.\n"
         "• <b>Аккаунт</b> — посмотреть профиль и Telegram ID.\n"
         "• <b>Game Tokens (GT)</b> — отдельный игровой счёт.\n"
-        "• <b>Сообщество</b> — получить личную ссылку-приглашение.\n\n"
-        "<b>С ЧЕГО НАЧАТЬ</b>\n"
-        "Нажмите «Кошелёк TKS», чтобы проверить баланс, или «Открыть приложение» для полного интерфейса. "
-        "Кнопка «Все разделы» покажет остальные возможности.\n\n"
+        "• <b>Мини-игры</b> — бесплатные анимации 🎲 🎯 🏀 ⚽ 🎳 без ставок и призов.\n"
+        "• <b>Поддержка</b> — автоответы на частые вопросы и связь с командой.\n\n"
+        "<b>БЫСТРЫЙ СТАРТ</b>\n"
+        "Выбери нужный раздел кнопкой ниже. Частые действия вынесены в главное меню, "
+        "дополнительные настройки и сообщество — в «Все разделы».\n\n"
         "<i>TKS — внутренние единицы учёта TOKENS, не банковский счёт и не криптовалюта. "
         "GT — отдельные игровые баллы: они не равны TKS и не конвертируются в них.</i>"
     )
     if greeting:
         try:
-            cover = create_section_image(
+            cover = await asyncio.to_thread(
+                _section_image_bytes,
                 "TOKENS · ЛИЧНЫЙ КАБИНЕТ",
                 "ВАШ TOKENS",
                 "АККАУНТ · БАЛАНС · ИСТОРИЯ",
                 "ОДИН ПРОСТОЙ ИНТЕРФЕЙС",
             )
             await message.answer_photo(
-                BufferedInputFile(cover.getvalue(), filename="tokens-welcome.png"),
+                BufferedInputFile(cover, filename="tokens-welcome.png"),
                 caption=caption,
                 reply_markup=main_keyboard(),
                 parse_mode="HTML",
@@ -284,12 +361,7 @@ async def menu_callback(callback: CallbackQuery, state: FSMContext):
         await community_handler(message)
     elif action == "games":
         await state.clear()
-        await message.answer(
-            "<b>Игры GT</b>\n\nОткройте Mini App, чтобы играть в Crash, Dice, Slots и Mines. "
-            "GT — отдельные игровые баллы: они не конвертируются в TOKENS и не выводятся.",
-            reply_markup=main_keyboard(),
-            parse_mode="HTML",
-        )
+        await show_games(message)
     elif action == "help":
         await state.clear()
         await help_handler(message)
@@ -312,12 +384,33 @@ async def menu_help_handler(message: Message):
     await help_handler(message)
 
 
+@dp.message(F.text == GAMES)
+async def games_menu_handler(message: Message):
+    await show_games(message)
+
+
+@dp.message(F.text == SUPPORT)
+async def support_menu_handler(message: Message, state: FSMContext):
+    await state.clear()
+    await show_support(message)
+
+
+@dp.message(F.text == SUPPORT_WRITE)
+async def support_write_handler(message: Message, state: FSMContext):
+    await state.set_state(SupportFlow.message)
+    await message.answer(
+        "Опиши вопрос одним сообщением. Не отправляй пароли, коды Telegram или платёжные данные. "
+        "Текст будет передан администраторам TOKENS.",
+        reply_markup=cancel_keyboard(),
+    )
+
+
 @dp.message(CommandStart())
 async def start_handler(message: Message, state: FSMContext):
     await state.clear()
 
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
     except ValueError as error:
         await message.answer(str(error))
         return
@@ -357,6 +450,113 @@ async def help_handler(message: Message):
     )
 
 
+
+async def show_support(message: Message):
+    await message.answer(
+        "<b>TOKENS · ЦЕНТР ПОДДЕРЖКИ</b>\n\n"
+        "<b>Кошелёк и баланс</b> — открой «Кошелёк TKS», затем «История операций».\n"
+        "<b>Перевод</b> — проверь Telegram ID получателя и статус операции в истории. Не отправляй повторно, пока статус неясен.\n"
+        "<b>Telegram Stars</b> — если Telegram подтвердил оплату, но баланс не обновился, не оплачивай повторно: создай обращение.\n"
+        "<b>Вход в приложение</b> — нажми «Открыть TOKENS» и проверь, что Telegram обновлён.\n\n"
+        "Не отправляй пароли, коды входа, данные карты или секретные данные.\n\n"
+        "Если ответ не помог, нажми «Написать в поддержку».",
+        reply_markup=ReplyKeyboardMarkup(
+            keyboard=[
+                [KeyboardButton(text=SUPPORT_WRITE)],
+                [KeyboardButton(text=BACK)],
+            ],
+            resize_keyboard=True,
+            is_persistent=True,
+        ),
+        parse_mode="HTML",
+    )
+
+
+@dp.message(SupportFlow.message)
+async def support_ticket_handler(message: Message, state: FSMContext):
+    if message.text in (CANCEL, BACK):
+        await state.clear()
+        await show_home(message, greeting=False)
+        return
+    if not message.text or not message.text.strip():
+        await message.answer("Пожалуйста, опиши вопрос текстом — так команда сможет быстрее разобраться.")
+        return
+    text = message.text.strip()
+    if len(text) > 2000:
+        await message.answer("Сообщение слишком длинное. Сократи его до 2 000 символов.")
+        return
+    admin_ids = sorted(getattr(settings, "ADMIN_IDS", set()))
+    if not admin_ids:
+        await state.clear()
+        await message.answer(
+            "Автоматическая справка доступна, но адресаты поддержки ещё не настроены. "
+            "Попробуй позже или используй /help.",
+            reply_markup=main_keyboard(),
+        )
+        logger.warning("Support ticket received but ADMIN_IDS is empty")
+        return
+    sender = message.from_user
+    ticket = (
+        "<b>НОВОЕ ОБРАЩЕНИЕ TOKENS</b>\n"
+        f"Пользователь: <a href=\"tg://user?id={sender.id}\">{html.escape(sender.full_name)}</a>\n"
+        f"Telegram ID: <code>{sender.id}</code>\n"
+        f"Username: @{html.escape(sender.username or 'не указан')}\n\n"
+        f"{html.escape(text)}\n\n"
+        f"Ответ пользователю: <code>/reply {sender.id} текст ответа</code>"
+    )
+    delivered = 0
+    for admin_id in admin_ids:
+        try:
+            await message.bot.send_message(admin_id, ticket, parse_mode="HTML")
+            delivered += 1
+        except Exception:
+            logger.exception("Could not deliver support ticket to admin %s", admin_id)
+    await state.clear()
+    if delivered:
+        await message.answer(
+            "Обращение отправлено команде TOKENS. Ответ придёт сюда в этот чат. "
+            "Не создавай дубликат — дождись ответа.",
+            reply_markup=main_keyboard(),
+        )
+    else:
+        await message.answer(
+            "Сейчас не удалось доставить обращение. Автоответы и /help остаются доступны; попробуй позже.",
+            reply_markup=main_keyboard(),
+        )
+
+
+@dp.message(Command("support"))
+async def support_command(message: Message, state: FSMContext):
+    await state.clear()
+    await show_support(message)
+
+
+@dp.message(Command("reply"))
+async def support_admin_reply(message: Message):
+    if message.from_user.id not in getattr(settings, "ADMIN_IDS", set()):
+        await message.answer("Эта команда доступна только команде поддержки.")
+        return
+    parts = (message.text or "").split(maxsplit=2)
+    if len(parts) < 3 or not parts[1].isdigit():
+        await message.answer("Формат: /reply TELEGRAM_ID текст ответа")
+        return
+    target_id = int(parts[1])
+    response = parts[2].strip()
+    if not response:
+        await message.answer("Добавь текст ответа.")
+        return
+    try:
+        await message.bot.send_message(
+            target_id,
+            "<b>Ответ поддержки TOKENS</b>\n\n" + html.escape(response),
+            parse_mode="HTML",
+        )
+        await message.answer("Ответ доставлен пользователю.")
+    except Exception:
+        logger.exception("Support reply delivery failed")
+        await message.answer("Не удалось отправить ответ. Проверь Telegram ID и доступность чата.")
+
+
 @dp.message(Command("cancel"))
 async def cancel_handler(message: Message, state: FSMContext):
     await state.clear()
@@ -370,10 +570,9 @@ async def cancel_handler(message: Message, state: FSMContext):
 @dp.message(F.text == WALLET)
 async def wallet_handler(message: Message):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
 
-        with SessionLocal() as db:
-            current_balance = fmt(balance(db, message.from_user.id))
+        current_balance = await asyncio.to_thread(_wallet_balance_for_user, message.from_user.id)
 
         await send_section(
             message,
@@ -402,10 +601,8 @@ async def wallet_handler(message: Message):
 @dp.message(F.text == GT_BALANCE)
 async def gt_balance_handler(message: Message):
     try:
-        ensure_user(message.from_user)
-        from app.services.game_tokens import get_balance
-
-        amount = get_balance(message.from_user.id)
+        await asyncio.to_thread(ensure_user, message.from_user)
+        amount = await asyncio.to_thread(_gt_balance_for_user, message.from_user.id)
         await send_section(
             message,
             "TOKENS GAMES",
@@ -434,7 +631,7 @@ async def gt_balance_handler(message: Message):
 @dp.message(F.text == TRANSFER)
 async def transfer_start(message: Message, state: FSMContext):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
     except ValueError as error:
         await message.answer(str(error))
         return
@@ -524,8 +721,7 @@ async def transfer_amount(message: Message, state: FSMContext):
         return
 
     try:
-        with SessionLocal() as db:
-            current_balance = Decimal(str(balance(db, message.from_user.id)))
+        current_balance = Decimal(str(await asyncio.to_thread(_wallet_balance_for_user, message.from_user.id)))
         if amount_value * Decimal("1000000") > current_balance:
             await message.answer("Недостаточно средств. Проверь баланс кошелька.")
             return
@@ -576,29 +772,26 @@ async def transfer_confirm(message: Message, state: FSMContext):
     # Prevent a second submission while the operation is executing.
     await state.clear()
     try:
-        with SessionLocal() as db:
-            transaction = send(db, message.from_user.id, receiver_id, amount_text)
-
-        amount = transaction.amount_units / 1_000_000
-        operation_id = transaction.operation_id
+        amount_units, operation_id = await asyncio.to_thread(
+            _execute_transfer, message.from_user.id, receiver_id, amount_text
+        )
+        amount = amount_units / 1_000_000
         await send_operation_image(
             message.bot, message.from_user.id, amount, "sent",
             message.from_user.first_name or "TOKENS USER", operation_id,
             ("<b>Перевод выполнен</b>\n\n"
              f"Получатель: <code>{receiver_id}</code>\n"
-             f"Сумма: <b>{fmt(transaction.amount_units)} TKS</b>\n"
+             f"Сумма: <b>{fmt(amount_units)} TKS</b>\n"
              f"Операция: <code>{html.escape(str(operation_id))}</code>"),
         )
         try:
-            with SessionLocal() as db:
-                recipient = db.get(User, receiver_id)
-                recipient_name = recipient.first_name if recipient else "TOKENS USER"
+            recipient_name = await asyncio.to_thread(_recipient_name, receiver_id)
             await send_operation_image(
                 message.bot, receiver_id, amount, "received", recipient_name,
                 operation_id,
                 ("<b>Получен перевод TOKENS</b>\n\n"
                  f"Отправитель: <code>{message.from_user.id}</code>\n"
-                 f"Сумма: <b>{fmt(transaction.amount_units)} TKS</b>\n"
+                 f"Сумма: <b>{fmt(amount_units)} TKS</b>\n"
                  f"Операция: <code>{html.escape(str(operation_id))}</code>"),
             )
         except Exception:
@@ -618,10 +811,9 @@ async def transfer_confirm(message: Message, state: FSMContext):
 @dp.message(F.text == HISTORY)
 async def history_handler(message: Message):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
 
-        with SessionLocal() as db:
-            transactions = history(db, message.from_user.id, 15)
+        transactions = await asyncio.to_thread(_history_for_user, message.from_user.id, 15)
 
         await send_section(
             message,
@@ -642,13 +834,13 @@ async def history_handler(message: Message):
         lines = ["<b>Последние операции:</b>\n"]
 
         for tx in transactions:
-            outgoing = tx.sender_id == message.from_user.id
+            outgoing = tx["sender_id"] == message.from_user.id
 
-            if tx.kind == "deposit":
+            if tx["kind"] == "deposit":
                 icon = ""
                 label = "Пополнение"
                 sign = "+"
-            elif tx.kind == "withdraw":
+            elif tx["kind"] == "withdraw":
                 icon = ""
                 label = "Списание"
                 sign = "−"
@@ -663,8 +855,8 @@ async def history_handler(message: Message):
 
             lines.append(
                 f"{icon} <b>{label}</b>\n"
-                f"{sign}{fmt(tx.amount_units)} TKS\n"
-                f"<code>{tx.operation_id}</code>"
+                f"{sign}{fmt(tx['amount_units'])} TKS\n"
+                f"<code>{tx["operation_id"]}</code>"
             )
 
         await message.answer(
@@ -685,15 +877,13 @@ async def history_handler(message: Message):
 @dp.message(F.text == ACCOUNT)
 async def account_handler(message: Message):
     try:
-        ensure_user(message.from_user)
+        await asyncio.to_thread(ensure_user, message.from_user)
 
-        with SessionLocal() as db:
-            user = db.get(User, message.from_user.id)
-            current_balance = fmt(balance(db, message.from_user.id))
+        user = await asyncio.to_thread(_account_for_user, message.from_user.id)
 
         username = (
-            f"@{html.escape(user.username)}"
-            if user.username
+            f"@{html.escape(user['username'])}"
+            if user["username"]
             else "Не указан"
         )
 
@@ -701,14 +891,14 @@ async def account_handler(message: Message):
             message,
             "TOKENS ACCOUNT",
             "YOUR PROFILE",
-            html.escape(user.first_name),
-            f"ID: {user.telegram_id}",
+            html.escape(user['first_name']),
+            f"ID: {user['telegram_id']}",
             (
                 " <b>Твой TOKENS Account</b>\n\n"
-                f"Имя: {html.escape(user.first_name)}\n"
+                f"Имя: {html.escape(user['first_name'])}\n"
                 f"Username: {username}\n"
-                f"Telegram ID: <code>{user.telegram_id}</code>\n"
-                f"Баланс: <b>{current_balance} TKS</b>"
+                f"Telegram ID: <code>{user['telegram_id']}</code>\n"
+                f"Баланс: <b>{user['balance']} TKS</b>"
             ),
         )
 
@@ -778,11 +968,13 @@ def award_social_xp(user_id: int) -> int:
 async def social_games_help(message: Message):
     await message.answer(
         "<b>TOKENS · SOCIAL GAMES</b>\n\n"
-        "/roulette — бесплатная рулетка 0–36\n"
-        "/dice — бросок кубика\n"
-        "/coin — орёл или решка\n\n"
-        "Игры доступны в личке и группах. Это развлекательные раунды без ставок и денежных призов. "
-        "За активность можно получить до 5 XP в день.",
+        "/dice — кубик 🎲\n"
+        "/dart — дартс 🎯\n"
+        "/basketball — баскетбол 🏀\n"
+        "/football — футбол ⚽\n"
+        "/bowling — боулинг 🎳\n\n"
+        "Это анимации Telegram без ставок и списаний TKS/GT. "
+        "Доступны в личных чатах и группах.",
         parse_mode="HTML",
     )
 
@@ -822,6 +1014,74 @@ async def social_coin(message: Message):
         + (f"\n+{xp} XP за активность" if xp else ""),
         parse_mode="HTML",
     )
+
+
+
+# --------------------------------------------------
+# TELEGRAM ANIMATION GAMES — NO STAKES OR PRIZES
+# --------------------------------------------------
+
+async def show_games(message: Message):
+    await message.answer(
+        "<b>TOKENS · МИНИ-ИГРЫ</b>\n\n"
+        "Это короткие развлекательные анимации Telegram. Никаких ставок, платежей, "
+        "списаний TKS/GT или денежных призов нет. Анимации не влияют на баланс.\n\n"
+        "Выбери анимацию:",
+        reply_markup=ReplyKeyboardMarkup(
+            keyboard=[
+                [KeyboardButton(text="🎲 Кубик"), KeyboardButton(text="🎯 Дартс")],
+                [KeyboardButton(text="🏀 Баскетбол"), KeyboardButton(text="⚽ Футбол")],
+                [KeyboardButton(text="🎳 Боулинг")],
+                [KeyboardButton(text=BACK)],
+            ],
+            resize_keyboard=True,
+            is_persistent=True,
+        ),
+        parse_mode="HTML",
+    )
+
+
+async def send_fun_animation(message: Message, emoji: str, label: str):
+    try:
+        result = await message.answer_dice(emoji=emoji)
+        await message.answer(f"{label}: анимация завершена.")
+    except Exception:
+        logger.exception("Telegram animation %s failed", emoji)
+        await message.answer("Telegram сейчас не смог показать анимацию. Попробуй ещё раз.")
+
+
+@dp.message(F.text == "🎲 Кубик")
+async def fun_dice_handler(message: Message):
+    await send_fun_animation(message, "🎲", "Кубик")
+
+
+@dp.message(F.text == "🎯 Дартс")
+@dp.message(Command("dart"))
+async def fun_darts_handler(message: Message):
+    await send_fun_animation(message, "🎯", "Дартс")
+
+
+@dp.message(F.text == "🏀 Баскетбол")
+@dp.message(Command("basketball"))
+async def fun_basketball_handler(message: Message):
+    await send_fun_animation(message, "🏀", "Баскетбол")
+
+
+@dp.message(F.text == "⚽ Футбол")
+@dp.message(Command("football"))
+async def fun_football_handler(message: Message):
+    await send_fun_animation(message, "⚽", "Футбол")
+
+
+@dp.message(F.text == "🎳 Боулинг")
+@dp.message(Command("bowling"))
+async def fun_bowling_handler(message: Message):
+    await send_fun_animation(message, "🎳", "Боулинг")
+
+
+@dp.message(Command("games"))
+async def games_command_handler(message: Message):
+    await show_games(message)
 
 
 # --------------------------------------------------
@@ -1370,11 +1630,16 @@ async def main():
 
     bot = Bot(token=settings.BOT_TOKEN)
     commands = [
-        BotCommand(command="start", description="Открыть TOKENS"),
-        BotCommand(command="games", description="Список бесплатных игр"),
-        BotCommand(command="roulette", description="Бесплатная рулетка"),
-        BotCommand(command="dice", description="Бросить кости"),
-        BotCommand(command="coin", description="Подбросить монетку"),
+        BotCommand(command="start", description="Главное меню TOKENS"),
+        BotCommand(command="menu", description="Открыть главное меню"),
+        BotCommand(command="help", description="Инструкции по разделам"),
+        BotCommand(command="support", description="Автоответы и поддержка"),
+        BotCommand(command="games", description="Бесплатные анимации"),
+        BotCommand(command="dice", description="Анимация кубика"),
+        BotCommand(command="dart", description="Анимация дартса"),
+        BotCommand(command="basketball", description="Анимация баскетбола"),
+        BotCommand(command="football", description="Анимация футбола"),
+        BotCommand(command="bowling", description="Анимация боулинга"),
     ]
     try:
         await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
