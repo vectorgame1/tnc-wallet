@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#173b32">
-<meta name="description" content="TOKENS — единое пространство цифровой экосистемы">
+<meta name="theme-color" content="#07090b">
+<meta name="description" content="TOKENS — ваш аккаунт, кошелёк и игровая экосистема.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>TOKENS — Your Account</title>
@@ -124,7 +124,95 @@ input::placeholder,textarea::placeholder{color:#737b83!important}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#aeb7bf!important}
 @media(prefers-reduced-motion:no-preference){.card,.btn,.nav button{transition:background .18s,border-color .18s,color .18s,transform .18s}}
 
+
+/* TOKENS complete interface system */
+:root{color-scheme:dark;--canvas:#07090b;--surface:#101316;--surface-2:#171c20;--ink:#f2f4f5;--muted:#929ba3;--line:#262d33;--forest:#e8ecef;--forest-2:#cbd2d8;--copper:#d8dde1;--copper-soft:#20262b;--good:#b7efc5;--bad:#ff9a9a;--radius:18px}
+html,body{background:#07090b!important;color:#f2f4f5!important}
+.shell{background:#07090b!important}
+.sidebar{background:#0b0e11!important;border-color:#22292f!important;color:#f2f4f5!important}
+.brandmark{background:#f1f3f5!important;color:#090b0d!important;border-radius:13px}
+.brandtag,.navlabel,.sideversion{color:#707b84!important}
+.nav button{color:#9ba5ad!important;border-radius:12px;padding:13px 14px;font-size:12px}
+.nav button:hover{background:#171d22!important;color:#fff!important}
+.nav button.active{background:#eef1f3!important;color:#080a0c!important;border-color:#eef1f3!important;box-shadow:0 8px 24px #0008}
+.online{background:#11161a!important;border-color:#293139!important}
+main{background:#07090b!important}
+.topbar{margin-bottom:28px}
+.topbar h1{font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;font-size:clamp(27px,3vw,36px)!important;font-weight:800!important;letter-spacing:-.055em!important}
+.eyebrow,.masthead-label{color:#9ca6ae!important;letter-spacing:.18em!important}
+.card,.stat{background:linear-gradient(145deg,#14191d,#0d1013)!important;border:1px solid #293138!important;border-radius:18px!important;box-shadow:0 16px 42px #0005!important}
+.card h2,.card h3,.sectionhead h2{color:#f3f5f6!important}
+.hero,.home-masthead,.history-hero,.shop-masthead{background:#11171b!important;border:1px solid #303940!important;border-radius:20px!important}
+.hero:before{filter:grayscale(1) brightness(.35)!important}
+.home-masthead-photo,.history-hero-photo,.shop-photo,.wallet-photo,.transfer-visual{filter:grayscale(1) brightness(.42)!important}
+.home-masthead h2{font-family:Inter,system-ui,sans-serif!important;font-weight:850!important;letter-spacing:-.07em!important}
+.home-masthead h2 span{color:#aeb8bf!important}
+.home-masthead p,.hero .muted,.history-hero p,.shop-masthead p{color:#b4bdc4!important}
+.btn{background:#171d22!important;color:#eef1f3!important;border:1px solid #343d45!important;border-radius:11px!important;padding:12px 16px!important;font-weight:750!important;min-height:42px}
+.btn:hover{background:#242c33!important;border-color:#75818a!important;transform:translateY(-1px)}
+.btn.gold{background:#edf0f2!important;color:#090b0d!important;border-color:#edf0f2!important}
+.btn.gold:hover{background:#cbd2d8!important;color:#090b0d!important}
+.linkbtn{color:#dce1e5!important}
+.iconbtn{background:#14191d!important;border:1px solid #303940!important;color:#eef1f3!important}
+.avatar{background:#e8ecef!important;color:#080a0c!important}
+.pill{background:#1d2429!important;border:1px solid #343d44!important;color:#d9dfe3!important}
+.info,.settingsrow,td{border-color:#252c32!important}
+th{color:#929ca4!important;border-color:#303840!important}
+td{color:#e4e8eb!important}
+.tx{background:#12171b!important;border-color:#2a3239!important;border-radius:13px!important}
+.txicon,.photo,.coin-badge{background:#242c32!important;color:#edf0f2!important}
+.statlabel,.muted,.handle,.txmeta{color:#929ba3!important}
+.statvalue,.balance{color:#f3f5f6!important}
+.field label{color:#a5afb7!important}
+.field input,.field select,.field textarea,.search{background:#090c0f!important;color:#f2f4f5!important;border:1px solid #303940!important;border-radius:11px!important}
+.field input:focus,.search:focus{border-color:#aab4bc!important;box-shadow:0 0 0 3px #aab4bc22!important}
+.segmented{background:#0a0e11!important;border-color:#2b333a!important}
+.segmented button{color:#a7b0b7!important}
+.segmented button.active{background:#303940!important;color:#fff!important}
+.notice{background:#171d22!important;border-color:#343d44!important;color:#cbd2d8!important;border-radius:12px!important}
+.featuregrid .feature{min-height:190px}
+.feature .featureicon{color:#d5dbe0!important}
+.pageintro{border-color:#293139!important}
+.pageintro h2{font-family:Inter,system-ui,sans-serif!important;font-weight:850!important;letter-spacing:-.06em!important}
+.home-masthead{grid-template-columns:1.2fr .8fr}
+.mobilebar{background:rgba(9,12,15,.96)!important;border-top:1px solid #293139!important;backdrop-filter:blur(20px)}
+.mobilebar button{color:#929da5!important}
+.mobilebar button.active{color:#fff!important}
+.mobilebar button.active:before{background:#e9edf0!important}
+.mobile-more,.mobile-more-menu{background:#11161a!important;border:1px solid #303940!important}
+.mobile-more button,.mobile-more-menu button{color:#e8ecef!important}
+.toast{background:#eef1f3!important;color:#080a0c!important}
+.game-animation{background:#0c1013!important;border-color:#303940!important}
+.game-animation strong,.slot-reels b{color:#f2f4f5!important}
+.slot-reels b{background:#171d22!important;border-color:#343d44!important}
+.mine-grid i{background:#424c54!important}
+.bubble.user{background:#293239!important;color:#f4f6f7!important}
+.chat-messages{background:#0a0e11!important;border-color:#303940!important}
+#page-shop .shop-masthead{min-height:210px}
+#page-shop .package-grid .btn{min-height:58px}
+#page-shop .payment-step{display:flex;align-items:center;gap:12px;padding:12px;background:#151b20;border:1px solid #2d363d;border-radius:12px;font-size:12px}
+#page-shop .payment-step b{color:#eef1f3;font-size:20px}
+@media(max-width:700px){
+ main{padding:18px 14px calc(105px + var(--safeB))!important}
+ .topbar h1{font-size:27px!important}
+ .card{padding:18px!important}
+ .home-masthead{grid-template-columns:1fr;min-height:0}
+ .home-masthead-copy{padding:25px!important}
+ .home-masthead-photo{min-height:110px!important}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat{padding:12px!important}
+ .statvalue{font-size:19px!important}
+ .mobilebar{padding:8px 5px calc(8px + var(--safeB))!important}
+ .mobilebar button{font-size:9px!important}
+ .pageintro h2{font-size:29px!important}
+ #page-shop .grid.twocol{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .card,.btn,.nav button,.mobilebar button{transition:all .18s ease}
+ .page.active{animation:pagein .2s ease both}
+}
 </style>
+<link rel="stylesheet" href="/app/tokens.css?v=20261201">
 </head>
 <body data-page="home">
 <canvas id="network-layer" aria-hidden="true"></canvas>
@@ -141,6 +229,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </nav>
   <div class="navlabel" style="margin-top:25px">EXPLORE</div>
   <nav class="nav" aria-label="Экосистема">
+    <button data-page="shop"><span class="navicon">＋</span>Пополнение</button>
     <button data-page="games"><span class="navicon">◇</span>Игры GT</button>
     <button data-page="rewards"><span class="navicon">✧</span>Прогресс</button>
     <button data-page="admin" id="admin-nav" hidden><span class="navicon">⚙</span>Администрирование</button>
@@ -217,22 +306,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 
 
-<section class="page" id="page-games"><div class="pageintro"><div class="eyebrow">TOKENS PLAY / SERVER CONTROLLED</div><h2>Игры GT</h2><p>GT — отдельные закрытые игровые баллы. Они не являются TKS, не конвертируются в TKS и не выводятся.</p></div>
-<article class="card social-games-card" style="margin-bottom:16px">
- <div class="cardhead"><div><div class="eyebrow">TOKENS SOCIAL / FREE PLAY</div><h3 style="margin:4px 0">Быстрые игры</h3><p class="muted tiny">Рулетка, кости и монетка. Без ставок и платного входа.</p></div><span class="pill">FREE</span></div>
- <div class="quickrow" style="margin-top:14px"><button class="btn" data-social-game="roulette">Рулетка</button><button class="btn" data-social-game="dice">Кости</button><button class="btn" data-social-game="coin">Монетка</button></div>
- <div id="social-game-result" class="result" aria-live="polite" style="margin-top:14px">Выбери игру — результат будет рассчитан на сервере.</div>
- <div class="muted tiny" id="social-game-xp" style="margin-top:8px">До +5 XP в день за социальные игры.</div>
-</article>
-<div class="card game-wallet" style="margin-bottom:16px"><div class="cardhead"><div><div class="eyebrow">GT WALLET</div><div class="balance" id="gt-balance" style="font-size:clamp(32px,5vw,48px)">—</div><div class="currency">GAME TOKENS</div></div><button class="btn" id="gt-refresh">Обновить баланс</button></div><div class="notice">Курс пополнения: 1 Telegram Star = 5 000 GT. Зачисление подтверждается Telegram.</div><div class="quickrow" style="margin-top:14px"><input id="gt-stars" type="number" min="1" max="10000" value="10" class="search" style="max-width:150px" aria-label="Количество Stars"><button class="btn gold" id="gt-buy">Пополнить за Stars</button></div></div>
-<div class="grid twocol game-grid">
-<article class="card game-card"><div class="eyebrow">01 / CRASH</div><h3>Crash</h3><p class="muted tiny">Серверный раунд с целевым множителем.</p><div class="field"><label for="crash-stake">Ставка GT</label><input id="crash-stake" type="number" min="1" max="100000000" value="100"></div><div class="field"><label for="crash-target">Целевой множитель</label><input id="crash-target" type="number" min="1.1" max="10" step="0.01" value="2"></div><button class="btn gold block game-action" data-game="crash">Играть в Crash</button></article>
-<article class="card game-card"><div class="eyebrow">02 / DICE</div><h3>Dice</h3><p class="muted tiny">Серверный бросок и расчёт выплаты.</p><div class="field"><label for="dice-stake">Ставка GT</label><input id="dice-stake" type="number" min="1" max="100000000" value="100"></div><div class="field"><label for="dice-chance">Шанс выигрыша: <span id="dice-chance-label">50</span>%</label><input id="dice-chance" type="range" min="5" max="95" value="50"></div><button class="btn gold block game-action" data-game="dice">Играть в Dice</button></article>
-<article class="card game-card"><div class="eyebrow">03 / SLOTS</div><h3>Slots</h3><p class="muted tiny">Три серверных символа. Выплата зависит от комбинации.</p><div class="field"><label for="slots-stake">Ставка GT</label><input id="slots-stake" type="number" min="1" max="100000000" value="100"></div><button class="btn gold block game-action" data-game="slots">Запустить Slots</button></article>
-<article class="card game-card"><div class="eyebrow">04 / MINES</div><h3>Mines</h3><p class="muted tiny">Сервер проверяет выбранное число безопасных клеток.</p><div class="field"><label for="mines-stake">Ставка GT</label><input id="mines-stake" type="number" min="1" max="100000000" value="100"></div><div class="grid twocol"><div class="field"><label for="mines-count">Количество мин</label><input id="mines-count" type="number" min="1" max="24" value="3"></div><div class="field"><label for="mines-picks">Клеток выбрать</label><input id="mines-picks" type="number" min="1" max="24" value="1"></div></div><button class="btn gold block game-action" data-game="mines">Играть в Mines</button></article>
-<article class="card game-result-card"><div class="eyebrow">ROUND RESULT</div><h3>Результат раунда</h3><div id="game-animation" class="game-animation" aria-live="polite"><span class="game-animation-label">ОЖИДАНИЕ РАУНДА</span><strong>READY</strong></div><div id="game-result" class="empty">Сделайте ход — сервер вернёт результат и новый баланс GT.</div><div class="quickrow" style="margin-top:12px"><button class="btn" id="gt-history-refresh">Обновить историю</button></div></article>
-</div><div class="sectionhead"><h2>Игровые операции</h2></div><div class="transactions" id="gt-history"><div class="empty">История появится после загрузки.</div></div><div class="sectionhead"><h2>История раундов</h2></div><div class="transactions" id="gt-round-history"><div class="empty">Раундов пока нет.</div></div>
-<div class="notice">Все игровые результаты и изменения GT подтверждаются сервером. GT остаются закрытыми игровыми баллами.</div></section>
+<section class="page" id="page-shop">
+ <div class="pageintro"><div class="eyebrow">ACCOUNT / TELEGRAM STARS</div><h2>Пополнение TOKENS</h2><p>Выберите пакет или укажите свою сумму. Баланс изменится только после подтверждения успешного платежа Telegram.</p></div>
+ <div class="shop-masthead"><div><span class="eyebrow">ADD FUNDS TO YOUR ACCOUNT</span><h3>Пополнение<br>без лишних шагов.</h3><p>Счёт создаётся сервером, оплата подтверждается Telegram.</p></div><div class="shop-photo" role="img" aria-label="Абстрактная технологическая композиция"></div></div>
+ <div class="grid twocol">
+  <article class="card"><div class="eyebrow">01 / PACKAGES</div><h3 style="margin:10px 0 6px">Готовые пакеты</h3><p class="muted tiny">Тариф: 1 TOKENS = 50 Telegram Stars.</p><div class="grid twocol package-grid" style="margin-top:17px"><button class="btn gold" data-shop-amount="1">1 TOKENS <span class="muted">· 50 Stars</span></button><button class="btn" data-shop-amount="10">10 TOKENS <span class="muted">· 500 Stars</span></button><button class="btn" data-shop-amount="100">100 TOKENS <span class="muted">· 5 000 Stars</span></button><button class="btn" data-shop-amount="1000">1 000 TOKENS <span class="muted">· 50 000 Stars</span></button></div></article>
+  <article class="card"><div class="eyebrow">02 / CUSTOM AMOUNT</div><h3 style="margin:10px 0 6px">Своя сумма</h3><p class="muted tiny">Сервер рассчитает стоимость и создаст счёт.</p><div class="field"><label for="shop-custom-amount">КОЛИЧЕСТВО TOKENS</label><input id="shop-custom-amount" type="number" min="0.000001" max="1000000" step="0.000001" placeholder="Например, 25"></div><div class="info"><span class="muted">Расчётная стоимость</span><strong id="shop-custom-stars">— Stars</strong></div><button class="btn gold block" id="shop-custom-buy">Создать счёт Telegram Stars</button></article>
+ </div>
+ <article class="card payment-steps" style="margin-top:17px"><div class="eyebrow">PAYMENT PROTECTION</div><h3 style="margin:10px 0">Как проходит пополнение</h3><div class="grid twocol"><div class="payment-step"><b>01</b><span>Сервер создаёт заказ</span></div><div class="payment-step"><b>02</b><span>Вы подтверждаете счёт в Telegram</span></div><div class="payment-step"><b>03</b><span>Telegram подтверждает оплату</span></div><div class="payment-step"><b>04</b><span>Сервер зачисляет TOKENS на баланс</span></div></div><div class="notice">Не отправляйте Stars или деньги вручную другим пользователям. TOKENS — внутренний баланс экосистемы.</div></article>
+</section>
+
+<section class="page" id="page-games">
+ <div class="pageintro"><div class="eyebrow">TOKENS PLAY / FREE MODE</div><h2>Играй. Получай опыт.</h2><p>Бесплатные мини-игры, ежедневный опыт и достижения. Игровые балансы и покупки не используются для участия в играх.</p></div>
+ <article class="card social-games-card" style="margin-bottom:16px">
+  <div class="cardhead"><div><div class="eyebrow">QUICK PLAY / NO STAKES</div><h3 style="margin:4px 0">Быстрые игры</h3><p class="muted tiny">Три короткие игры — без ставок, покупок и денежных призов.</p></div><span class="pill">FREE</span></div>
+  <div class="quickrow" style="margin-top:14px"><button class="btn" data-social-game="roulette">Рулетка</button><button class="btn" data-social-game="dice">Кости</button><button class="btn" data-social-game="coin">Монетка</button></div>
+  <div id="social-game-result" class="result" aria-live="polite" style="margin-top:14px">Выбери игру — результат рассчитает сервер.</div>
+  <div class="muted tiny" id="social-game-xp" style="margin-top:8px">За социальные игры можно получить до 5 XP в день.</div>
+ </article>
+ <div class="grid twocol" style="margin-bottom:16px">
+  <article class="card"><div class="eyebrow">PROGRESSION / XP</div><h3 style="margin:8px 0">Следующий уровень</h3><p class="muted tiny">Собирай опыт за ежедневную активность и открывай новые уровни.</p><button class="btn gold" style="margin-top:12px" data-go="rewards">Мой прогресс и достижения</button></article>
+  <article class="card game-wallet"><div class="eyebrow">LEGACY ACCOUNT / GT</div><div class="balance" id="gt-balance" style="font-size:clamp(32px,5vw,48px)">—</div><div class="currency">СОХРАНЁННЫЙ БАЛАНС GT</div><button class="btn" id="gt-refresh" style="margin-top:13px">Обновить баланс</button><div class="notice">Существующий баланс GT и история сохранены. Пополнение GT и игровые раунды со ставками отключены; баланс не списывается в бесплатных играх.</div></article>
+ </div>
+ <div class="sectionhead"><h2>История операций GT</h2><button class="btn" id="gt-history-refresh">Обновить</button></div>
+ <div class="transactions" id="gt-history"><div class="empty">История появится после загрузки.</div></div>
+ <div class="sectionhead"><h2>Архив игровых раундов</h2></div>
+ <div class="transactions" id="gt-round-history"><div class="empty">Архив появится после загрузки.</div></div>
+</section>
 
 <section class="page" id="page-rewards"><div class="pageintro"><div class="eyebrow">PROGRESS / COMMUNITY</div><h2>Прогресс и достижения</h2><p>Статистика считается по завершённым серверным раундам. Это рейтинг активности без денежного призового фонда.</p></div><div class="grid twocol"><article class="card"><div class="eyebrow">МОЯ СТАТИСТИКА</div><div class="grid twocol progress-grid" style="margin-top:14px"><div><div class="muted tiny">Раунды</div><div class="balance" id="progress-rounds">—</div></div><div><div class="muted tiny">Победы</div><div class="balance" id="progress-wins">—</div></div><div><div class="muted tiny">Игр опробовано</div><div class="balance" id="progress-games">—</div></div><div><div class="muted tiny">Чистый результат</div><div class="balance" id="progress-net">—</div></div></div><button class="btn block" id="progress-refresh" style="margin-top:16px">Обновить прогресс</button></article><article class="card"><div class="eyebrow">WEEKLY LEADERBOARD</div><h3>Рейтинг недели</h3><p class="muted tiny">Сначала количество побед, затем чистый результат. Без денежных призов.</p><div id="weekly-leaderboard" class="transactions"><div class="empty">Загрузка рейтинга…</div></div></article></div><div class="sectionhead"><h2>Мои достижения</h2></div><div class="grid twocol" id="achievement-list"><article class="card"><div class="empty">Достижения появятся после загрузки прогресса.</div></article></div></section>
 
@@ -245,7 +345,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="wallet"><span>◈</span>Кошелёк</button><button data-page="transfer"><span>⇄</span>Перевод</button><button data-page="history"><span>◷</span>История</button><button type="button" id="mobile-more"><span>•••</span>Ещё</button>
 </nav>
 <div class="mobile-more" id="mobile-more-menu" aria-label="Дополнительные разделы">
-<button data-page="games">Игры GT</button><button data-page="rewards">Прогресс</button><button data-page="profile">Профиль</button><button data-page="admin" id="admin-mobile" hidden>Админ</button>
+<button data-page="games">Игры GT</button><button data-page="shop">Пополнение</button><button data-page="rewards">Прогресс</button><button data-page="profile">Профиль</button><button data-page="admin" id="admin-mobile" hidden>Админ</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -331,33 +431,35 @@ async function refreshProgress(){
  const items=l.items||[];
  $('weekly-leaderboard').innerHTML=items.length?items.map(x=>'<div class="tx"><div class="txicon">'+Number(x.place)+'</div><div class="txmain"><div class="txtitle">'+safe(x.name)+(x.is_me?' · ВЫ':'')+'</div><div class="txmeta">'+Number(x.wins)+' побед · '+Number(x.rounds)+' раундов</div></div><div class="txamount '+(Number(x.net)>=0?'positive':'negative')+'">'+(Number(x.net)>0?'+':'')+Number(x.net).toLocaleString('ru-RU')+' GT</div></div>').join(''):'<div class="empty">За последние 7 дней раундов пока нет.</div>';
 }
-$('progress-refresh')?.addEventListener('click',()=>refreshProgress().catch(e=>toast(e.message)));
-function animateGame(game){
- const stage=$('game-animation');stage.className='game-animation active game-'+game;
- const visuals={crash:'<strong class="crash-multiplier">1.00×</strong><span class="game-animation-label">РАУНД ЗАПУЩЕН</span>',dice:'<strong class="dice-face">⚄</strong><span class="game-animation-label">БРОСОК КУБИКА</span>',slots:'<div class="slot-reels"><b>7</b><b>◆</b><b>7</b></div><span class="game-animation-label">ВРАЩЕНИЕ БАРАБАНОВ</span>',mines:'<div class="mine-grid"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i></div><span class="game-animation-label">ПРОВЕРКА КЛЕТОК</span>'};
- stage.innerHTML=visuals[game]||'<strong>...</strong>';
-}
-async function playGame(game){
- const config={crash:{stake:Number($('crash-stake').value),target:Number($('crash-target').value)},dice:{stake:Number($('dice-stake').value),chance:Number($('dice-chance').value)},slots:{stake:Number($('slots-stake').value)},mines:{stake:Number($('mines-stake').value),mines:Number($('mines-count').value),picks:Number($('mines-picks').value)}}[game];
- if(!config||!Number.isSafeInteger(config.stake)||config.stake<1){toast('Укажите корректную ставку GT.');return}
- const btn=document.querySelector('[data-game="'+game+'"]');btn.disabled=true;const label=btn.textContent;btn.textContent='Раунд идёт…';animateGame(game);const started=Date.now();
+// TOKENS Shop: invoice creation is server-side; balance changes only after Telegram confirms payment.
+async function createTncInvoice(amount){
+ if(!initData){toast('Откройте приложение через Telegram.');return}
+ const value=String(amount??'').trim().replace(',','.');
+ if(!/^\\d+(?:\\.\\d{1,6})?$/.test(value)||Number(value)<=0||Number(value)>1000000){toast('Укажи сумму от 0.000001 до 1 000 000 TOKENS, максимум 6 знаков после запятой.');return}
+ const buttons=[...document.querySelectorAll('[data-shop-amount]')];buttons.forEach(b=>b.disabled=true);
+ const custom=$('shop-custom-buy');if(custom)custom.disabled=true;
  try{
-  const endpoint=game==='crash'?'/api/games/crash/play':'/api/games/'+game+'/play';
-  const d=await api(endpoint,{method:'POST',body:JSON.stringify(config)});
-  const remaining=Math.max(0,850-(Date.now()-started));if(remaining)await new Promise(resolve=>setTimeout(resolve,remaining));
-  $('game-animation').classList.add('settled');$('game-animation').innerHTML='<span class="game-animation-label">РЕЗУЛЬТАТ ПОДТВЕРЖДЁН СЕРВЕРОМ</span><strong>'+(d.won?'WIN':'ROUND COMPLETE')+'</strong>';
-  $('game-result').className='';$('game-result').innerHTML='<div class="eyebrow">'+safe(game.toUpperCase())+' · '+(d.won?'ПОБЕДА':'РАУНД ЗАВЕРШЁН')+'</div><div class="statvalue">'+(d.won?'+':'')+Number(d.net).toLocaleString('ru-RU')+' GT</div><div class="tiny muted">Ставка: '+Number(d.stake).toLocaleString('ru-RU')+' GT · Выплата: '+Number(d.payout).toLocaleString('ru-RU')+' GT</div><div class="tiny muted">Результат: '+safe(d.outcome||(d.crash_at?'Crash at '+d.crash_at+'x':(d.roll?'Roll '+d.roll:'—')))+'</div><div class="tiny muted">Баланс: '+Number(d.balance).toLocaleString('ru-RU')+' GT</div>';
-  await Promise.all([refreshGT(),refreshGTHistory()]);
- }catch(e){$('game-animation').classList.remove('active');$('game-animation').innerHTML='<span class="game-animation-label">РАУНД НЕ ПОДТВЕРЖДЁН</span><strong>ERROR</strong>';toast(e.message)}
- finally{btn.disabled=false;btn.textContent=label}
+  const d=await api('/api/shop/invoice',{method:'POST',body:JSON.stringify({amount:value})});
+  if(!d.invoice_url)throw new Error('Telegram не вернул ссылку на счёт.');
+  if(tg?.openInvoice){
+   tg.openInvoice(d.invoice_url,status=>{
+    if(status==='paid'){toast('Telegram подтвердил оплату. Обновляем баланс…');refresh().catch(()=>{});}
+    else if(status==='failed')toast('Telegram не подтвердил оплату. Баланс не изменён.');
+    else if(status==='cancelled')toast('Оплата отменена. Баланс не изменён.');
+   });
+  }else{window.open(d.invoice_url,'_blank','noopener,noreferrer');toast('Счёт создан. Заверши оплату в Telegram.');}
+ }catch(e){toast('Не удалось создать счёт: '+e.message)}
+ finally{buttons.forEach(b=>b.disabled=false);if(custom)custom.disabled=false}
 }
-$('dice-chance')?.addEventListener('input',e=>$('dice-chance-label').textContent=e.target.value);
+document.querySelectorAll('[data-shop-amount]').forEach(b=>b.addEventListener('click',()=>createTncInvoice(b.dataset.shopAmount)));
+$('shop-custom-amount')?.addEventListener('input',e=>{const n=Number(e.target.value);$('shop-custom-stars').textContent=Number.isFinite(n)&&n>0&&n<=1000000?(n*50).toLocaleString('ru-RU',{maximumFractionDigits:2})+' Stars':'— Stars'});
+$('shop-custom-buy')?.addEventListener('click',()=>createTncInvoice($('shop-custom-amount').value));
+$('progress-refresh')?.addEventListener('click',()=>refreshProgress().catch(e=>toast(e.message)));
 document.querySelectorAll('[data-social-game]').forEach(btn=>btn.addEventListener('click',async()=>{const game=btn.dataset.socialGame,all=[...document.querySelectorAll('[data-social-game]')],result=$('social-game-result'),xp=$('social-game-xp');all.forEach(x=>x.disabled=true);result.textContent='Запускаем раунд…';try{const d=await api('/api/social-games/'+game,{method:'POST'});if(game==='roulette'){const color={red:'красное',black:'чёрное',green:'зелёное'}[d.result.color]||d.result.color;result.textContent='РУЛЕТКА · '+d.result.number+' · '+color;}else if(game==='dice'){result.textContent='КОСТИ · выпало '+d.result.value;}else{result.textContent='МОНЕТКА · '+(d.result.side==='heads'?'ОРЁЛ':'РЕШКА');}xp.textContent=d.xp_awarded?'Получено +'+d.xp_awarded+' XP · всего '+d.xp+' XP · уровень '+d.level:'Сегодня лимит XP за социальные игры уже получен · всего '+d.xp+' XP';}catch(e){result.textContent=e.message;}finally{all.forEach(x=>x.disabled=false);}}));
 document.querySelectorAll('.game-action').forEach(b=>b.addEventListener('click',()=>playGame(b.dataset.game)));
 $('gt-refresh')?.addEventListener('click',()=>refreshGT().catch(e=>toast(e.message)));
 $('gt-history-refresh')?.addEventListener('click',()=>refreshGTHistory().catch(e=>toast(e.message)));
-$('gt-buy')?.addEventListener('click',async()=>{const stars=Number($('gt-stars').value);if(!Number.isSafeInteger(stars)||stars<1){toast('Введите количество Stars от 1.');return}try{const d=await api('/api/games/stars/invoice',{method:'POST',body:JSON.stringify({stars})});if(tg?.openInvoice){tg.openInvoice(d.invoice_url,status=>{if(status==='paid'){toast('Платёж подтверждён Telegram. Обновляем GT…');setTimeout(()=>{refreshGT().catch(()=>{});refreshGTHistory().catch(()=>{})},1200)}else if(status==='failed')toast('Telegram не подтвердил оплату.');});}else if(d.invoice_url)window.open(d.invoice_url,'_blank','noopener');}catch(e){toast(e.message)}});
-function initTelegram(){if(!tg)return;try{tg.ready();tg.expand();tg.setHeaderColor?.('#e8e5db');tg.setBackgroundColor?.('#f2f0e9');tg.setBottomBarColor?.('#e8e5db');if(tg.requestFullscreen)tg.requestFullscreen().catch(()=>{})}catch(e){console.warn('Telegram WebApp init',e)}}
+function initTelegram(){if(!tg)return;try{tg.ready();tg.expand();tg.setHeaderColor?.('#07090b');tg.setBackgroundColor?.('#07090b');tg.setBottomBarColor?.('#07090b');if(tg.requestFullscreen)tg.requestFullscreen().catch(()=>{})}catch(e){console.warn('Telegram WebApp init',e)}}
 async function fullscreen(){try{if(tg?.requestFullscreen){await tg.requestFullscreen();return}if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('Полноэкранный режим не поддерживается.')}catch{toast('Полноэкранный режим недоступен в этом клиенте.')}}
 let spinLevel=0;const spinButton=$('spin-toggle'),spinCoin=$('spin-coin');if(spinButton&&spinCoin){spinButton.addEventListener('click',()=>{spinLevel=(spinLevel+1)%3;spinCoin.classList.remove('fast','hyper');if(spinLevel===1){spinCoin.classList.add('fast');spinButton.textContent=' Турбо-вращение'}else if(spinLevel===2){spinCoin.classList.add('hyper');spinButton.textContent=' Максимальная скорость'}else{spinButton.textContent='⟳ Ускорить вращение'};});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));

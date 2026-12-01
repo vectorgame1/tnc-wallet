@@ -83,7 +83,7 @@ MORE = "Ещё"
 
 
 def main_keyboard():
-    """Persistent compact reply menu: one app launch, two primary actions, one More row."""
+    """Persistent TOKENS command center: every core destination is one tap away."""
     webapp_url = (getattr(settings, "WEBAPP_URL", "") or "").strip()
     app_button = (
         KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=webapp_url))
@@ -94,20 +94,20 @@ def main_keyboard():
         keyboard=[
             [app_button],
             [KeyboardButton(text=WALLET), KeyboardButton(text=TRANSFER)],
+            [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
+            [KeyboardButton(text=SHOP), KeyboardButton(text=GT_BALANCE)],
             [KeyboardButton(text=MORE)],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Выберите действие TOKENS",
+        input_field_placeholder="TOKENS · выберите раздел",
     )
 
 
 def more_keyboard():
-    """Secondary actions are grouped in a simple reply keyboard, not inline buttons."""
+    """Only genuinely secondary destinations live behind More."""
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
-            [KeyboardButton(text=SHOP), KeyboardButton(text=GT_BALANCE)],
             [KeyboardButton(text=COMMUNITY), KeyboardButton(text="Помощь")],
             [KeyboardButton(text="← Главное меню")],
         ],

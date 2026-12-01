@@ -15,8 +15,8 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertEqual(navigation - pages, set())
 
     def test_all_product_sections_are_recomposed(self):
-        for page in ("home", "wallet", "transfer", "history", "market", "trading",
-                     "shop", "games", "rewards", "admin", "profile"):
+        for page in ("home", "wallet", "transfer", "history", "shop", "games",
+                     "rewards", "admin", "profile"):
             self.assertIn(f'id="page-{page}"', self.html)
         self.assertIn('id="mobile-more-menu"', self.html)
         self.assertIn('data-page="home"', self.html)
@@ -36,9 +36,10 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn("не более 6 знаков после запятой", self.html)
         self.assertIn("Завершённый перевод нельзя отменить.", self.html)
 
-    def test_new_forest_and_copper_visual_system_replaces_old_themes(self):
-        self.assertIn("--canvas:#f2f0e9", self.html)
-        self.assertIn("--forest:#173b32", self.html)
+    def test_black_graphite_visual_system_is_applied_consistently(self):
+        self.assertIn("TOKENS complete interface system", self.html)
+        self.assertIn("--canvas:#07090b", self.html)
+        self.assertIn("--surface:#101316", self.html)
         self.assertIn("TOKENS — Your Account", self.html)
         self.assertIn("PRIVATE ACCOUNT", self.html)
         self.assertNotIn("--blue:#2855d9", self.html)
@@ -59,7 +60,7 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn('id="mobile-more-menu"', self.html)
         self.assertIn("mobile-more-menu", self.html)
         self.assertIn("grid-template-columns:repeat(5,minmax(0,1fr))", self.html)
-        for page in ("home", "wallet", "transfer", "history", "market", "trading", "shop", "games", "rewards", "profile"):
+        for page in ("home", "wallet", "transfer", "history", "shop", "games", "rewards", "profile"):
             self.assertIn(f'data-page="{page}"', self.html)
 
     def test_finance_screens_have_distinct_editorial_compositions(self):
@@ -72,8 +73,7 @@ class MiniAppNavigationTests(unittest.TestCase):
         self.assertIn('id="history-search"', self.html)
         self.assertIn('id="shop-custom-buy"', self.html)
         for required_id in ("balance", "wallet-balance", "receiver", "amount", "send",
-                            "history-search", "market-btc-main", "trade-asset",
-                            "shop-custom-amount", "gt-balance", "weekly-leaderboard",
+                            "history-search", "shop-custom-amount", "gt-balance", "weekly-leaderboard",
                             "admin-tnc-credit", "profile-id"):
             self.assertIn(f'id="{required_id}"', self.html)
         self.assertIn("Ваш счёт.", self.html)
