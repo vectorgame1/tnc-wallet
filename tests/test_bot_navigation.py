@@ -5,15 +5,15 @@ import bot
 
 
 class BotNavigationTests(unittest.TestCase):
-    def test_main_keyboard_is_compact_with_mini_app_and_more(self):
+    def test_main_keyboard_exposes_all_core_actions(self):
         with patch.object(bot.settings, "WEBAPP_URL", "https://example.test/app/"):
             keyboard = bot.main_keyboard()
 
-        labels = [button.text for row in keyboard.keyboard for button in row]
-        self.assertEqual(len(labels), 4)
-        self.assertTrue({bot.WALLET, bot.TRANSFER, bot.MINI_APP, bot.MORE}.issubset(set(labels)))
-        self.assertNotIn(bot.HISTORY, labels)
-        self.assertNotIn(bot.SHOP, labels)
+        labels = {button.text for row in keyboard.keyboard for button in row}
+        self.assertTrue({
+            bot.WALLET, bot.TRANSFER, bot.HISTORY, bot.ACCOUNT,
+            bot.SHOP, bot.GT_BALANCE, bot.MINI_APP, bot.MORE,
+        }.issubset(labels))
         mini_app = next(button for row in keyboard.keyboard for button in row if button.text == bot.MINI_APP)
         self.assertIsNotNone(mini_app.web_app)
         self.assertEqual(mini_app.web_app.url, "https://example.test/app/")
@@ -28,15 +28,12 @@ class BotNavigationTests(unittest.TestCase):
         labels = {button.text for row in keyboard.keyboard for button in row}
         self.assertIn(bot.WALLET, labels)
         self.assertIn(bot.TRANSFER, labels)
-        self.assertIn(bot.MORE, labels)
-        self.assertNotIn(bot.HISTORY, labels)
+        self.assertIn(bot.SHOP, labels)
 
-    def test_secondary_menu_is_reply_keyboard_and_contains_less_used_actions(self):
+    def test_secondary_menu_contains_only_secondary_actions(self):
         keyboard = bot.more_keyboard()
-        labels = [button.text for row in keyboard.keyboard for button in row]
-        self.assertEqual(len(labels), 7)
-        self.assertTrue({bot.HISTORY, bot.ACCOUNT, bot.SHOP, bot.GT_BALANCE, bot.COMMUNITY, "Помощь", "← Главное меню"}.issubset(set(labels)))
-
+        labels = {button.text for row in keyboard.keyboard for button in row}
+        self.assertEqual(labels, {bot.COMMUNITY, "Помощь", "← Главное меню"})
 
     def test_menu_callbacks_route_to_existing_handlers(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
