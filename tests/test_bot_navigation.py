@@ -75,7 +75,7 @@ class BotNavigationTests(unittest.TestCase):
 
     def test_welcome_screen_uses_autoria_branding(self):
         source = open(bot.__file__, encoding="utf-8-sig").read()
-        self.assertIn("AUTORIA — мир автомобильных коллекций.", source)
+        self.assertIn("AUTORIA — THE AUTOMOTIVE COLLECTION.", source)
         self.assertIn("ТВОЙ АВТОМОБИЛЬНЫЙ МИР", source)
         self.assertIn("бесплатный ежедневный кейс", source)
 
