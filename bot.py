@@ -79,11 +79,11 @@ class TransferFlow(StatesGroup):
     confirm = State()
 
 
-MORE = "Ещё"
+MORE = "Все разделы"
 
 
 def main_keyboard():
-    """Persistent compact reply menu: one app launch, two primary actions, one More row."""
+    """Fast, compact navigation: Mini App, wallet, transfer and all sections."""
     webapp_url = (getattr(settings, "WEBAPP_URL", "") or "").strip()
     app_button = (
         KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=webapp_url))
@@ -103,11 +103,11 @@ def main_keyboard():
 
 
 def more_keyboard():
-    """Secondary actions are grouped in a simple reply keyboard, not inline buttons."""
+    """Secondary account actions are grouped in a compact reply keyboard."""
     return ReplyKeyboardMarkup(
         keyboard=[
             [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
-            [KeyboardButton(text=SHOP), KeyboardButton(text=GT_BALANCE)],
+            [KeyboardButton(text=GT_BALANCE)],
             [KeyboardButton(text=COMMUNITY), KeyboardButton(text="Помощь")],
             [KeyboardButton(text="← Главное меню")],
         ],
@@ -180,33 +180,13 @@ async def send_section(
     detail: str = "",
     caption: str = "",
 ):
-    safe_caption = caption or (
-        f"<b>{html.escape(title)}</b>\\n\\n{html.escape(subtitle)}"
+    """Send a fast text-first section; never wait for a third-party image host."""
+    text = caption or f"<b>{html.escape(title)}</b>\n\n{html.escape(subtitle)}"
+    await message.answer(
+        text,
+        reply_markup=main_keyboard(),
+        parse_mode="HTML",
     )
-    try:
-        # Use real editorial photography for bot section covers; the caption carries
-        # the live account-specific information and the wallet remains server-backed.
-        photo_by_section = {
-            "TOKENS ECOSYSTEM": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "TOKENS WALLET": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1280&q=90",
-            "TOKENS TRANSFER": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "TOKENS SUPPORT": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "TOKENS GAMES": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1280&q=90",
-        }
-        photo_url = photo_by_section.get(section, photo_by_section["TOKENS ECOSYSTEM"])
-        await message.answer_photo(
-            photo=photo_url,
-            caption=safe_caption,
-            reply_markup=main_keyboard(),
-            parse_mode="HTML",
-        )
-    except Exception:
-        logger.exception("Section image rendering failed: %s", section)
-        await message.answer(
-            safe_caption,
-            reply_markup=main_keyboard(),
-            parse_mode="HTML",
-        )
 
 
 async def send_operation_image(
@@ -218,59 +198,51 @@ async def send_operation_image(
     operation_id: str = "",
     caption: str = "",
 ):
-    try:
-        # Real photo covers for transaction notifications. Exact amounts and
-        # operation references remain in the signed server-generated caption.
-        photo_by_operation = {
-            "deposit": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1280&q=90",
-            "withdraw": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "received": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "sent": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-            "bonus": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1280&q=90",
-            "reward": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1280&q=90",
-            "refund": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1280&q=90",
-        }
-        photo_url = photo_by_operation.get(operation, photo_by_operation["deposit"])
-        await bot.send_photo(
-            chat_id=chat_id,
-            photo=photo_url,
-            caption=caption,
-            parse_mode="HTML",
-        )
-    except Exception:
-        logger.exception("Transaction image rendering failed: %s", operation)
-        await bot.send_message(
-            chat_id=chat_id,
-            text=caption or (
-                f"<b>{html.escape(operation.title())}</b>\\n"
-                f"Сумма: <b>{amount:g} TKS</b>\\n"
-                f"Операция: <code>{html.escape(operation_id)}</code>"
-            ),
-            parse_mode="HTML",
-        )
+    """Deliver transaction receipts as text to avoid slow external photo downloads."""
+    text = caption or (
+        f"<b>{html.escape(operation.title())}</b>\n"
+        f"Сумма: <b>{amount:g} TKS</b>\n"
+        f"Операция: <code>{html.escape(operation_id)}</code>"
+    )
+    await bot.send_message(chat_id=chat_id, text=text, parse_mode="HTML")
 
 
 async def show_home(message: Message, greeting=True):
-    name = html.escape(message.from_user.first_name or "User")
+    name = html.escape(message.from_user.first_name or "друг")
     caption = (
-        f"<b>{'Добро пожаловать, ' + name + '.' if greeting else 'TOKENS / ЛИЧНЫЙ КАБИНЕТ'}</b>\n"
-        "<i>Ваш аккаунт. Ваш контроль.</i>\n\n"
-        "<b>ФИНАНСЫ</b>\n"
-        "Кошелёк · переводы · история операций · профиль.\n\n"
-        "<b>ЭКОСИСТЕМА</b>\n"
-        "Пополнение через Telegram Stars · игровые баллы GT · реферальная программа.\n\n"
-        "Нажмите <b>«Открыть приложение»</b>, чтобы перейти в полный интерфейс TOKENS. "
-        "Либо выберите нужное действие в меню ниже.\n\n"
-        "<i>TOKENS — внутренний учётный баланс. GT — отдельные игровые баллы; они не конвертируются в TOKENS и не выводятся.</i>"
+        f"<b>{'Добро пожаловать в TOKENS, ' + name + '!' if greeting else 'TOKENS · ГЛАВНОЕ МЕНЮ'}</b>\n"
+        "<i>Личный кабинет и внутренний баланс — в одном месте.</i>\n\n"
+        "<b>ВАШИ ВОЗМОЖНОСТИ</b>\n"
+        "• <b>Кошелёк TKS</b> — посмотреть текущий баланс.\n"
+        "• <b>Переводы</b> — отправить TKS другому зарегистрированному пользователю.\n"
+        "• <b>История</b> — проверить последние операции.\n"
+        "• <b>Аккаунт</b> — посмотреть профиль и Telegram ID.\n"
+        "• <b>Game Tokens (GT)</b> — отдельный игровой счёт.\n"
+        "• <b>Сообщество</b> — получить личную ссылку-приглашение.\n\n"
+        "<b>С ЧЕГО НАЧАТЬ</b>\n"
+        "Нажмите «Кошелёк TKS», чтобы проверить баланс, или «Открыть приложение» для полного интерфейса. "
+        "Кнопка «Все разделы» покажет остальные возможности.\n\n"
+        "<i>TKS — внутренние единицы учёта TOKENS, не банковский счёт и не криптовалюта. "
+        "GT — отдельные игровые баллы: они не равны TKS и не конвертируются в них.</i>"
     )
     if greeting:
-        await send_section(
-            message, "TOKENS ECOSYSTEM", "YOUR TOKENS SPACE",
-            "ACCOUNT · WALLET · ACTIVITY",
-            "ONE ACCOUNT / ONE PLACE", caption,
-        )
-    else:
-        await message.answer(caption, reply_markup=main_keyboard(), parse_mode="HTML")
+        try:
+            cover = create_section_image(
+                "TOKENS · ЛИЧНЫЙ КАБИНЕТ",
+                "ВАШ TOKENS",
+                "АККАУНТ · БАЛАНС · ИСТОРИЯ",
+                "ОДИН ПРОСТОЙ ИНТЕРФЕЙС",
+            )
+            await message.answer_photo(
+                BufferedInputFile(cover.getvalue(), filename="tokens-welcome.png"),
+                caption=caption,
+                reply_markup=main_keyboard(),
+                parse_mode="HTML",
+            )
+            return
+        except Exception:
+            logger.exception("Local TOKENS welcome cover failed")
+    await message.answer(caption, reply_markup=main_keyboard(), parse_mode="HTML")
 
 
 # --------------------------------------------------
@@ -365,15 +337,22 @@ async def help_handler(message: Message):
         message,
         "TOKENS SUPPORT",
         "HELP CENTER",
-        "Команды и возможности TOKENS Wallet",
+        "Понятные инструкции по каждому разделу",
         "/start  •  /menu  •  /help",
         (
-            "<b>Помощь TOKENS</b>\n\n"
-            "/start — запуск аккаунта\n"
-            "/menu — главное меню\n"
-            "/help — помощь\n\n"
-            "Для перевода получатель должен запустить бота.\n"
-            "TOKENS (TKS) — внутренняя учётная валюта экосистемы."
+            "<b>Центр помощи TOKENS</b>\n\n"
+            "<b>Главное меню</b> — /start или /menu.\n"
+            "<b>Кошелёк TKS</b> — показывает актуальный внутренний баланс.\n"
+            "<b>Перевод</b> — введи Telegram ID получателя, сумму и проверь подтверждение. "
+            "Перевод самому себе запрещён; получатель должен заранее запустить бота.\n"
+            "<b>История</b> — показывает последние операции и их ID. "
+            "Знак «+» означает поступление, «−» — списание.\n"
+            "<b>Аккаунт</b> — имя, username, Telegram ID и баланс.\n"
+            "<b>Game Tokens (GT)</b> — отдельные игровые баллы, не являющиеся TKS.\n\n"
+            "<b>Важно:</b> TKS — внутренняя запись учёта TOKENS, а не банковский счёт и не криптовалюта. "
+            "Не отправляй никому коды Telegram и данные входа.\n\n"
+            "Если операция отображается не так, как ожидалось, сначала проверь историю и обратись в поддержку. "
+            "Не повторяй перевод, пока не выяснен статус предыдущей операции."
         ),
     )
 
@@ -405,7 +384,7 @@ async def wallet_handler(message: Message):
             (
                 " <b>TOKENS WALLET</b>\n\n"
                 f"Доступный баланс: <b>{current_balance} TKS</b>\n\n"
-                "Здесь отображаются внутренние средства твоего аккаунта."
+                "TKS — внутренние единицы учёта TOKENS. Это не банковский счёт и не криптовалюта. Баланс меняется только после подтверждённой операции. Для проверки движений открой «Историю операций»."
             ),
         )
     except Exception:
