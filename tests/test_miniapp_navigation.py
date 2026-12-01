@@ -84,6 +84,11 @@ class MiniAppNavigationTests(unittest.TestCase):
 
 
 
+    def test_winter_theme_does_not_override_game_page_background(self):
+        winter_css = self.html.split("/* TOKENS WINTER EDITION — seasonal visual layer", 1)[1]
+        self.assertIn('body:not([data-page="games"]){background:var(--tokens-night)!important}', winter_css)
+        self.assertNotIn("html,body{background:var(--tokens-night)!important}", winter_css)
+
     def test_winter_account_layouts_have_small_screen_fallbacks(self):
         self.assertIn("WINTER EDITION — mobile layout hardening", self.html)
         self.assertIn('@media(max-width:700px)', self.html)
