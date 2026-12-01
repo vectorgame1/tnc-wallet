@@ -141,6 +141,41 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opac
 @media(max-width:650px){.ny-banner{grid-template-columns:1fr;gap:13px;padding:19px}.ny-countdown{display:flex;align-items:center;justify-content:space-between;text-align:left;min-width:0}.ny-countdown strong{font-size:23px}.ny-event-grid{grid-template-columns:1fr}.ny-event{min-height:0}.ny-banner:before{right:10%;font-size:60px}}
 @media(prefers-reduced-motion:reduce){body:before,.ny-banner:before{animation:none!important}}
 
+
+/* WINTER POLISH — seasonal treatment for account and community pages */
+:root{--ny-gold:#f4d58a;--ny-ice:#dff6ff;--ny-line:#6f5a35}
+.topbar .eyebrow{color:#e8c77f!important}
+.topbar h1{ text-shadow:0 0 24px #f4d58a18 }
+.brandmark{position:relative;overflow:hidden;background:linear-gradient(145deg,#f6dfaa,#a87934)!important;color:#17120a!important;box-shadow:0 0 22px #e6c47730!important}
+.brandmark:after{content:"✦";position:absolute;right:4px;top:1px;font-size:10px;color:#fff8df}
+.sidebar{background:linear-gradient(180deg,#101112,#090b0d 75%)!important}
+.sidebar:before{content:"";position:absolute;left:18px;right:18px;top:13px;height:2px;border-radius:4px;background:linear-gradient(90deg,#d7b46b,#f4e5b7,#9acdb8,#d7b46b);opacity:.85}
+.nav button.active{background:linear-gradient(110deg,#f5dfaa,#b98743)!important;color:#17120a!important;border-color:#f5dfaa!important}
+.nav button:hover{background:#f4d58a12!important;color:#f6e8c6!important}
+.card{border-color:#b18a4a38;box-shadow:0 8px 28px #0004, inset 0 1px #ffffff05}
+#page-wallet .card,#page-transfer .card,#page-history .card,#page-rewards .card,#page-profile .card,#page-admin .card{position:relative;overflow:hidden}
+#page-wallet .card:before,#page-transfer .card:before,#page-history .card:before,#page-rewards .card:before,#page-profile .card:before,#page-admin .card:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#f4d58a99,#dff6ff66,transparent);pointer-events:none}
+#page-wallet .pageintro .eyebrow,#page-transfer .pageintro .eyebrow,#page-history .pageintro .eyebrow,#page-rewards .pageintro .eyebrow,#page-profile .pageintro .eyebrow,#page-admin .pageintro .eyebrow{color:#e8c77f!important}
+#page-rewards .pageintro{border-bottom-color:#9c793e66}
+#page-rewards .pageintro h2:after{content:"  ✧";color:#e8c77f;font-size:.65em;vertical-align:top}
+#page-rewards .progress-grid .balance{color:#f4d58a}
+#page-rewards .achievement-card,#page-rewards #achievement-list>article{border-color:#b18a4a55}
+#page-history .tx,#page-wallet .tx{background:linear-gradient(110deg,#141719,#101214);border-color:#34302a}
+#page-history .txicon,#page-wallet .txicon{background:#292319;color:#f4d58a}
+#page-profile .photo{border:1px solid #d5ae64;box-shadow:0 0 18px #e4c17a22}
+#page-profile .settingsrow{border-bottom-color:#34302a}
+#page-transfer .transfer-visual{border:1px solid #a17a3d;border-radius:18px}
+.btn{transition:transform .18s,border-color .18s,box-shadow .18s}
+#page-wallet .btn:hover,#page-transfer .btn:hover,#page-history .btn:hover,#page-rewards .btn:hover,#page-profile .btn:hover{transform:translateY(-1px);border-color:#e4c17a;box-shadow:0 5px 18px #d8ad5b18}
+#page-rewards .btn.gold,#page-wallet .btn.gold,#page-transfer .btn.gold{background:linear-gradient(110deg,#f6dfaa,#c99745)!important;color:#17120a!important;border-color:#e9c77f!important}
+.mobilebar{background:#0c0e10f2!important;border-top-color:#57472d!important}
+.mobilebar button.active{color:#f4d58a!important}
+.mobilebar button.active span{color:#f4d58a!important}
+.mobile-more{background:#111416!important;border-color:#6d5734!important}
+.mobile-more button{background:#171a1d!important;color:#f3f0e7!important;border-color:#39332a!important}
+.ny-season-label{margin-top:2px}
+@media(hover:hover){#page-wallet .card:hover,#page-transfer .card:hover,#page-history .card:hover,#page-rewards .card:hover,#page-profile .card:hover{border-color:#b9924e88}}
+
 </style>
 </head>
 <body data-page="home">
