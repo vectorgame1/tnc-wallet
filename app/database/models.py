@@ -69,7 +69,7 @@ class MarketListing(Base):
     __tablename__ = "tokens_market_listings"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     seller_id: Mapped[int] = mapped_column(ForeignKey("users.telegram_id"), index=True)
-    item_id: Mapped[int] = mapped_column(ForeignKey("tokens_collection_items.id"), unique=True, index=True)
+    item_id: Mapped[int] = mapped_column(ForeignKey("tokens_collection_items.id"), index=True)
     note: Mapped[str] = mapped_column(String(240), default="")
     status: Mapped[str] = mapped_column(String(16), default="active", index=True)
     created_at: Mapped[int] = mapped_column(Integer, default=ts)
