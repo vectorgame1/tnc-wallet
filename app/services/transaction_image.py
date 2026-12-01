@@ -5,13 +5,13 @@ from hashlib import sha256
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 WIDTH, HEIGHT = 1080, 720
-BG = (5, 7, 13)
-PANEL = (15, 19, 30)
-INK = (246, 247, 251)
-MUTED = (151, 160, 178)
-LIME = (238, 193, 96)
-GOOD = (102, 218, 174)
-BAD = (245, 119, 132)
+BG = (7, 10, 16)
+PANEL = (16, 23, 31)
+INK = (245, 247, 250)
+MUTED = (157, 170, 181)
+LIME = (227, 199, 140)
+GOOD = (127, 209, 177)
+BAD = (236, 129, 133)
 
 
 def get_font(size, bold=False):
@@ -33,9 +33,9 @@ def base_image(variant="account"):
     image = Image.new("RGB", (WIDTH, HEIGHT), BG)
     glow = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    gd.ellipse((590, -300, 1340, 440), fill=(238, 177, 76, 38))
-    gd.ellipse((-320, 420, 440, 1100), fill=(67, 121, 206, 34))
-    gd.ellipse((360, 260, 940, 840), fill=(73, 89, 126, 15))
+    gd.ellipse((590, -300, 1340, 440), fill=(227, 199, 140, 36))
+    gd.ellipse((-320, 420, 440, 1100), fill=(126, 177, 207, 38))
+    gd.ellipse((360, 260, 940, 840), fill=(166, 198, 218, 19))
     glow = glow.filter(ImageFilter.GaussianBlur(100))
     image = Image.alpha_composite(image.convert("RGBA"), glow)
     draw = ImageDraw.Draw(image, "RGBA")
@@ -43,11 +43,20 @@ def base_image(variant="account"):
     # Editorial frame: no coin, neon outline, or generic crypto badge.
     draw.rounded_rectangle((38, 38, 1042, 682), radius=34, fill=(*PANEL, 250), outline=(255, 255, 255, 25), width=2)
     draw.rounded_rectangle((38, 38, 52, 682), radius=7, fill=(*LIME, 255))
-    draw.text((92, 80), "TOKENS  /  YOUR ACCOUNT", font=get_font(22, True), fill=INK)
-    draw.text((92, 119), "WALLET  •  TRANSFERS  •  ACTIVITY", font=get_font(14, True), fill=LIME)
+    draw.text((92, 80), "TOKENS  /  WINTER ACCOUNT", font=get_font(22, True), fill=INK)
+    draw.text((92, 119), "WALLET  •  TRANSFERS  •  WINTER 2026", font=get_font(14, True), fill=LIME)
     draw.line((92, 164, 986, 164), fill=(255, 255, 255, 36), width=2)
     for x in range(100, 980, 44):
         draw.line((x, 177, x, 188), fill=(255, 255, 255, 13), width=1)
+
+    # Restrained winter details: fine snow points and champagne starbursts.
+    for x, y, radius in ((892, 104, 3), (938, 132, 2), (978, 92, 2), (842, 146, 2)):
+        draw.ellipse((x-radius, y-radius, x+radius, y+radius), fill=(220, 235, 245, 170))
+    for x, y, size in ((934, 214, 13), (1000, 354, 8), (728, 584, 7)):
+        draw.line((x-size, y, x+size, y), fill=(227, 199, 140, 130), width=2)
+        draw.line((x, y-size, x, y+size), fill=(227, 199, 140, 130), width=2)
+        draw.line((x-size//2, y-size//2, x+size//2, y+size//2), fill=(220, 235, 245, 95), width=1)
+        draw.line((x-size//2, y+size//2, x+size//2, y-size//2), fill=(220, 235, 245, 95), width=1)
 
     # Layered abstract glass monoliths give every account screen its own visual identity.
     seed = sha256(str(variant).encode("utf-8")).digest()
@@ -64,7 +73,7 @@ def base_image(variant="account"):
     slab = slab.filter(ImageFilter.GaussianBlur(1.2))
     image = Image.alpha_composite(image, slab)
     draw = ImageDraw.Draw(image, "RGBA")
-    draw.text((92, 625), "TOKENS  /  YOUR ACCOUNT. YOUR CONTROL.", font=get_font(14, True), fill=MUTED)
+    draw.text((92, 625), "TOKENS  /  YOUR ACCOUNT. YOUR SEASON.", font=get_font(14, True), fill=MUTED)
     return image
 
 
