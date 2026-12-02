@@ -57,6 +57,7 @@ logging.basicConfig(
 logger = logging.getLogger("tokens.bot")
 
 dp = Dispatcher(storage=MemoryStorage())
+_AUTORIA_MENU_READY = False
 
 
 # --------------------------------------------------
@@ -345,7 +346,40 @@ async def send_operation_image(
         await bot.send_message(chat_id=chat_id, text=text, parse_mode="HTML")
 
 
+async def configure_autoria_menu(bot: Bot):
+    """Configure Telegram's persistent Mini App button and AUTORIA commands once per process."""
+    global _AUTORIA_MENU_READY
+    if _AUTORIA_MENU_READY:
+        return
+    try:
+        app_url = autoria_url("home")
+        if app_url:
+            await bot.set_chat_menu_button(
+                menu_button=MenuButtonWebApp(
+                    text="AUTORIA",
+                    web_app=WebAppInfo(url=app_url),
+                )
+            )
+        commands = [
+            BotCommand(command="start", description="Главное меню AUTORIA"),
+            BotCommand(command="menu", description="Открыть AUTORIA"),
+            BotCommand(command="garage", description="Мой гараж"),
+            BotCommand(command="catalog", description="Автосалон"),
+            BotCommand(command="market", description="Рынок"),
+            BotCommand(command="race", description="Гонки AUTORIA"),
+            BotCommand(command="quests", description="Квесты коллекционера"),
+            BotCommand(command="daily", description="Кейс дня"),
+            BotCommand(command="profile", description="Профиль коллекционера"),
+            BotCommand(command="help", description="Помощь"),
+        ]
+        await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
+        _AUTORIA_MENU_READY = True
+    except Exception:
+        logger.exception("Could not configure Telegram AUTORIA menu; reply keyboard remains available")
+
+
 async def show_home(message: Message, greeting=True):
+    await configure_autoria_menu(message.bot)
     name = html.escape(message.from_user.first_name or "коллекционер")
     greeting_line = f"Добро пожаловать, {name}!" if greeting else "ТВОЙ АВТОМОБИЛЬНЫЙ МИР"
     caption = (
