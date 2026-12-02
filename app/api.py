@@ -36,6 +36,69 @@ from app.services.game_tokens import (
 )
 
 
+async def _poll_bot_with_single_instance_lock(bot, dispatcher):
+    """Run long polling only while this process owns the shared PostgreSQL lock.
+
+    Render may briefly overlap old and new web-service instances during deploys.
+    A session-level advisory lock prevents both instances from calling getUpdates.
+    """
+    logger = logging.getLogger("tokens.api")
+    lock_connection = None
+    lock_acquired = False
+    lock_id = 0x4155544F524941  # Stable AUTORIA bot-poller lock key.
+
+    try:
+        while True:
+            try:
+                if engine.dialect.name == "postgresql":
+                    candidate = engine.connect()
+                    acquired = candidate.execute(
+                        text("SELECT pg_try_advisory_lock(:lock_id)"),
+                        {"lock_id": lock_id},
+                    ).scalar()
+                    candidate.commit()
+                    if acquired:
+                        lock_connection = candidate
+                        lock_acquired = True
+                        logger.info("Telegram polling lock acquired")
+                        break
+                    candidate.close()
+                    logger.info("Another AUTORIA instance owns Telegram polling; retrying shortly")
+                else:
+                    logger.warning(
+                        "PostgreSQL advisory lock unavailable; starting Telegram polling "
+                        "without cross-instance protection"
+                    )
+                    break
+            except Exception:
+                logger.exception("Could not acquire Telegram polling lock; retrying")
+                if "candidate" in locals():
+                    try:
+                        candidate.close()
+                    except Exception:
+                        pass
+            await asyncio.sleep(5)
+
+        await dispatcher.start_polling(
+            bot,
+            handle_signals=False,
+            close_bot_session=False,
+        )
+    finally:
+        if lock_connection is not None and lock_acquired:
+            try:
+                lock_connection.execute(
+                    text("SELECT pg_advisory_unlock(:lock_id)"),
+                    {"lock_id": lock_id},
+                )
+                lock_connection.commit()
+                logger.info("Telegram polling lock released")
+            except Exception:
+                logger.exception("Could not explicitly release Telegram polling lock")
+            finally:
+                lock_connection.close()
+
+
 @asynccontextmanager
 async def lifespan(app):
     init_database()
@@ -52,13 +115,9 @@ async def lifespan(app):
 
         bot = Bot(token=settings.BOT_TOKEN)
         polling_task = asyncio.create_task(
-            dispatcher.start_polling(
-                bot,
-                handle_signals=False,
-                close_bot_session=False,
-            )
+            _poll_bot_with_single_instance_lock(bot, dispatcher)
         )
-        logging.getLogger("tokens.api").info("Telegram bot polling started")
+        logging.getLogger("tokens.api").info("Telegram bot polling supervisor started")
     else:
         logging.getLogger("tokens.api").warning("BOT_TOKEN is empty")
 
@@ -78,7 +137,6 @@ async def lifespan(app):
 
         if bot is not None:
             await bot.session.close()
-
 
 app = FastAPI(
     title="TOKENS Platform",
