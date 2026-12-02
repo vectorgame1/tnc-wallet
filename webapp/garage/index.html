@@ -141,7 +141,7 @@ async function resolveCarImage(car){
   if(!page?.thumbnail?.source)return null;
   const meta=page.imageinfo?.[0]?.extmetadata||{};
   const clean=v=>String(v?.value||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
-  const asset={url:page.thumbnail.source,source:page.fullurl||('https://en.wikipedia.org/?curid='+page.pageid),credit:clean(meta.Attribution)||clean(meta.Artist)||page.title,license:clean(meta.LicenseShortName)||'Wikimedia Commons'};
+  const asset={url:page.thumbnail.source,source:page.fullurl||('https://en.wikipedia.org/?curid='+page.pageid),credit:clean(meta.Attribution)||clean(meta.Artist)||page.title,license:clean(meta.LicenseShortName)||'Лицензия указана на странице источника'};
   Object.assign(car,{image_url:asset.url,image_source:asset.source,image_credit:asset.credit,image_license:asset.license});
   try{localStorage.setItem(key,JSON.stringify(asset))}catch(e){}
   return asset;
