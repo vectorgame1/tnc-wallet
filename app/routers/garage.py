@@ -76,6 +76,10 @@ def init_garage_catalog():
         for slug, make, model, year, category, rarity in STARTER_CARS:
             exists = db.query(CarCatalog).filter(CarCatalog.slug == slug).first()
             if exists:
+                # A clearly labelled generic concept asset is used only to validate
+                # the real GLB viewer pipeline; it is not represented as a Chiron scan.
+                if slug == "bugatti-chiron" and not exists.model_url:
+                    exists.model_url = "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb"
                 continue
             db.add(CarCatalog(
                 slug=slug, make=make, model=model, debut_year=year,
