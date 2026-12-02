@@ -7,6 +7,9 @@ import asyncio
 import html
 from functools import lru_cache
 import logging
+import json
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 import secrets
 import time
 
@@ -24,11 +27,12 @@ from aiogram.types import (
     ReplyKeyboardMarkup,
     BufferedInputFile,
     WebAppInfo,
+    InputMediaPhoto,
 )
 
 from app.core.config import settings
 from app.database.connection import init_database, SessionLocal
-from app.database.models import User
+from app.database.models import User, CarCatalog
 from app.services.accounts import get_or_create_user
 from app.services.wallet import (
     balance,
@@ -1654,11 +1658,90 @@ async def profile_entry_handler(message: Message):
         "Твой уровень, XP и достижения", "Личный прогресс в AUTORIA")
 
 
+@lru_cache(maxsize=256)
+def _autoria_wikimedia_photo(make: str, model: str):
+    """Find a vehicle photo on Wikipedia and retain source/license attribution."""
+    params = urlencode({
+        "action": "query", "generator": "search",
+        "gsrsearch": f'"{make} {model}" car',
+        "gsrlimit": 8, "prop": "pageimages|imageinfo",
+        "piprop": "thumbnail", "pithumbsize": 900,
+        "iiprop": "url|extmetadata", "iiurlwidth": 900,
+        "format": "json",
+    })
+    request = Request(
+        "https://en.wikipedia.org/w/api.php?" + params,
+        headers={"User-Agent": "AUTORIA-CollectionBot/1.0 (vehicle catalog artwork)"},
+    )
+    with urlopen(request, timeout=9) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    pages = list((payload.get("query", {}).get("pages") or {}).values())
+    tokens = [x.lower() for x in (make + " " + model).split() if len(x) > 2]
+    page = next((p for p in pages if p.get("thumbnail") and
+                 sum(t in p.get("title", "").lower() for t in tokens) >= min(2, len(tokens))),
+                next((p for p in pages if p.get("thumbnail")), None))
+    if not page:
+        return None
+    meta = (page.get("imageinfo") or [{}])[0].get("extmetadata") or {}
+    def clean(key):
+        import re
+        return re.sub(r"\\s+", " ", re.sub(r"<[^>]*>", " ", str((meta.get(key) or {}).get("value", "")))).strip()
+    return {
+        "url": page["thumbnail"]["source"],
+        "source": page.get("fullurl") or "https://en.wikipedia.org/",
+        "credit": clean("Attribution") or clean("Artist") or page.get("title", "Wikipedia"),
+        "license": clean("LicenseShortName") or "Лицензия указана на странице источника",
+    }
+
+
+async def send_autoria_catalog_preview(message: Message):
+    """Send a compact, photo-led Telegram showroom preview with source credits."""
+    with SessionLocal() as db:
+        cars = (db.query(CarCatalog)
+                .filter(CarCatalog.is_active.is_(True))
+                .order_by(CarCatalog.make, CarCatalog.model)
+                .limit(6).all())
+        cars = [{"make": c.make, "model": c.model, "year": c.debut_year,
+                 "rarity": c.rarity} for c in cars]
+    if not cars:
+        await send_autoria_section(message, "catalog", "АВТОСАЛОН",
+            "Каталог автомобилей", "Открой AUTORIA, чтобы посмотреть модели")
+        return
+    results = await asyncio.gather(*[
+        asyncio.to_thread(_autoria_wikimedia_photo, car["make"], car["model"])
+        for car in cars
+    ], return_exceptions=True)
+    media = []
+    for car, result in zip(cars, results):
+        if not isinstance(result, dict) or not result.get("url"):
+            continue
+        caption = (f"<b>{html.escape(car['make'])} {html.escape(car['model'])}</b>\n"
+                   f"{car['year']} · {html.escape(str(car['rarity']).upper())}\n"
+                   f"<a href=\"{html.escape(result['source'], quote=True)}\">"
+                   f"Фото: {html.escape(result['credit'][:90])} · "
+                   f"{html.escape(result['license'][:45])}</a>")
+        media.append(InputMediaPhoto(media=result["url"], caption=caption,
+                                     parse_mode="HTML"))
+    url = autoria_url("catalog")
+    keyboard = InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(text="ОТКРЫТЬ ПОЛНЫЙ АВТОСАЛОН ↗",
+                             web_app=WebAppInfo(url=url))
+    ]]) if url else None
+    if media:
+        await message.answer_media_group(media=media)
+        await message.answer(
+            "<b>AUTORIA · SHOWROOM</b>\nПервые автомобили каталога. "
+            "Полная коллекция — в приложении.",
+            reply_markup=keyboard, parse_mode="HTML")
+    else:
+        await send_autoria_section(message, "catalog", "АВТОСАЛОН",
+            "Изучай автомобильный каталог", "Фото временно недоступны; открой полный каталог")
+
+
 @dp.message(Command("catalog"))
 @dp.message(F.text == "🏎 Автосалон")
 async def catalog_entry_handler(message: Message):
-    await send_autoria_section(message, "catalog", "АВТОСАЛОН",
-        "Изучай автомобильный каталог", "Поиск, категории и редкость моделей")
+    await send_autoria_catalog_preview(message)
 
 
 @dp.message(Command("market"))
