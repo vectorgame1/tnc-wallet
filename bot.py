@@ -120,25 +120,23 @@ def autoria_url(view="home"):
 
 
 def main_keyboard():
-    """Large, app-first AUTORIA navigation; every section opens the full-screen Mini App."""
-    def app_button(label, view):
-        url = autoria_url(view)
-        return KeyboardButton(
-            text=label,
-            web_app=WebAppInfo(url=url) if url else None,
-        )
+    """Restore the functional chat keyboard; only the dedicated AUTORIA button opens the Mini App."""
     return ReplyKeyboardMarkup(
         keyboard=[
-            [app_button("🚘 ОТКРЫТЬ AUTORIA", "home")],
-            [app_button("🚗 ГАРАЖ", "garage"), app_button("🏎 АВТОСАЛОН", "catalog")],
-            [app_button("🏁 ГОНКИ", "race"), app_button("⇄ РЫНОК", "market")],
-            [app_button("🎯 КВЕСТЫ", "quests"), app_button("👤 ПРОФИЛЬ", "profile")],
-            [app_button("🎁 ПОДАРОК ДНЯ", "daily")],
+            [KeyboardButton(text=WALLET), KeyboardButton(text=TRANSFER)],
+            [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
+            [KeyboardButton(text=GT_BALANCE), KeyboardButton(text=SHOP)],
+            [KeyboardButton(text=GAMES), KeyboardButton(text=COMMUNITY)],
+            [KeyboardButton(text=MINI_APP)],
+            [KeyboardButton(text="🚗 Мой гараж"), KeyboardButton(text="🏎 Автосалон")],
+            [KeyboardButton(text="🏁 Гонки"), KeyboardButton(text="🎯 Квесты")],
+            [KeyboardButton(text="🔄 Маркет"), KeyboardButton(text="👤 Профиль")],
+            [KeyboardButton(text="🎁 Бесплатный кейс")],
             [KeyboardButton(text=SUPPORT), KeyboardButton(text="Помощь")],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="AUTORIA · открой полноэкранную игру",
+        input_field_placeholder="Выбери нужный раздел",
     )
 
 
