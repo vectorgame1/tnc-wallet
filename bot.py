@@ -27,6 +27,7 @@ from aiogram.types import (
     ReplyKeyboardMarkup,
     BufferedInputFile,
     WebAppInfo,
+    MenuButtonWebApp,
     InputMediaPhoto,
 )
 
@@ -96,7 +97,7 @@ MORE = "Все разделы"
 
 
 def autoria_url(view="home"):
-    """Build a supported AUTORIA Mini App destination."""
+    """Build a validated HTTPS destination for each AUTORIA screen."""
     base_url = (getattr(settings, "WEBAPP_URL", "") or "").strip().rstrip("/")
     if not base_url.startswith("https://"):
         return ""
@@ -104,30 +105,39 @@ def autoria_url(view="home"):
         if base_url.endswith(suffix):
             base_url = base_url[:-len(suffix)]
             break
-    if view == "market":
-        return base_url + "/app/market/"
-    query = "" if view == "home" else f"?view={view}"
-    return base_url + "/app/garage/" + query
+    routes = {
+        "market": "/app/market/",
+        "race": "/app/race/",
+        "home": "/app/garage/",
+        "garage": "/app/garage/?view=garage",
+        "catalog": "/app/garage/?view=catalog",
+        "profile": "/app/garage/?view=profile",
+        "quests": "/app/garage/?view=home",
+        "daily": "/app/garage/?view=home",
+    }
+    return base_url + routes.get(view, routes["home"])
 
 
 def main_keyboard():
-    """Compact AUTORIA command center with a real Mini App launch button."""
-    garage_url = autoria_url("home")
-    if garage_url:
-        app_button = KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=garage_url))
-    else:
-        app_button = KeyboardButton(text=MINI_APP)
+    """Large, app-first AUTORIA navigation; every section opens the full-screen Mini App."""
+    def app_button(label, view):
+        url = autoria_url(view)
+        return KeyboardButton(
+            text=label,
+            web_app=WebAppInfo(url=url) if url else None,
+        )
     return ReplyKeyboardMarkup(
         keyboard=[
-            [app_button],
-            [KeyboardButton(text="🚗 Мой гараж"), KeyboardButton(text="📚 Мой альбом")],
-            [KeyboardButton(text="🏎 Автосалон"), KeyboardButton(text="🔄 Маркет")],
-            [KeyboardButton(text="🎁 Бесплатный кейс"), KeyboardButton(text="👤 Профиль")],
+            [app_button("🚘 ОТКРЫТЬ AUTORIA", "home")],
+            [app_button("🚗 ГАРАЖ", "garage"), app_button("🏎 АВТОСАЛОН", "catalog")],
+            [app_button("🏁 ГОНКИ", "race"), app_button("⇄ РЫНОК", "market")],
+            [app_button("🎯 КВЕСТЫ", "quests"), app_button("👤 ПРОФИЛЬ", "profile")],
+            [app_button("🎁 ПОДАРОК ДНЯ", "daily")],
             [KeyboardButton(text=SUPPORT), KeyboardButton(text="Помощь")],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Открой AUTORIA: гараж, автосалон и маркет",
+        input_field_placeholder="AUTORIA · открой полноэкранную игру",
     )
 
 
