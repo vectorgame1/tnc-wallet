@@ -109,6 +109,67 @@
 @media(min-width:980px){.app{width:min(100%,1180px)}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.car-art{height:190px}.hero{min-height:460px;padding:34px 32px}.hero-car{width:min(66%,620px);right:0}.hero-bottom{left:32px;right:32px;bottom:24px}}
 @media(hover:none){.car:hover{transform:none;box-shadow:0 10px 28px #0002}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* AUTORIA 2026 vivid showroom refresh */
+:root{--bg:#070b16;--surface:#111a2b;--surface2:#18243a;--line:#2b4568;--text:#f4f7ff;--muted:#9aabc5;--gold:#8ce7ff;--gold2:#c6a9ff}
+body{background:radial-gradient(ellipse at 8% 8%,#1466a84d 0,transparent 32%),radial-gradient(ellipse at 95% 18%,#8a35a94a 0,transparent 30%),radial-gradient(ellipse at 50% 100%,#1b548344 0,transparent 40%),#070b16}
+.app{max-width:1100px;padding-top:calc(20px + var(--top))}
+.topbar{margin-bottom:26px}
+.brand-mark{background:linear-gradient(145deg,#79e7ff,#9a9cff 60%,#d99bff);color:#091323;border:0;box-shadow:0 0 26px #70cfff55;transform:rotate(-7deg)}
+.brand-name{letter-spacing:.25em;text-shadow:0 0 22px #75caff35}
+.brand-tag{color:#90a8cb}
+.profile-pill{background:linear-gradient(110deg,#122b47,#30234c);border-color:#5279a9;color:#bdeaff;box-shadow:0 0 22px #438fff24}
+.hero{min-height:430px;border:1px solid #5486b8;border-radius:26px;background:radial-gradient(ellipse at 76% 75%,#1c75ae 0,transparent 36%),radial-gradient(ellipse at 86% 16%,#9b4ac0 0,transparent 34%),linear-gradient(120deg,#102b4c,#171d3c 58%,#301d48);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff25}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081529b8 0%,#101b36a8 42%,transparent 100%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:auto -12% -70% 38%;height:100%;border:1px solid #8bdfff38;border-radius:50%;box-shadow:0 0 0 28px #8bdfff0c,0 0 0 58px #b58aff0a;pointer-events:none}
+.hero-copy,.hero-bottom{z-index:2}
+.kicker{color:#86e2ff;letter-spacing:.22em}
+.hero h1{font-size:clamp(42px,7vw,72px);text-shadow:0 5px 35px #0008}
+.hero h1 em{background:linear-gradient(100deg,#8be9ff,#b2b4ff 55%,#f0a8e8);color:transparent;background-clip:text}
+.hero p{color:#d0def5;max-width:440px}
+.hero-car{filter:drop-shadow(0 22px 25px #000c) drop-shadow(0 0 28px #64cfff8a);animation:autoriaFloat 5s ease-in-out infinite}
+@keyframes autoriaFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-9px) rotate(.5deg)}}
+.gold-btn{background:linear-gradient(110deg,#8deaff,#9ca8ff 58%,#e0a4ff);color:#071323;border:0;box-shadow:0 9px 28px #68bfff45}
+.outline-btn{background:#12233d;border-color:#41658e;color:#bceaff}
+.stats{gap:10px}
+.stat{border:1px solid #2d4d74;background:linear-gradient(145deg,#172c49,#151a30);box-shadow:0 12px 30px #0003}
+.stat b{color:#e1f4ff;text-shadow:0 0 20px #7edbff35}
+.stat span{color:#91a9cb}
+.section-head{margin-top:30px}
+.section-head h2{font-size:clamp(23px,4vw,31px);letter-spacing:-.04em}
+.feature{border:1px solid #314e73;background:linear-gradient(145deg,#172b48,#191b35);box-shadow:0 12px 30px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
+.feature:hover{transform:translateY(-4px);border-color:#7edcff;box-shadow:0 15px 35px #2979b833}
+.feature .symbol{color:#8ce8ff;text-shadow:0 0 20px #67cfff88}
+.feature strong{color:#eff7ff}
+.feature small{color:#9eafcb}
+.daily-panel{border:1px solid #537bb0;background:radial-gradient(circle at 90% 15%,#b15ce955,transparent 32%),linear-gradient(110deg,#133b5d,#24254f 65%,#48264f);box-shadow:0 16px 42px #0005}
+.daily-panel h3{font-size:27px}
+.daily-panel p{color:#c6d6ef}
+.daily-icon{border-color:#8d9ef4;color:#d9c9ff;background:#654eaa44;box-shadow:0 0 28px #b77cff33}
+.car{border-color:#314a6b;background:linear-gradient(155deg,#1b2a42,#111827);box-shadow:0 12px 32px #0005}
+.car:hover{transform:translateY(-3px);border-color:var(--accent,#8ce7ff);box-shadow:0 18px 38px #0007,0 0 24px color-mix(in srgb,var(--accent,#8ce7ff) 24%,transparent)}
+.car-art{background:radial-gradient(ellipse at 50% 88%,var(--glow,#28618b) 0%,var(--mid,#1d3555) 40%,#101827 82%)}
+.car-info{background:linear-gradient(150deg,#1b2940,#111827)}
+.search,.catalog-tools select{background:#111c30;border-color:#314d72;color:#e8f4ff}
+.filter{background:#111c30;border-color:#2d4669;color:#afc3df}
+.filter.active{background:linear-gradient(110deg,#155b88,#4c3b83);border-color:#7bdcff;color:#fff;box-shadow:0 0 18px #3a9fe833}
+.showroom-banner{border-color:#5b83b9;background:radial-gradient(circle at 80% 42%,#77d9ff55,transparent 30%),linear-gradient(115deg,#124b70,#28275d 62%,#542c63);box-shadow:0 18px 45px #0005}
+.showroom-copy span{color:#9ce7ff}
+.showroom-emblem{color:#ffffff20}
+.profile-card{border-color:#3e6090;background:radial-gradient(circle at 90% 8%,#a15be955,transparent 34%),linear-gradient(140deg,#183858,#1c1c3b)}
+.profile-avatar{border:0;background:linear-gradient(145deg,#76e4ff,#a29aff 60%,#e5a5ee);color:#0a1425;box-shadow:0 0 30px #76cfff44}
+.xp-card{border-color:#62549a;background:radial-gradient(circle at 92% 5%,#a16aff55,transparent 36%),linear-gradient(120deg,#172e4d,#29234a)}
+.xp-fill{background:linear-gradient(90deg,#66e4ff,#8e9bff,#e18be8)}
+.xp-action{border:0;background:linear-gradient(110deg,#73dfff,#a29aff 60%,#df9ce9);color:#0c1425}
+.bottom-nav{background:#080e1bf0;border-top:1px solid #42618a88;box-shadow:0 -12px 35px #0006}
+.bottom-nav button{color:#8197b8}
+.bottom-nav button.active{background:linear-gradient(110deg,#164e78,#433a78);color:#e5f7ff;box-shadow:0 0 22px #478fe633}
+.sheet{border-color:#5478a8;background:linear-gradient(145deg,#15243b,#111729)}
+.detail-visual{background:radial-gradient(ellipse at 50% 85%,#236d9c,#26345a 48%,#101827)}
+.toast{background:linear-gradient(110deg,#8deaff,#b6a2ff);color:#0a1422}
+.notice{color:#91a4c1}
+@media(max-width:649px){.hero{min-height:410px}.hero:before{background:linear-gradient(180deg,#08152955,#081529d9 65%,#081529ed)}.hero-car{opacity:.82;width:84%;right:-5px;bottom:55px}.hero-copy{max-width:90%}.hero h1{font-size:43px}.hero-bottom{align-items:flex-end}.feature-row{gap:9px}.feature{min-height:110px}}
+
 </style>
 </head>
 <body>
