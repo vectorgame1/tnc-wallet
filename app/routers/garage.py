@@ -71,20 +71,38 @@ RARITY_WEIGHTS = [
     ("mythic", 1),
 ]
 
+# Sketchfab embeds are used where the model page explicitly lists CC BY.
+# Keep attribution beside the asset; never substitute a generic car for an exact model.
+MODEL_ASSETS = {
+    "bugatti-chiron": {
+        "uid": "374890e62c5a44e9a739ca638b6e0a18",
+        "author": "ALIEEEN",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18",
+    },
+    "nissan-skyline-r34": {
+        "uid": "39ba74338ae34f2b872d45402ae75d8b",
+        "author": "r34maxpro",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/nissan-skyline-gt-r-r34-39ba74338ae34f2b872d45402ae75d8b",
+    },
+}
+
 def init_garage_catalog():
     with SessionLocal() as db:
         for slug, make, model, year, category, rarity in STARTER_CARS:
             exists = db.query(CarCatalog).filter(CarCatalog.slug == slug).first()
+            asset = MODEL_ASSETS.get(slug)
             if exists:
-                # A clearly labelled generic concept asset is used only to validate
-                # the real GLB viewer pipeline; it is not represented as a Chiron scan.
-                if slug == "bugatti-chiron" and not exists.model_url:
-                    exists.model_url = "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb"
+                if asset:
+                    exists.model_url = f"https://sketchfab.com/models/{asset['uid']}/embed"
                 continue
             db.add(CarCatalog(
                 slug=slug, make=make, model=model, debut_year=year,
                 category=category, rarity=rarity,
-                image_url=None, model_url=None, is_active=True,
+                image_url=None,
+                model_url=(f"https://sketchfab.com/models/{asset['uid']}/embed" if asset else None),
+                is_active=True,
             ))
         db.commit()
 
@@ -96,6 +114,8 @@ def _user(raw: str, db: Session):
         raise HTTPException(status_code=403, detail=str(exc))
 
 def _car_json(car: CarCatalog):
+    asset = MODEL_ASSETS.get(car.slug)
+    is_sketchfab_embed = bool(asset and car.model_url and "/models/" + asset["uid"] + "/embed" in car.model_url)
     return {
         "id": car.id,
         "slug": car.slug,
@@ -107,8 +127,11 @@ def _car_json(car: CarCatalog):
         "image_url": car.image_url,
         "model_url": car.model_url,
         "has_3d_asset": bool(car.model_url),
-        "has_exact_3d_asset": bool(car.model_url) and car.slug != "bugatti-chiron",
-        "model_asset_kind": ("concept_test" if car.slug == "bugatti-chiron" and car.model_url else ("vehicle_specific" if car.model_url else None)),
+        "has_exact_3d_asset": is_sketchfab_embed,
+        "model_asset_kind": ("sketchfab_embed" if is_sketchfab_embed else ("unverified" if car.model_url else None)),
+        "model_author": asset["author"] if is_sketchfab_embed else None,
+        "model_license": asset["license"] if is_sketchfab_embed else None,
+        "model_source": asset["source"] if is_sketchfab_embed else None,
         "has_photo_asset": bool(car.image_url),
     }
 
