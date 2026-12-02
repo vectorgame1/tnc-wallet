@@ -1668,6 +1668,42 @@ async def profile_entry_handler(message: Message):
         "Твой уровень, XP и достижения", "Личный прогресс в AUTORIA")
 
 
+@dp.message(Command("race"))
+@dp.message(F.text == "🏁 Гонки")
+async def race_entry_handler(message: Message):
+    url = autoria_url("race")
+    if not url:
+        await message.answer("Гоночный режим временно недоступен. Открой AUTORIA позже.")
+        return
+    await message.answer(
+        "<b>AUTORIA SPRINT</b>\n\n"
+        "Полноэкранный аркадный заезд. Управление с клавиатуры или сенсорных кнопок.",
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
+            InlineKeyboardButton(text="НАЧАТЬ ГОНКУ ↗", web_app=WebAppInfo(url=url))
+        ]]),
+        parse_mode="HTML",
+    )
+    await message.answer("Навигация AUTORIA:", reply_markup=main_keyboard())
+
+
+@dp.message(Command("quests"))
+@dp.message(F.text == "🎯 Квесты")
+async def quests_entry_handler(message: Message):
+    url = autoria_url("quests")
+    if not url:
+        await message.answer("Квесты временно недоступны. Открой AUTORIA позже.")
+        return
+    await message.answer(
+        "<b>КВЕСТЫ КОЛЛЕКЦИОНЕРА</b>\n\n"
+        "Ежедневные и коллекционные задания с заранее указанными наградами XP.",
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
+            InlineKeyboardButton(text="ОТКРЫТЬ КВЕСТЫ ↗", web_app=WebAppInfo(url=url))
+        ]]),
+        parse_mode="HTML",
+    )
+    await message.answer("Навигация AUTORIA:", reply_markup=main_keyboard())
+
+
 @lru_cache(maxsize=256)
 def _autoria_wikimedia_photo(make: str, model: str):
     """Find a vehicle photo on Wikipedia and retain source/license attribution."""
@@ -1798,7 +1834,7 @@ async def main():
         BotCommand(command="daily", description="Бесплатный ежедневный кейс"),
         BotCommand(command="profile", description="Профиль коллекционера"),
         BotCommand(command="catalog", description="Автосалон и каталог"),
-        BotCommand(command="market", description="Маркет и обмены"),
+        BotCommand(command="market", description="Маркет и обмены"),\n        BotCommand(command="race", description="Гоночный режим AUTORIA"),\n        BotCommand(command="quests", description="Квесты коллекционера"),
         BotCommand(command="games", description="Бесплатные анимации"),
         BotCommand(command="dice", description="Анимация кубика"),
         BotCommand(command="dart", description="Анимация дартса"),
@@ -1809,8 +1845,16 @@ async def main():
     try:
         await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
         await bot.set_my_commands(commands, scope=BotCommandScopeAllGroupChats())
+        app_url = autoria_url("home")
+        if app_url:
+            await bot.set_chat_menu_button(
+                menu_button=MenuButtonWebApp(
+                    text="AUTORIA",
+                    web_app=WebAppInfo(url=app_url),
+                )
+            )
     except Exception:
-        logger.exception("Could not publish TOKENS command menus; continuing startup")
+        logger.exception("Could not publish Telegram app menu; continuing startup")
 
     logger.info("TOKENS Bot is starting...")
 
