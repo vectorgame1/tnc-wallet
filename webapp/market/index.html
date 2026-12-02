@@ -9,7 +9,7 @@ main{width:100%;max-width:1600px;margin:auto;padding:clamp(18px,2.4vw,36px) clam
 /* AUTORIA market vivid visual system */
 :root{--bg:#080d19;--panel:#15233a;--line:#304d73;--blue:#85e6ff;--purple:#c3a0ff;--text:#f3f7ff;--muted:#9eafca}
 body{background:radial-gradient(ellipse at 80% 0,#215a9a66,transparent 38%),radial-gradient(ellipse at 10% 70%,#793b9a44,transparent 32%),#080d19}
-main{max-width:900px}
+main{max-width:1600px}
 .brand{font-size:18px;text-shadow:0 0 20px #78d7ff44}
 .tag{color:#8ea8cb}
 .back,.tab,.action,.small{border-color:#3a5b84;background:#172945;color:#dceeff;transition:.18s}
@@ -29,9 +29,11 @@ main{max-width:900px}
 .empty{border-color:#38577e;color:#9eb2d0}
 .notice{color:#91a6c5}
 
+.partner-slot{margin:16px 0;padding:16px 18px;border:1px dashed #52739b;border-radius:16px;background:linear-gradient(115deg,#11263b,#1d1b36)}.partner-label{font-size:8px;letter-spacing:.2em;color:#9be6ff;font-weight:900}.partner-slot b{display:block;font-size:15px;margin:7px 0 3px}.partner-slot p{font-size:10px;color:#aabbd4;margin:0;line-height:1.55}
 </style></head><body><main>
 <header class="top"><div><div class="brand">AUTORIA</div><div class="tag">THE AUTOMOTIVE COLLECTION</div></div><a class="back" href="/app/garage/">← ГАРАЖ</a></header>
 <section class="hero"><div class="eyebrow">PLAYER EXCHANGE / COMMUNITY MARKET</div><h1>Рынок легенд</h1><p>Выставляй дубликаты, смотри предложения коллекционеров и обменивайся автомобилями напрямую. Каждая сделка подтверждается владельцем.</p></section>
+<aside class="partner-slot" data-ad-slot="autoria-market"><div class="partner-label">РЕКЛАМА · ПАРТНЁРСКОЕ МЕСТО</div><b>Партнёрские автомобильные проекты</b><p>Здесь появятся проверенные предложения. Рекламные материалы будут отдельно помечены.</p></aside>
 <div class="tabs"><button class="tab active" data-tab="market">Рынок</button><button class="tab" data-tab="mine">Мои объявления</button><button class="tab" data-tab="offers">Предложения</button><button class="tab" data-tab="create">Выставить машину</button></div>
 <section class="section active" id="market"><div class="market-tools"><input id="market-search" type="search" placeholder="Найти марку или модель…"><select id="market-category"><option value="all">Любой класс</option></select><select id="market-rarity"><option value="all">Любая редкость</option><option value="mythic">Mythic</option><option value="legendary">Legendary</option><option value="epic">Epic</option><option value="rare">Rare</option><option value="uncommon">Uncommon</option><option value="common">Common</option></select><select id="market-sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="rarity">По редкости</option><option value="az">По алфавиту</option></select></div><div class="market-count" id="market-count"></div><div class="grid" id="market-grid"><div class="empty">Загружаем объявления…</div></div></section>
 <section class="section" id="mine"><div class="grid" id="mine-grid"><div class="empty">Загружаем…</div></div></section>
