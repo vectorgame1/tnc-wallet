@@ -176,7 +176,43 @@ async function renderProcedural3D(car){
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
   let frame;const animate=()=>{if(!host.isConnected||!$('modal').classList.contains('open')){cancelAnimationFrame(frame);observer.disconnect();renderer.dispose();return}if(!dragging)rotY+=.003;carGroup.rotation.set(rotX,rotY,0);renderer.render(scene,camera);frame=requestAnimationFrame(animate)};animate();
   host.dataset.ready='1';
- }catch(err){host.insertAdjacentHTML('afterend','<div class="detail-3d-hint">3D-ПРОСМОТР НЕДОСТУПЕН В ЭТОМ БРАУЗЕРЕ</div>')}
+ }catch(err){
+  if(!host.isConnected)return;
+  // Lightweight canvas fallback: keeps the interactive vehicle preview available
+  // in Telegram WebViews that block remote ES modules or WebGL.
+  const ctx=host.getContext('2d');
+  if(!ctx){host.insertAdjacentHTML('afterend','<div class="detail-3d-hint">ПРЕДПРОСМОТР НЕДОСТУПЕН В ЭТОМ БРАУЗЕРЕ</div>');return}
+  let angle=0,drag=false,lastX=0,frame=0;
+  const hue=[...String(car.slug||car.id)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%360;
+  const paint='hsl('+hue+' 68% 52%)';
+  const draw=()=>{
+   if(!host.isConnected||!$('modal').classList.contains('open'))return;
+   const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight),dpr=Math.min(window.devicePixelRatio||1,2);
+   if(host.width!==Math.round(w*dpr)||host.height!==Math.round(h*dpr)){host.width=Math.round(w*dpr);host.height=Math.round(h*dpr)}
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+   const cx=w/2,cy=h*.59,scale=Math.min(w/440,h/210)*.88;
+   ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.rotate(-.08+angle);ctx.transform(1,0,-.18,1,0,0);
+   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,53,190,24,0,0,Math.PI*2);ctx.fill();
+   // Wheels and metallic rims
+   for(const x of [-112,112]){ctx.fillStyle='#080d16';ctx.beginPath();ctx.ellipse(x,31,34,36,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#9fb8d4';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(x,31,17,19,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#26364c';ctx.beginPath();ctx.arc(x,31,8,0,Math.PI*2);ctx.fill()}
+   const grad=ctx.createLinearGradient(0,-45,0,42);grad.addColorStop(0,'#ffffff');grad.addColorStop(.12,paint);grad.addColorStop(1,'#18243a');
+   ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(-190,20);ctx.lineTo(-177,-10);ctx.lineTo(-125,-23);ctx.lineTo(-86,-63);ctx.lineTo(48,-63);ctx.lineTo(101,-22);ctx.lineTo(163,-14);ctx.lineTo(190,8);ctx.lineTo(183,34);ctx.lineTo(-181,34);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.stroke();
+   ctx.fillStyle='#14263d';ctx.beginPath();ctx.moveTo(-73,-55);ctx.lineTo(-38,-55);ctx.lineTo(-38,-25);ctx.lineTo(-111,-25);ctx.closePath();ctx.fill();
+   ctx.beginPath();ctx.moveTo(-27,-55);ctx.lineTo(42,-55);ctx.lineTo(82,-25);ctx.lineTo(-27,-25);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#dff6ff';ctx.fillRect(165,-4,15,7);ctx.fillStyle='#ff3e63';ctx.fillRect(-185,-3,13,9);
+   ctx.restore();
+   frame=requestAnimationFrame(draw);
+  };
+  const down=e=>{drag=true;lastX=e.clientX;host.setPointerCapture?.(e.pointerId)};
+  const move=e=>{if(drag){angle+=(e.clientX-lastX)*.012;lastX=e.clientX;host.style.setProperty('--preview-angle',angle)}};
+  const up=()=>{drag=false};
+  host.addEventListener('pointerdown',down);host.addEventListener('pointermove',move);host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);
+  // Apply pointer rotation to the canvas drawing.
+  const originalDraw=draw;
+  const observer=new ResizeObserver(()=>{if(!frame)frame=requestAnimationFrame(originalDraw)});observer.observe(host);
+  draw();host.dataset.ready='fallback';
+ }
 }
 function renderProgress(p,status){const level=Number(p.level||1),current=Number(p.xp_in_level||0),next=Math.max(1,Number(p.xp_for_next_level||100));$('xp-level').textContent='Уровень '+level;$('xp-total').textContent=Number(p.xp||0).toLocaleString('ru-RU')+' XP';$('xp-current').textContent=current+' / '+next+' XP';$('xp-fill').style.width=Math.min(100,Math.max(0,current/next*100))+'%';const b=$('xp-daily');b.disabled=!!status.claimed;b.textContent=status.claimed?'ЕЖЕДНЕВНЫЕ +25 XP ПОЛУЧЕНЫ':'ЗАБРАТЬ ЕЖЕДНЕВНЫЕ +25 XP'}async function claimDailyXp(){const b=$('xp-daily');b.disabled=true;try{const d=await api('/api/progress/daily',{method:'POST'});toast(d.awarded?'Получено +25 XP!':'Сегодня награда уже получена');const [p,s]=await Promise.all([api('/api/progress'),api('/api/progress/daily/status')]);renderProgress(p,s)}catch(e){toast(e.message);b.disabled=false}}async function refresh(){
  const paths=['/api/garage/catalog','/api/garage/collection','/api/garage/overview','/api/progress','/api/progress/daily/status'];
