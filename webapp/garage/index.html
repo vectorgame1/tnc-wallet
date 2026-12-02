@@ -190,6 +190,20 @@ body{background:radial-gradient(ellipse at 8% 8%,#1466a84d 0,transparent 32%),ra
 .partner-slot{border-style:solid;border-color:#8058b1;background:radial-gradient(circle at 90% 10%,#b76aff33,transparent 35%),linear-gradient(110deg,#171e3c,#2a1c43)}
 .partner-label{color:#d5a8ff}
 @media(max-width:520px){.spotlight-grid{grid-template-columns:1fr}.spotlight{min-height:164px}.spotlight-title{font-size:31px}}
+
+/* Daily drop card: clean responsive layout, no flex collisions */
+.daily-panel{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy icon" "action icon";align-items:center;gap:12px 14px;min-width:0;overflow:hidden;padding:18px;margin:17px 0;border:1px solid #537bb0;border-radius:20px;background:radial-gradient(ellipse at 92% 18%,#a56aff44,transparent 36%),radial-gradient(ellipse at 8% 100%,#29baff22,transparent 42%),linear-gradient(115deg,#102b49,#1c2347 66%,#302047);box-shadow:0 15px 38px #0006,inset 0 1px #ffffff18}
+.daily-copy{grid-area:copy;position:relative;z-index:1;min-width:0;padding-right:2px}
+.daily-panel .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:#8ee7ff;font-size:8px;letter-spacing:.16em}
+.daily-tag{display:inline-flex;align-items:center;border:1px solid #77cfff55;border-radius:99px;padding:3px 6px;color:#c6eaff;font-size:6px;letter-spacing:.1em;white-space:nowrap}
+.daily-panel h3{max-width:100%;margin:8px 0 5px;color:#f5f8ff;font:700 clamp(19px,5.5vw,25px)/1.12 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+.daily-panel p{max-width:34ch;margin:0;color:#c4d5ed;font-size:10px;line-height:1.5}
+.daily-actions{grid-area:action;position:relative;z-index:2;min-width:0}
+.daily-panel .gold-btn{max-width:100%;padding:11px 14px;border:1px solid #8bdfff;border-radius:11px;background:linear-gradient(110deg,#5edfff,#929eff 58%,#d49aff);color:#081628;font-size:8px;font-weight:950;letter-spacing:.08em;white-space:normal;box-shadow:0 7px 22px #36a9ff38}
+.daily-panel .gold-btn:disabled{opacity:.68;background:linear-gradient(110deg,#536b8a,#695f91);color:#e5efff;border-color:#91b6e055}
+.daily-icon{grid-area:icon;align-self:center;justify-self:end;width:58px;height:58px;border:1px solid #a2b8ff88;border-radius:18px;display:grid;place-items:center;color:#c6d9ff;background:linear-gradient(145deg,#66d9ff22,#bd7cff35);font:31px Georgia,serif;box-shadow:0 0 30px #9b7aff2b;transform:rotate(8deg)}
+@media(max-width:390px){.daily-panel{grid-template-columns:minmax(0,1fr) 48px;gap:11px 8px;padding:14px}.daily-icon{width:44px;height:44px;border-radius:14px;font-size:25px}.daily-panel h3{font-size:clamp(18px,5.2vw,21px)}.daily-panel .gold-btn{padding:10px 12px}}
+@media(min-width:650px){.daily-panel{padding:22px 24px;grid-template-columns:minmax(0,1fr) auto 64px;grid-template-areas:"copy action icon";gap:20px}.daily-panel h3{font-size:26px}.daily-panel p{font-size:11px}.daily-icon{width:60px;height:60px}}
 </style>
 </head>
 <body>
@@ -216,7 +230,7 @@ body{background:radial-gradient(ellipse at 8% 8%,#1466a84d 0,transparent 32%),ra
  <div class="stats"><div class="stat"><b id="total-cards">—</b><span>КАРТОЧЕК</span></div><div class="stat"><b id="unique-cars">—</b><span>УНИКАЛЬНЫХ</span></div><div class="stat"><b id="catalog-count">—</b><span>В КАТАЛОГЕ</span></div></div>
  <div class="section-head"><div><div class="kicker">YOUR NEXT MOVE</div><h2>Начни коллекцию</h2></div></div>
  <div class="feature-row"><button class="feature" data-go="garage"><span class="symbol">▤</span><strong>Мой гараж</strong><small>Твои собранные автомобили</small></button><button class="feature" data-go="catalog"><span class="symbol">⌕</span><strong>Каталог</strong><small>Изучай автомобильные легенды</small></button><button class="feature" data-go="market"><span class="symbol">⇄</span><strong>Рынок</strong><small>Обмен автомобилями с игроками</small></button><button class="feature" data-action="daily"><span class="symbol">✧</span><strong>Кейс дня</strong><small>Машина известна до открытия</small></button><button class="feature" data-go="profile"><span class="symbol">◈</span><strong>Профиль</strong><small>Твой путь коллекционера</small></button><a class="feature" href="/app/race/"><span class="symbol">🏁</span><strong>AUTORIA SPRINT</strong><small>Запускай гонку прямо в браузере</small></a></div>
- <div class="daily-panel"><div><div class="kicker">GUARANTEED DAILY CASE</div><h3 id="daily-title">Легенда ждёт тебя</h3><p id="daily-sub">Внутри заранее показана конкретная машина</p></div><button class="gold-btn" id="daily-open">ОТКРЫТЬ</button><div class="daily-icon">✧</div></div>
+ <section class="daily-panel" aria-label="Ежедневный подарок"><div class="daily-copy"><div class="kicker">DAILY DROP <span class="daily-tag">ГАРАНТИРОВАННЫЙ ПОДАРОК</span></div><h3 id="daily-title">Легенда ждёт тебя</h3><p id="daily-sub">Твоя ежедневная автомобильная награда</p></div><div class="daily-actions"><button class="gold-btn" id="daily-open">ЗАБРАТЬ ПОДАРОК</button></div><div class="daily-icon" aria-hidden="true">✦</div></section>
  <div class="quests-panel"><div class="section-head"><div><div class="kicker">AUTORIA / MISSIONS</div><h2>Квесты коллекционера</h2></div><small>Фиксированные награды XP</small></div><div id="quest-list" class="quest-list"><div class="empty">Загружаем задания…</div></div></div>
  <aside class="partner-slot" data-ad-slot="autoria-home"><div class="partner-label">РЕКЛАМА · ПАРТНЁРСКОЕ МЕСТО</div><div class="partner-title">Автомобильные бренды и события</div><p>Здесь появятся проверенные партнёрские материалы. Любая реклама будет явно отмечена.</p></aside>
  <div class="section-head"><div><div class="kicker">THE COLLECTION</div><h2>Недавно в гараже</h2></div><button class="outline-btn" data-go="garage">ВСЁ ↗</button></div><div class="grid" id="home-grid"><div class="empty">Загружаем коллекцию…</div></div>
