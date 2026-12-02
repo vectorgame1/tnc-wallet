@@ -191,7 +191,7 @@ async function renderProcedural3D(car){
    if(host.width!==Math.round(w*dpr)||host.height!==Math.round(h*dpr)){host.width=Math.round(w*dpr);host.height=Math.round(h*dpr)}
    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
    const cx=w/2,cy=h*.59,scale=Math.min(w/440,h/210)*.88;
-   ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.rotate(-.08);ctx.transform(1,0,-.18,1,0,0);
+   ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.rotate(-.08+angle);ctx.transform(1,0,-.18,1,0,0);
    ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,53,190,24,0,0,Math.PI*2);ctx.fill();
    // Wheels and metallic rims
    for(const x of [-112,112]){ctx.fillStyle='#080d16';ctx.beginPath();ctx.ellipse(x,31,34,36,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#9fb8d4';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(x,31,17,19,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#26364c';ctx.beginPath();ctx.arc(x,31,8,0,Math.PI*2);ctx.fill()}
