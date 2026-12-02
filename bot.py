@@ -120,23 +120,19 @@ def autoria_url(view="home"):
 
 
 def main_keyboard():
-    """Restore the functional chat keyboard; only the dedicated AUTORIA button opens the Mini App."""
+    """Compact, functional chat controls; AUTORIA's full showroom has its own launch button."""
     return ReplyKeyboardMarkup(
         keyboard=[
+            [KeyboardButton(text=MINI_APP)],
             [KeyboardButton(text=WALLET), KeyboardButton(text=TRANSFER)],
             [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
             [KeyboardButton(text=GT_BALANCE), KeyboardButton(text=SHOP)],
             [KeyboardButton(text=GAMES), KeyboardButton(text=COMMUNITY)],
-            [KeyboardButton(text=MINI_APP)],
-            [KeyboardButton(text="🚗 Мой гараж"), KeyboardButton(text="🏎 Автосалон")],
-            [KeyboardButton(text="🏁 Гонки"), KeyboardButton(text="🎯 Квесты")],
-            [KeyboardButton(text="🔄 Маркет"), KeyboardButton(text="👤 Профиль")],
-            [KeyboardButton(text="🎁 Бесплатный кейс")],
             [KeyboardButton(text=SUPPORT), KeyboardButton(text="Помощь")],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Выбери нужный раздел",
+        input_field_placeholder="AUTORIA · выбери действие",
     )
 
 
@@ -266,22 +262,33 @@ async def send_autoria_section(message: Message, view: str, title: str,
         return
     text = caption or (f"<b>{html.escape(title)}</b>\n\n"
                        f"{html.escape(subtitle)}\n<i>{html.escape(detail)}</i>")
+    if view == "home":
+        keyboard = InlineKeyboardMarkup(inline_keyboard=[
+            [InlineKeyboardButton(text="🚀 ОТКРЫТЬ AUTORIA", web_app=WebAppInfo(url=url))],
+            [InlineKeyboardButton(text="🚗 МОЙ ГАРАЖ", callback_data="menu:garage"),
+             InlineKeyboardButton(text="🏎 АВТОСАЛОН", callback_data="menu:catalog")],
+            [InlineKeyboardButton(text="🏁 ГОНКИ", callback_data="menu:race"),
+             InlineKeyboardButton(text="🎯 КВЕСТЫ", callback_data="menu:quests")],
+            [InlineKeyboardButton(text="🔄 МАРКЕТ", callback_data="menu:market"),
+             InlineKeyboardButton(text="👤 ПРОФИЛЬ", callback_data="menu:profile")],
+            [InlineKeyboardButton(text="🎁 ПОДАРОК ДНЯ", callback_data="menu:daily")],
+        ])
+    else:
+        keyboard = InlineKeyboardMarkup(inline_keyboard=[[
+            InlineKeyboardButton(text="ОТКРЫТЬ AUTORIA ↗", web_app=WebAppInfo(url=url))
+        ]])
     try:
         image = await asyncio.to_thread(_autoria_image_bytes, view, title, subtitle, detail)
         await message.answer_photo(
             BufferedInputFile(image, filename="autoria-section.png"),
             caption=text,
-            reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
-                InlineKeyboardButton(text="ОТКРЫТЬ AUTORIA ↗", web_app=WebAppInfo(url=url))
-            ]]),
+            reply_markup=keyboard,
             parse_mode="HTML",
         )
         await message.answer("Навигация AUTORIA:", reply_markup=main_keyboard())
     except Exception:
         logger.exception("AUTORIA section artwork failed; sending working link fallback")
-        await message.answer(text, reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
-            InlineKeyboardButton(text="ОТКРЫТЬ AUTORIA ↗", web_app=WebAppInfo(url=url))
-        ]]), parse_mode="HTML")
+        await message.answer(text, reply_markup=keyboard, parse_mode="HTML")
         await message.answer("Меню:", reply_markup=main_keyboard())
 
 
@@ -379,17 +386,22 @@ async def configure_autoria_menu(bot: Bot):
 async def show_home(message: Message, greeting=True):
     await configure_autoria_menu(message.bot)
     name = html.escape(message.from_user.first_name or "коллекционер")
-    greeting_line = f"Добро пожаловать, {name}!" if greeting else "ТВОЙ АВТОМОБИЛЬНЫЙ МИР"
+    greeting_line = f"ДОБРО ПОЖАЛОВАТЬ, {name.upper()}!" if greeting else "ТВОЙ АВТОМОБИЛЬНЫЙ МИР"
     caption = (
-        f"<b>{greeting_line}</b>\n\n"
-        "<b>AUTORIA — THE AUTOMOTIVE COLLECTION.</b>\n"
-        "Собирай автомобильные легенды, открывай бесплатные кейсы, заполняй альбом "
-        "и обменивайся автомобилями с другими коллекционерами.\n\n"
-        "<i>Игровые автомобили — коллекционные предметы без денежной стоимости.</i>"
+        f"<b>⚡ {greeting_line}</b>\n\n"
+        "<b>AUTORIA</b> <i>· THE AUTOMOTIVE COLLECTION</i>\n"
+        "Твоя персональная автомобильная вселенная: культовые модели, коллекции, "
+        "события и гоночные заезды. Выбирай раздел прямо в меню ниже.\n\n"
+        "<b>🔥 В ЦЕНТРЕ ВНИМАНИЯ</b>\n"
+        "Новые легенды в каталоге и ежедневный подарок коллекционеру. "
+        "Заглядывай в AUTORIA, чтобы увидеть свою коллекцию и прогресс.\n\n"
+        "<b>✦ ПАРТНЁРСКАЯ ВИТРИНА</b>\n"
+        "<i>Рекламные предложения будут отмечены отдельно. Сейчас рекламное место свободно.</i>\n\n"
+        "<i>Автомобили — игровые коллекционные предметы без денежной стоимости.</i>"
     )
     await send_autoria_section(
-        message, "home", "AUTORIA", "THE AUTOMOTIVE COLLECTION",
-        "GARAGE · CATALOG · MARKET · DAILY CASE", caption,
+        message, "home", "NEON HYPERCAR", "THE AUTOMOTIVE COLLECTION",
+        "GARAGE · SHOWROOM · SPRINT · EVENTS", caption,
     )
 
 
@@ -432,6 +444,22 @@ async def menu_callback(callback: CallbackQuery, state: FSMContext):
     elif action == "help":
         await state.clear()
         await help_handler(message)
+    elif action == "garage":
+        await garage_entry_handler(message)
+    elif action == "catalog":
+        await catalog_entry_handler(message)
+    elif action == "market":
+        await market_entry_handler(message)
+    elif action == "race":
+        await race_entry_handler(message)
+    elif action == "quests":
+        await quests_entry_handler(message)
+    elif action == "profile":
+        await profile_entry_handler(message)
+    elif action == "daily":
+        await daily_entry_handler(message)
+    elif action == "home":
+        await show_home(message, greeting=False)
 
 
 @dp.message(F.text == MORE)
