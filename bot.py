@@ -120,19 +120,18 @@ def autoria_url(view="home"):
 
 
 def main_keyboard():
-    """Compact, functional chat controls; AUTORIA's full showroom has its own launch button."""
+    """AUTORIA-only navigation. Each section button invokes its own bot handler."""
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text=MINI_APP)],
-            [KeyboardButton(text=WALLET), KeyboardButton(text=TRANSFER)],
-            [KeyboardButton(text=HISTORY), KeyboardButton(text=ACCOUNT)],
-            [KeyboardButton(text=GT_BALANCE), KeyboardButton(text=SHOP)],
-            [KeyboardButton(text=GAMES), KeyboardButton(text=COMMUNITY)],
-            [KeyboardButton(text=SUPPORT), KeyboardButton(text="Помощь")],
+            [KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=autoria_url("home")))],
+            [KeyboardButton(text="🚗 Мой гараж"), KeyboardButton(text="🏎 Автосалон")],
+            [KeyboardButton(text="🏁 Гонки"), KeyboardButton(text="🎯 Квесты")],
+            [KeyboardButton(text="🔄 Маркет"), KeyboardButton(text="👤 Профиль")],
+            [KeyboardButton(text="🎁 Бесплатный кейс"), KeyboardButton(text="📚 Мой альбом")],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="AUTORIA · выбери действие",
+        input_field_placeholder="AUTORIA · твоя автомобильная коллекция",
     )
 
 
