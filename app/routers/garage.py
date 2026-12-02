@@ -106,7 +106,9 @@ def _car_json(car: CarCatalog):
         "rarity": car.rarity,
         "image_url": car.image_url,
         "model_url": car.model_url,
-        "has_licensed_3d_asset": bool(car.model_url),
+        "has_3d_asset": bool(car.model_url),
+        "has_exact_3d_asset": bool(car.model_url) and car.slug != "bugatti-chiron",
+        "model_asset_kind": ("concept_test" if car.slug == "bugatti-chiron" and car.model_url else ("vehicle_specific" if car.model_url else None)),
         "has_photo_asset": bool(car.image_url),
     }
 
