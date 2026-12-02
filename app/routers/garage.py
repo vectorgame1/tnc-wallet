@@ -86,6 +86,24 @@ MODEL_ASSETS = {
         "license": "CC BY 4.0",
         "source": "https://sketchfab.com/3d-models/nissan-skyline-gt-r-r34-39ba74338ae34f2b872d45402ae75d8b",
     },
+    "porsche-911-gt3-rs-992": {
+        "uid": "bbb0f6181a52416bb776713cfd4987dd",
+        "author": "DisneyCars",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/2023-porsche-911-gt3-rs-992-bbb0f6181a52416bb776713cfd4987dd",
+    },
+    "ferrari-f40": {
+        "uid": "52a66c41cfcd4f999fb1b1c49bf24d70",
+        "author": "Black Snow",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/ferrari-f40-52a66c41cfcd4f999fb1b1c49bf24d70",
+    },
+    "lamborghini-revuelto": {
+        "uid": "cf52245eb68f48daa909c7ad2a8deaa3",
+        "author": "ALIEEEN",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
+    },
 }
 
 def init_garage_catalog():
