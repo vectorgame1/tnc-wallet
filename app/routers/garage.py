@@ -104,6 +104,30 @@ MODEL_ASSETS = {
         "license": "CC BY 4.0",
         "source": "https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
     },
+    "mercedes-amg-one": {
+        "uid": "8f76cd6087b54380b54075a30e662a02",
+        "author": "dannzjs",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/mercedes-amg-project-one-8f76cd6087b54380b54075a30e662a02",
+    },
+    "mclaren-p1": {
+        "uid": "bdf89a13ec0b48beb698f7b658073d2a",
+        "author": "Ddiaz Design",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/2014-mclaren-p1-bdf89a13ec0b48beb698f7b658073d2a",
+    },
+    "toyota-supra-a80": {
+        "uid": "8bebdee25b774067929bb33e648533ac",
+        "author": "Black Snow",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/toyota-supra-mk4-8bebdee25b774067929bb33e648533ac",
+    },
+    "ferrari-sf90-stradale": {
+        "uid": "cbc8440a180a4017be775ad1891bb52d",
+        "author": "Es-star kings",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/ferrari-sf90-stradale-cbc8440a180a4017be775ad1891bb52d",
+    },
 }
 
 def init_garage_catalog():
