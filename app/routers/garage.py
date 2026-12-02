@@ -128,6 +128,30 @@ MODEL_ASSETS = {
         "license": "CC BY 4.0",
         "source": "https://sketchfab.com/3d-models/ferrari-sf90-stradale-cbc8440a180a4017be775ad1891bb52d",
     },
+    "ferrari-812-competizione": {
+        "uid": "cebbf16094464063a9b6e5e882bb4600",
+        "author": "Jumping Jax",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/custom-2023-ferrari-812-competizione-cebbf16094464063a9b6e5e882bb4600",
+    },
+    "lamborghini-aventador-svj": {
+        "uid": "6d30b5df8de14d90a3266fb5680679a7",
+        "author": "Nieve5677",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/lamborghini-aventador-svj-6d30b5df8de14d90a3266fb5680679a7",
+    },
+    "porsche-918-spyder": {
+        "uid": "a052ffe9832c4197b861c1a947618e46",
+        "author": "srush651",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/porsche-918-spyder-a052ffe9832c4197b861c1a947618e46",
+    },
+    "porsche-carrera-gt": {
+        "uid": "a43be10ac0174dc0a35984c2d41d4058",
+        "author": "Ddiaz Design",
+        "license": "CC BY 4.0",
+        "source": "https://sketchfab.com/3d-models/2004-porsche-carrera-gt-a43be10ac0174dc0a35984c2d41d4058",
+    },
 }
 
 def init_garage_catalog():
