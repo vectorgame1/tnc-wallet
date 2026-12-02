@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d19">
+<title>AUTORIA SPRINT — Racing</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#080d19;color:#f5f7ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d19}button{font:inherit;cursor:pointer}
+#app{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,#18385d 0,transparent 55%),#080d19;display:flex;flex-direction:column}
+header{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,34px);border-bottom:1px solid #ffffff18;background:#090e1bd9;backdrop-filter:blur(16px);z-index:2}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:34px;height:34px;border:1px solid #6be4ff;border-radius:10px;display:grid;place-items:center;color:#8cecff;font-weight:1000;font-style:italic;box-shadow:0 0 24px #31cfff38}.brand b{letter-spacing:.22em;font-size:13px}.brand small{display:block;color:#8094b5;font-size:8px;letter-spacing:.2em}
+.head-actions{display:flex;gap:8px}.head-actions button,.back{border:1px solid #354968;background:#14213a;color:#d9eaff;border-radius:10px;padding:9px 13px;font-size:10px;font-weight:900;letter-spacing:.08em;text-decoration:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;padding:16px clamp(12px,2.4vw,28px) 20px}
+.stage{position:relative;min-width:0;min-height:0;height:100%;border:1px solid #3e5e85;border-radius:22px;overflow:hidden;background:linear-gradient(#142a47,#101a2d 52%,#090f1d);box-shadow:0 25px 80px #0008}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.metric{min-width:82px;padding:9px 12px;border:1px solid #ffffff22;border-radius:12px;background:#081222bb;backdrop-filter:blur(10px)}
+.metric span{display:block;font-size:8px;color:#91a9ca;letter-spacing:.15em}.metric b{display:block;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#050b17a8;backdrop-filter:blur(6px);padding:20px;text-align:center}
+.panel{width:min(440px,100%);padding:clamp(22px,4vw,36px);border:1px solid #6bdfff66;border-radius:22px;background:linear-gradient(145deg,#172b48f2,#11172af2);box-shadow:0 25px 80px #000a}
+.kicker{font-size:9px;letter-spacing:.26em;color:#82e6ff;font-weight:1000}.panel h1{font-size:clamp(36px,6vw,58px);line-height:.92;letter-spacing:-.07em;margin:15px 0 12px}.panel h1 em{font-style:normal;color:#9daeff}.panel p{font-size:12px;line-height:1.65;color:#b4c5df;margin:0 auto 22px;max-width:330px}
+.primary{border:0;border-radius:12px;padding:14px 24px;background:linear-gradient(110deg,#83eaff,#9cafff 55%,#e0a5ff);color:#07111d;font-size:11px;font-weight:1000;letter-spacing:.12em;box-shadow:0 10px 28px #5acaff38}
+.side{display:flex;flex-direction:column;gap:12px;min-height:0}.card{border:1px solid #2e4566;border-radius:17px;padding:16px;background:linear-gradient(145deg,#14243b,#101725)}.card h2{margin:0 0 10px;font-size:12px;letter-spacing:.12em}.card p,.card li{font-size:10px;color:#aabbd4;line-height:1.65}.card ul{padding-left:17px;margin:6px 0}.best{font-size:30px;font-weight:900;letter-spacing:-.05em;color:#9beaff}.side-actions{display:grid;gap:8px}.side-actions button{border:1px solid #3d5578;background:#182944;color:#e5f2ff;border-radius:11px;padding:12px;font-size:10px;font-weight:900;letter-spacing:.08em}
+.mobile-controls{display:none;position:absolute;left:0;right:0;bottom:14px;justify-content:space-between;padding:0 18px;pointer-events:none}.mobile-controls button{pointer-events:auto;width:64px;height:58px;border:1px solid #a3dfff77;border-radius:16px;background:#08172dcc;color:#e9f8ff;font-size:25px;box-shadow:0 8px 25px #0007;touch-action:none}
+footer{flex:none;padding:0 18px 10px;text-align:center;color:#617796;font-size:8px;letter-spacing:.15em}
+@media(max-width:850px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);padding:10px 10px 12px}.side{display:none}.stage{min-height:300px;border-radius:16px}.mobile-controls{display:flex}header{height:56px}.metric{min-width:66px;padding:7px 9px}.metric b{font-size:16px}}
+@media(orientation:portrait) and (max-width:600px){main{padding-bottom:8px}.stage{min-height:0}.panel{padding:22px}.panel h1{font-size:42px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="brand"><div class="mark">A</div><div><b>AUTORIA</b><small>SPRINT / ARCADE RACING</small></div></div><div class="head-actions"><a class="back" href="/app/garage/">← ГАРАЖ</a><button id="full">⛶ ЭКРАН</button></div></header>
+<main><section class="stage" id="stage"><canvas id="game"></canvas>
+<div class="hud"><div class="metric"><span>СКОРОСТЬ</span><b><i id="speed">0</i> <small>KM/H</small></b></div><div class="metric"><span>ДИСТАНЦИЯ</span><b id="distance">0 m</b></div><div class="metric"><span>РЕКОРД</span><b id="best">0 m</b></div></div>
+<div class="overlay" id="overlay"><div class="panel"><div class="kicker">THE AUTOMOTIVE COLLECTION</div><h1>OWN THE<br><em>ROAD.</em></h1><p>Уходи от трафика, держи траекторию и проедь как можно дальше. Управление: ← → или A / D. На телефоне — кнопки на экране.</p><button class="primary" id="start">НАЧАТЬ ЗАЕЗД</button></div></div>
+<div class="mobile-controls"><button id="left" aria-label="Влево">←</button><button id="right" aria-label="Вправо">→</button></div></section>
+<aside class="side"><div class="card"><div class="kicker">AUTORIA / CHALLENGE 01</div><h2>SPRINT CIRCUIT</h2><p>Аркадный заезд на выживание. Чем дольше держишься на трассе, тем быстрее поток машин.</p><div class="best" id="sideBest">0 m</div><p>ТВОЙ ЛУЧШИЙ РЕЗУЛЬТАТ</p></div><div class="card"><h2>УПРАВЛЕНИЕ</h2><ul><li>← → или A / D — смена полосы</li><li>Пробел — пауза</li><li>На телефоне — экранные кнопки</li><li>Избегай столкновений с трафиком</li></ul></div><div class="side-actions"><button id="pause">Ⅱ ПАУЗА</button><button id="restart">↻ НОВЫЙ ЗАЕЗД</button><button id="sideFull">⛶ ПОЛНЫЙ ЭКРАН</button></div><div class="card"><p>Это игровой аркадный режим AUTORIA. Рекорды пока хранятся на этом устройстве.</p></div></aside></main>
+<footer>AUTORIA · COLLECT · EXPLORE · RACE</footer>
+</div>
+<script>
+(()=>{'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),stage=document.getElementById('stage');
+const $=id=>document.getElementById(id);
+let w=0,h=0,dpr=1,last=0,raf=0,running=false,paused=false,over=false;
+let lane=1,targetLane=1,traffic=[],spawn=0,distance=0,speed=210,elapsed=0,roadOffset=0;
+let best=Number(localStorage.getItem('autoriaSprintBest')||0);
+$('best').textContent=best+' m';$('sideBest').textContent=best+' m';
+const laneX=i=>w*(.32+i*.18);
+function resize(){const r=stage.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(stage);resize();
+function car(x,y,color,player=false){ctx.save();ctx.translate(x,y);ctx.shadowColor=player?'#49dfff99':'#0009';ctx.shadowBlur=player?18:10;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-w*.035,-h*.055);ctx.quadraticCurveTo(-w*.04,-h*.08,-w*.025,-h*.09);ctx.lineTo(w*.025,-h*.09);ctx.quadraticCurveTo(w*.04,-h*.08,w*.035,-h*.055);ctx.lineTo(w*.039,h*.045);ctx.quadraticCurveTo(0,h*.065,-w*.039,h*.045);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#102039';ctx.beginPath();ctx.roundRect(-w*.022,-h*.055,w*.044,h*.035,5);ctx.fill();ctx.fillStyle=player?'#baf6ff':'#ffdd9c';ctx.fillRect(-w*.027,h*.035,w*.014,h*.008);ctx.fillRect(w*.013,h*.035,w*.014,h*.008);ctx.fillStyle='#080d16';ctx.fillRect(-w*.043,-h*.045,w*.009,h*.025);ctx.fillRect(w*.034,-h*.045,w*.009,h*.025);ctx.restore()}
+function drawRoad(dt){const horizon=h*.08,bottom=h*1.08,left=w*.19,right=w*.81;ctx.clearRect(0,0,w,h);
+let sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#142d4b');sky.addColorStop(.55,'#1c3550');sky.addColorStop(1,'#0b1424');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+for(let i=0;i<16;i++){const x=(i*97%w),y=h*.06+(i*53%Math.max(1,h*.22));ctx.fillStyle='#9dcaff';ctx.globalAlpha=.12;ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1;
+ctx.fillStyle='#0b1524';ctx.beginPath();ctx.moveTo(w*.08,h);ctx.lineTo(left,horizon);ctx.lineTo(right,horizon);ctx.lineTo(w*.92,h);ctx.closePath();ctx.fill();
+ctx.fillStyle='#29384a';ctx.beginPath();ctx.moveTo(left,horizon);ctx.lineTo(right,horizon);ctx.lineTo(w*.92,h);ctx.lineTo(w*.08,h);ctx.closePath();ctx.fill();
+ctx.fillStyle='#d3eaff';ctx.globalAlpha=.75;ctx.beginPath();ctx.moveTo(left-5,horizon);ctx.lineTo(left+4,horizon);ctx.lineTo(w*.11,h);ctx.lineTo(w*.08,h);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(right-4,horizon);ctx.lineTo(right+5,horizon);ctx.lineTo(w*.92,h);ctx.lineTo(w*.89,h);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+for(let l=1;l<3;l++){const x=w*(.19+l*.207);for(let j=0;j<12;j++){const t=((j/12+roadOffset)%1),y=horizon+(h-horizon)*t,thick=2+t*4,len=7+t*23;ctx.fillStyle='#c9d8e8';ctx.globalAlpha=.18+t*.65;ctx.fillRect(x-thick/2,y,thick,len)}}
+ctx.globalAlpha=1;
+for(let j=0;j<24;j++){const t=((j/24+roadOffset*1.5)%1),y=horizon+(h-horizon)*t,x=w*.19-(w*.11*t);ctx.fillStyle=j%2?'#7deaff':'#f6c978';ctx.globalAlpha=.35;ctx.fillRect(x,y,5+t*5,3+t*4);ctx.fillRect(w-x-5-t*5,y,5+t*5,3+t*4)}ctx.globalAlpha=1;
+}
+function reset(){lane=targetLane=1;traffic=[];spawn=.7;distance=0;speed=210;elapsed=0;roadOffset=0;running=true;paused=false;over=false;$('overlay').style.display='none';$('pause').textContent='Ⅱ ПАУЗА'}
+function endGame(){running=false;over=true;const score=Math.floor(distance);if(score>best){best=score;localStorage.setItem('autoriaSprintBest',String(best));$('best').textContent=best+' m';$('sideBest').textContent=best+' m'}$('overlay').style.display='grid';$('overlay').innerHTML='<div class="panel"><div class="kicker">SPRINT COMPLETE</div><h1>RACE<br><em>OVER.</em></h1><p>Дистанция: <b>'+score+' м</b><br>'+(newRecord?'Новый личный рекорд!':'Попробуй улучшить результат.')+'</p><button class="primary" id="again">ЕЩЁ ОДИН ЗАЕЗД</button></div>';$('again').onclick=reset}
+function update(dt){if(!running||paused)return;elapsed+=dt;speed=Math.min(430,210+elapsed*3.4);distance+=speed*dt*.18;roadOffset=(roadOffset+dt*speed/650)%1;lane+=(targetLane-lane)*Math.min(1,dt*11);spawn-=dt;
+if(spawn<=0){const l=Math.floor(Math.random()*3);traffic.push({lane:l,y:-.15,spd:.62+Math.random()*.2,color:['#e95e72','#d5a45f','#9d8cff','#65c5a5'][Math.floor(Math.random()*4)]});spawn=Math.max(.48,1.15-elapsed*.006)*(0.75+Math.random()*.5)}
+traffic.forEach(t=>t.y+=dt*(.27+speed/1200+t.spd*.25));traffic=traffic.filter(t=>t.y<1.2);
+for(const t of traffic){if(Math.abs(t.lane-lane)<.34&&Math.abs(t.y-.78)<.09){endGame();break}}
+$('speed').textContent=Math.round(speed);$('distance').textContent=Math.floor(distance)+' m';}
+function draw(){drawRoad(0);for(const t of traffic){const x=laneX(t.lane),y=horizonY(t.y);car(x,y,t.color,false)}car(laneX(lane),h*.81,'#54dfff',true);if(running&&paused){ctx.fillStyle='#02081799';ctx.fillRect(0,0,w,h);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 30px system-ui';ctx.fillText('ПАУЗА',w/2,h/2)}}
+function horizonY(t){return h*.08+(h*.94)*t}
+function loop(ts){const dt=Math.min(.04,(ts-last)/1000||0);last=ts;update(dt);draw();raf=requestAnimationFrame(loop)}
+function shift(n){if(!running||paused)return;targetLane=Math.max(0,Math.min(2,targetLane+n))}
+function togglePause(){if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА'}
+$('start').onclick=reset;$('restart').onclick=reset;$('pause').onclick=togglePause;$('full').onclick=$('sideFull').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+$('left').onpointerdown=e=>{e.preventDefault();shift(-1)};$('right').onpointerdown=e=>{e.preventDefault();shift(1)};
+window.addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key)){e.preventDefault();shift(-1)}if(['ArrowRight','d','D'].includes(e.key)){e.preventDefault();shift(1)}if(e.code==='Space'){e.preventDefault();togglePause()}});
+raf=requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

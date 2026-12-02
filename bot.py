@@ -27,6 +27,7 @@ from aiogram.types import (
     ReplyKeyboardMarkup,
     BufferedInputFile,
     WebAppInfo,
+    MenuButtonWebApp,
     InputMediaPhoto,
 )
 
@@ -96,7 +97,7 @@ MORE = "Все разделы"
 
 
 def autoria_url(view="home"):
-    """Build a supported AUTORIA Mini App destination."""
+    """Build a validated HTTPS destination for each AUTORIA screen."""
     base_url = (getattr(settings, "WEBAPP_URL", "") or "").strip().rstrip("/")
     if not base_url.startswith("https://"):
         return ""
@@ -104,30 +105,39 @@ def autoria_url(view="home"):
         if base_url.endswith(suffix):
             base_url = base_url[:-len(suffix)]
             break
-    if view == "market":
-        return base_url + "/app/market/"
-    query = "" if view == "home" else f"?view={view}"
-    return base_url + "/app/garage/" + query
+    routes = {
+        "market": "/app/market/",
+        "race": "/app/race/",
+        "home": "/app/garage/",
+        "garage": "/app/garage/?view=garage",
+        "catalog": "/app/garage/?view=catalog",
+        "profile": "/app/garage/?view=profile",
+        "quests": "/app/garage/?view=home",
+        "daily": "/app/garage/?view=home",
+    }
+    return base_url + routes.get(view, routes["home"])
 
 
 def main_keyboard():
-    """Compact AUTORIA command center with a real Mini App launch button."""
-    garage_url = autoria_url("home")
-    if garage_url:
-        app_button = KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=garage_url))
-    else:
-        app_button = KeyboardButton(text=MINI_APP)
+    """Large, app-first AUTORIA navigation; every section opens the full-screen Mini App."""
+    def app_button(label, view):
+        url = autoria_url(view)
+        return KeyboardButton(
+            text=label,
+            web_app=WebAppInfo(url=url) if url else None,
+        )
     return ReplyKeyboardMarkup(
         keyboard=[
-            [app_button],
-            [KeyboardButton(text="🚗 Мой гараж"), KeyboardButton(text="📚 Мой альбом")],
-            [KeyboardButton(text="🏎 Автосалон"), KeyboardButton(text="🔄 Маркет")],
-            [KeyboardButton(text="🎁 Бесплатный кейс"), KeyboardButton(text="👤 Профиль")],
+            [app_button("🚘 ОТКРЫТЬ AUTORIA", "home")],
+            [app_button("🚗 ГАРАЖ", "garage"), app_button("🏎 АВТОСАЛОН", "catalog")],
+            [app_button("🏁 ГОНКИ", "race"), app_button("⇄ РЫНОК", "market")],
+            [app_button("🎯 КВЕСТЫ", "quests"), app_button("👤 ПРОФИЛЬ", "profile")],
+            [app_button("🎁 ПОДАРОК ДНЯ", "daily")],
             [KeyboardButton(text=SUPPORT), KeyboardButton(text="Помощь")],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Открой AUTORIA: гараж, автосалон и маркет",
+        input_field_placeholder="AUTORIA · открой полноэкранную игру",
     )
 
 
@@ -1658,6 +1668,42 @@ async def profile_entry_handler(message: Message):
         "Твой уровень, XP и достижения", "Личный прогресс в AUTORIA")
 
 
+@dp.message(Command("race"))
+@dp.message(F.text == "🏁 Гонки")
+async def race_entry_handler(message: Message):
+    url = autoria_url("race")
+    if not url:
+        await message.answer("Гоночный режим временно недоступен. Открой AUTORIA позже.")
+        return
+    await message.answer(
+        "<b>AUTORIA SPRINT</b>\n\n"
+        "Полноэкранный аркадный заезд. Управление с клавиатуры или сенсорных кнопок.",
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
+            InlineKeyboardButton(text="НАЧАТЬ ГОНКУ ↗", web_app=WebAppInfo(url=url))
+        ]]),
+        parse_mode="HTML",
+    )
+    await message.answer("Навигация AUTORIA:", reply_markup=main_keyboard())
+
+
+@dp.message(Command("quests"))
+@dp.message(F.text == "🎯 Квесты")
+async def quests_entry_handler(message: Message):
+    url = autoria_url("quests")
+    if not url:
+        await message.answer("Квесты временно недоступны. Открой AUTORIA позже.")
+        return
+    await message.answer(
+        "<b>КВЕСТЫ КОЛЛЕКЦИОНЕРА</b>\n\n"
+        "Ежедневные и коллекционные задания с заранее указанными наградами XP.",
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
+            InlineKeyboardButton(text="ОТКРЫТЬ КВЕСТЫ ↗", web_app=WebAppInfo(url=url))
+        ]]),
+        parse_mode="HTML",
+    )
+    await message.answer("Навигация AUTORIA:", reply_markup=main_keyboard())
+
+
 @lru_cache(maxsize=256)
 def _autoria_wikimedia_photo(make: str, model: str):
     """Find a vehicle photo on Wikipedia and retain source/license attribution."""
@@ -1789,6 +1835,8 @@ async def main():
         BotCommand(command="profile", description="Профиль коллекционера"),
         BotCommand(command="catalog", description="Автосалон и каталог"),
         BotCommand(command="market", description="Маркет и обмены"),
+        BotCommand(command="race", description="Гоночный режим AUTORIA"),
+        BotCommand(command="quests", description="Квесты коллекционера"),
         BotCommand(command="games", description="Бесплатные анимации"),
         BotCommand(command="dice", description="Анимация кубика"),
         BotCommand(command="dart", description="Анимация дартса"),
@@ -1799,8 +1847,16 @@ async def main():
     try:
         await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
         await bot.set_my_commands(commands, scope=BotCommandScopeAllGroupChats())
+        app_url = autoria_url("home")
+        if app_url:
+            await bot.set_chat_menu_button(
+                menu_button=MenuButtonWebApp(
+                    text="AUTORIA",
+                    web_app=WebAppInfo(url=app_url),
+                )
+            )
     except Exception:
-        logger.exception("Could not publish TOKENS command menus; continuing startup")
+        logger.exception("Could not publish Telegram app menu; continuing startup")
 
     logger.info("TOKENS Bot is starting...")
 

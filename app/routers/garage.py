@@ -1,4 +1,3 @@
-import random
 from datetime import datetime, timezone
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
@@ -60,15 +59,6 @@ STARTER_CARS = [
     ("alpine-a110", "Alpine", "A110", 2017, "Sports car", "uncommon"),
     ("subaru-impreza-22b", "Subaru", "Impreza 22B STI", 1998, "JDM legend", "epic"),
     ("mitsubishi-lancer-evo-vi", "Mitsubishi", "Lancer Evolution VI", 1999, "JDM legend", "rare"),
-]
-
-RARITY_WEIGHTS = [
-    ("common", 52),
-    ("uncommon", 25),
-    ("rare", 14),
-    ("epic", 6),
-    ("legendary", 2),
-    ("mythic", 1),
 ]
 
 # Sketchfab embeds are used where the model page explicitly lists CC BY.
@@ -240,7 +230,14 @@ def overview(raw: str = Header(alias="X-Telegram-Init-Data"), db: Session = Depe
         DailyCaseClaim.owner_id == user.telegram_id,
         DailyCaseClaim.claim_day == today,
     ).first() is not None
-    return {"total_cards": total, "unique_cars": unique, "daily_case_available": not claimed}
+    cars = db.query(CarCatalog).filter(CarCatalog.is_active.is_(True)).order_by(CarCatalog.slug.asc()).all()
+    daily_reward = cars[datetime.now(timezone.utc).date().toordinal() % len(cars)] if cars else None
+    return {
+        "total_cards": total,
+        "unique_cars": unique,
+        "daily_case_available": not claimed,
+        "daily_case_preview": _car_json(daily_reward) if daily_reward else None,
+    }
 
 @router.post("/cases/daily/open")
 def open_daily_case(raw: str = Header(alias="X-Telegram-Init-Data"), db: Session = Depends(get_db)):
@@ -252,19 +249,11 @@ def open_daily_case(raw: str = Header(alias="X-Telegram-Init-Data"), db: Session
     ).first()
     if already:
         raise HTTPException(status_code=409, detail="Бесплатный кейс на сегодня уже открыт. Возвращайся завтра.")
-    cars = db.query(CarCatalog).filter(CarCatalog.is_active.is_(True)).all()
+    cars = db.query(CarCatalog).filter(CarCatalog.is_active.is_(True)).order_by(CarCatalog.slug.asc()).all()
     if not cars:
         raise HTTPException(status_code=503, detail="Каталог автомобилей пока не готов.")
-    by_rarity = {}
-    for car in cars:
-        by_rarity.setdefault(car.rarity, []).append(car)
-    available = [(rarity, weight) for rarity, weight in RARITY_WEIGHTS if by_rarity.get(rarity)]
-    rarity = random.SystemRandom().choices(
-        [entry[0] for entry in available],
-        weights=[entry[1] for entry in available],
-        k=1,
-    )[0]
-    car = random.SystemRandom().choice(by_rarity[rarity])
+    # Transparent daily gift: today's exact car is fixed and previewed before opening.
+    car = cars[datetime.now(timezone.utc).date().toordinal() % len(cars)]
     db.add(DailyCaseClaim(owner_id=user.telegram_id, claim_day=today, car_id=car.id))
     db.add(CollectionItem(owner_id=user.telegram_id, car_id=car.id, source="daily_case"))
     try:
@@ -272,4 +261,4 @@ def open_daily_case(raw: str = Header(alias="X-Telegram-Init-Data"), db: Session
     except IntegrityError:
         db.rollback()
         raise HTTPException(status_code=409, detail="Бесплатный кейс на сегодня уже открыт.")
-    return {"status": "opened", "case": "daily_free", "car": _car_json(car), "duplicate_allowed": True}
+    return {"status": "opened", "case": "daily_fixed_gift", "car": _car_json(car), "duplicate_allowed": True}
