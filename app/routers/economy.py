@@ -39,26 +39,26 @@ QUESTIONS = {
     "garage_01": {
         "track": "garage",
         "prompt": "Какая модель Nissan получила прозвище «Godzilla»?",
-        "options": ["Skyline GT-R R34", "Silvia S15", "350Z", "Micra"],
-        "answer": 0,
+        "options": ["Silvia S15", "350Z", "Skyline GT-R R34", "Micra"],
+        "answer": 2,
     },
     "garage_02": {
         "track": "garage",
         "prompt": "Какая марка выпустила модель 2000GT?",
-        "options": ["Toyota", "Mazda", "Honda", "Subaru"],
-        "answer": 0,
+        "options": ["Mazda", "Toyota", "Honda", "Subaru"],
+        "answer": 1,
     },
     "blitz_01": {
         "track": "blitz",
         "prompt": "Кто основал компанию Ferrari?",
-        "options": ["Энцо Феррари", "Ферруччо Ламборгини", "Соитиро Хонда", "Киичиро Тойода"],
-        "answer": 0,
+        "options": ["Ферруччо Ламборгини", "Энцо Феррари", "Соитиро Хонда", "Киичиро Тойода"],
+        "answer": 1,
     },
     "blitz_02": {
         "track": "blitz",
         "prompt": "Где расположено водительское место в McLaren F1?",
-        "options": ["По центру", "Слева", "Справа", "Сзади"],
-        "answer": 0,
+        "options": ["Слева", "Справа", "По центру", "Сзади"],
+        "answer": 2,
     },
 }
 GEM_REWARD = 5
@@ -275,6 +275,7 @@ def answer_quiz(
             "gems_awarded": reward,
             "balance": int(row[0]) if row else 0,
             "message": "Верно! +5 GEMS" if correct else "Не угадал. Попробуй следующий вопрос завтра.",
+            "correct_option": question["options"][question["answer"]],
         }
     except HTTPException:
         raise
