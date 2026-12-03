@@ -1,4 +1,4 @@
-﻿from aiogram.types import (
+from aiogram.types import (
     LabeledPrice, PreCheckoutQuery, BotCommand,
     BotCommandScopeAllPrivateChats, BotCommandScopeAllGroupChats,
 )
@@ -128,6 +128,7 @@ def main_keyboard():
             [KeyboardButton(text="🏁 Гонки"), KeyboardButton(text="🎯 Квесты")],
             [KeyboardButton(text="🔄 Маркет"), KeyboardButton(text="👤 Профиль")],
             [KeyboardButton(text="🎁 Бесплатный кейс"), KeyboardButton(text="📚 Мой альбом")],
+            [KeyboardButton(text=MORE)],
         ],
         resize_keyboard=True,
         is_persistent=True,
@@ -473,6 +474,7 @@ async def back_to_main_menu_handler(message: Message, state: FSMContext):
     await show_home(message, greeting=False)
 
 
+@dp.message(Command("news"))
 @dp.message(F.text == "📰 Новости AUTORIA")
 async def autoria_news_handler(message: Message):
     await message.answer(
@@ -484,6 +486,7 @@ async def autoria_news_handler(message: Message):
     )
 
 
+@dp.message(Command("howto"))
 @dp.message(F.text == "📖 Как играть")
 async def autoria_howto_handler(message: Message):
     await message.answer(
@@ -546,40 +549,18 @@ async def menu_handler(message: Message, state: FSMContext):
 
 @dp.message(Command("help"))
 async def help_handler(message: Message):
-    await send_section(
-        message,
-        "TOKENS SUPPORT",
-        "HELP CENTER",
-        "Понятные инструкции по каждому разделу",
-        "/start  •  /menu  •  /help",
-        (
-            "<b>Центр помощи TOKENS</b>\n\n"
-            "<b>Главное меню</b> — /start или /menu.\n"
-            "<b>Кошелёк TKS</b> — показывает актуальный внутренний баланс.\n"
-            "<b>Перевод</b> — введи Telegram ID получателя, сумму и проверь подтверждение. "
-            "Перевод самому себе запрещён; получатель должен заранее запустить бота.\n"
-            "<b>История</b> — показывает последние операции и их ID. "
-            "Знак «+» означает поступление, «−» — списание.\n"
-            "<b>Аккаунт</b> — имя, username, Telegram ID и баланс.\n"
-            "<b>Game Tokens (GT)</b> — отдельные игровые баллы, не являющиеся TKS.\n\n"
-            "<b>Важно:</b> TKS — внутренняя запись учёта TOKENS, а не банковский счёт и не криптовалюта. "
-            "Не отправляй никому коды Telegram и данные входа.\n\n"
-            "Если операция отображается не так, как ожидалось, сначала проверь историю и обратись в поддержку. "
-            "Не повторяй перевод, пока не выяснен статус предыдущей операции."
-        ),
-    )
+    await autoria_howto_handler(message)
 
 
 
 async def show_support(message: Message):
     await message.answer(
-        "<b>TOKENS · ЦЕНТР ПОДДЕРЖКИ</b>\n\n"
-        "<b>Кошелёк и баланс</b> — открой «Кошелёк TKS», затем «История операций».\n"
-        "<b>Перевод</b> — проверь Telegram ID получателя и статус операции в истории. Не отправляй повторно, пока статус неясен.\n"
-        "<b>Telegram Stars</b> — если Telegram подтвердил оплату, но баланс не обновился, не оплачивай повторно: создай обращение.\n"
-        "<b>Вход в приложение</b> — нажми «Открыть TOKENS» и проверь, что Telegram обновлён.\n\n"
-        "Не отправляй пароли, коды входа, данные карты или секретные данные.\n\n"
-        "Если ответ не помог, нажми «Написать в поддержку».",
+        "<b>AUTORIA · ЦЕНТР ПОДДЕРЖКИ</b>\\n\\n"
+        "<b>Не открывается приложение</b> — обнови Telegram и снова нажми «AUTORIA · Гараж и маркет».\\n"
+        "<b>Не отображается автомобиль или награда</b> — укажи название раздела и что именно произошло.\\n"
+        "<b>Нашёл ошибку</b> — опиши шаги, после которых она появилась; скриншот поможет разобраться.\\n\\n"
+        "Не отправляй коды Telegram, пароли и платёжные данные.\\n\\n"
+        "Если нужна помощь команды, нажми «Написать в поддержку».",
         reply_markup=ReplyKeyboardMarkup(
             keyboard=[
                 [KeyboardButton(text=SUPPORT_WRITE)],
@@ -617,7 +598,7 @@ async def support_ticket_handler(message: Message, state: FSMContext):
         return
     sender = message.from_user
     ticket = (
-        "<b>НОВОЕ ОБРАЩЕНИЕ TOKENS</b>\n"
+        "<b>НОВОЕ ОБРАЩЕНИЕ AUTORIA</b>\n"
         f"Пользователь: <a href=\"tg://user?id={sender.id}\">{html.escape(sender.full_name)}</a>\n"
         f"Telegram ID: <code>{sender.id}</code>\n"
         f"Username: @{html.escape(sender.username or 'не указан')}\n\n"
@@ -1912,22 +1893,18 @@ async def main():
     commands = [
         BotCommand(command="start", description="Главное меню AUTORIA"),
         BotCommand(command="menu", description="Открыть AUTORIA"),
-        BotCommand(command="help", description="Помощь по AUTORIA"),
-        BotCommand(command="support", description="Поддержка AUTORIA"),
-        BotCommand(command="garage", description="Открыть автомобильный гараж"),
-        BotCommand(command="album", description="Открыть коллекционный альбом"),
-        BotCommand(command="daily", description="Бесплатный ежедневный кейс"),
-        BotCommand(command="profile", description="Профиль коллекционера"),
-        BotCommand(command="catalog", description="Автосалон и каталог"),
-        BotCommand(command="market", description="Маркет и обмены"),
-        BotCommand(command="race", description="Гоночный режим AUTORIA"),
+        BotCommand(command="garage", description="Мой гараж"),
+        BotCommand(command="catalog", description="Автосалон"),
+        BotCommand(command="market", description="Маркет AUTORIA"),
+        BotCommand(command="race", description="Гонки AUTORIA"),
         BotCommand(command="quests", description="Квесты коллекционера"),
-        BotCommand(command="games", description="Бесплатные анимации"),
-        BotCommand(command="dice", description="Анимация кубика"),
-        BotCommand(command="dart", description="Анимация дартса"),
-        BotCommand(command="basketball", description="Анимация баскетбола"),
-        BotCommand(command="football", description="Анимация футбола"),
-        BotCommand(command="bowling", description="Анимация боулинга"),
+        BotCommand(command="daily", description="Бесплатный подарок"),
+        BotCommand(command="album", description="Коллекционный альбом"),
+        BotCommand(command="profile", description="Профиль коллекционера"),
+        BotCommand(command="news", description="Новости AUTORIA"),
+        BotCommand(command="howto", description="Как играть"),
+        BotCommand(command="support", description="Поддержка AUTORIA"),
+        BotCommand(command="help", description="Помощь по AUTORIA"),
     ]
     try:
         await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
@@ -1943,7 +1920,7 @@ async def main():
     except Exception:
         logger.exception("Could not publish Telegram app menu; continuing startup")
 
-    logger.info("TOKENS Bot is starting...")
+    logger.info("AUTORIA Bot is starting...")
 
     try:
         await dp.start_polling(bot)
