@@ -417,11 +417,12 @@ async function refresh(){
  const results=await Promise.allSettled(paths.map(path=>api(path)));
  const values=results.map(r=>r.status==='fulfilled'?r.value:null);
  const errors=results.map((r,i)=>r.status==='rejected'?paths[i]+': '+(r.reason?.message||'ошибка загрузки'):null).filter(Boolean);
- const [c,i,o,p,ds,q,economy]=values;renderQuests(q);renderEconomy(economy);
+ const [c,i,o,p,ds,q,economy]=values;renderQuests(q);
  if(c){catalog=c.cars||[];$('catalog-count').textContent=catalog.length;renderFilters();renderCatalog()}
  else {$('catalog-grid').innerHTML='<div class="empty">Не удалось загрузить каталог. '+esc(errors.find(x=>x.includes('/catalog'))||'')+'</div>'}
  if(i){collection=i.items||[];renderGarage();renderHome()}
  else {['garage-grid','home-grid'].forEach(id=>$(id).innerHTML='<div class="empty">Не удалось загрузить гараж. '+esc(errors.find(x=>x.includes('/collection'))||'')+'</div>')}
+ renderEconomy(economy);
  if(o){const total=o.total_cards??i?.total??collection.length;const unique=o.unique_cars??i?.unique_cars??new Set(collection.map(x=>x.car.id)).size;$('total-cards').textContent=total;$('unique-cars').textContent=unique;$('profile-total').textContent=total;$('profile-unique').textContent=unique;const available=!!o.daily_case_available;$('daily-open').disabled=!available;$('daily-open').textContent=available?'ОТКРЫТЬ':'УЖЕ ОТКРЫТ';$('daily-title').textContent=available?(o.daily_case_preview?(o.daily_case_preview.make+' '+o.daily_case_preview.model):'Подарок дня готов'):'Подарок уже получен';$('daily-sub').textContent=available?'Содержимое известно заранее · гарантированный автомобиль':'Следующий подарок будет доступен завтра';$('daily-open').textContent=available?'ПОЛУЧИТЬ':'ПОЛУЧЕНО'}
  else {$('daily-open').disabled=true}
  if(p&&ds)renderProgress(p,ds);else{$('xp-daily').disabled=true;$('xp-current').textContent='Не удалось загрузить прогресс'}
