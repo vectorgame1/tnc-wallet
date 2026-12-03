@@ -128,6 +128,7 @@ def main_keyboard():
             [KeyboardButton(text="🏁 Гонки"), KeyboardButton(text="🎯 Квесты")],
             [KeyboardButton(text="🔄 Маркет"), KeyboardButton(text="👤 Профиль")],
             [KeyboardButton(text="🎁 Бесплатный кейс"), KeyboardButton(text="📚 Мой альбом")],
+            [KeyboardButton(text=MORE)],
         ],
         resize_keyboard=True,
         is_persistent=True,
@@ -473,7 +474,8 @@ async def back_to_main_menu_handler(message: Message, state: FSMContext):
     await show_home(message, greeting=False)
 
 
-@dp.message(Command("news"))\n@dp.message(F.text == "📰 Новости AUTORIA")
+@dp.message(Command("news"))
+@dp.message(F.text == "📰 Новости AUTORIA")
 async def autoria_news_handler(message: Message):
     await message.answer(
         "<b>📰 AUTORIA · НОВОСТИ</b>\n\n"
@@ -484,7 +486,8 @@ async def autoria_news_handler(message: Message):
     )
 
 
-@dp.message(Command("howto"))\n@dp.message(F.text == "📖 Как играть")
+@dp.message(Command("howto"))
+@dp.message(F.text == "📖 Как играть")
 async def autoria_howto_handler(message: Message):
     await message.answer(
         "<b>📖 AUTORIA · КАК ИГРАТЬ</b>\n\n"
@@ -595,7 +598,7 @@ async def support_ticket_handler(message: Message, state: FSMContext):
         return
     sender = message.from_user
     ticket = (
-        "<b>НОВОЕ ОБРАЩЕНИЕ TOKENS</b>\n"
+        "<b>НОВОЕ ОБРАЩЕНИЕ AUTORIA</b>\n"
         f"Пользователь: <a href=\"tg://user?id={sender.id}\">{html.escape(sender.full_name)}</a>\n"
         f"Telegram ID: <code>{sender.id}</code>\n"
         f"Username: @{html.escape(sender.username or 'не указан')}\n\n"
@@ -1890,22 +1893,18 @@ async def main():
     commands = [
         BotCommand(command="start", description="Главное меню AUTORIA"),
         BotCommand(command="menu", description="Открыть AUTORIA"),
-        BotCommand(command="help", description="Помощь по AUTORIA"),
-        BotCommand(command="support", description="Поддержка AUTORIA"),
-        BotCommand(command="garage", description="Открыть автомобильный гараж"),
-        BotCommand(command="album", description="Открыть коллекционный альбом"),
-        BotCommand(command="daily", description="Бесплатный ежедневный кейс"),
-        BotCommand(command="profile", description="Профиль коллекционера"),
-        BotCommand(command="catalog", description="Автосалон и каталог"),
-        BotCommand(command="market", description="Маркет и обмены"),
-        BotCommand(command="race", description="Гоночный режим AUTORIA"),
+        BotCommand(command="garage", description="Мой гараж"),
+        BotCommand(command="catalog", description="Автосалон"),
+        BotCommand(command="market", description="Маркет AUTORIA"),
+        BotCommand(command="race", description="Гонки AUTORIA"),
         BotCommand(command="quests", description="Квесты коллекционера"),
-        BotCommand(command="games", description="Бесплатные анимации"),
-        BotCommand(command="dice", description="Анимация кубика"),
-        BotCommand(command="dart", description="Анимация дартса"),
-        BotCommand(command="basketball", description="Анимация баскетбола"),
-        BotCommand(command="football", description="Анимация футбола"),
-        BotCommand(command="bowling", description="Анимация боулинга"),
+        BotCommand(command="daily", description="Бесплатный подарок"),
+        BotCommand(command="album", description="Коллекционный альбом"),
+        BotCommand(command="profile", description="Профиль коллекционера"),
+        BotCommand(command="news", description="Новости AUTORIA"),
+        BotCommand(command="howto", description="Как играть"),
+        BotCommand(command="support", description="Поддержка AUTORIA"),
+        BotCommand(command="help", description="Помощь по AUTORIA"),
     ]
     try:
         await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
