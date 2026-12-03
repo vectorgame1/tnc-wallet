@@ -136,16 +136,16 @@ def main_keyboard():
 
 
 def more_keyboard():
-    """Secondary tools remain available without crowding the main menu."""
+    """AUTORIA-only secondary navigation; legacy wallet actions are not exposed here."""
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text=GT_BALANCE), KeyboardButton(text=COMMUNITY)],
-            [KeyboardButton(text="Помощь")],
+            [KeyboardButton(text="📰 Новости AUTORIA"), KeyboardButton(text="📖 Как играть")],
+            [KeyboardButton(text=SUPPORT)],
             [KeyboardButton(text="← Главное меню")],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="Дополнительные разделы TOKENS",
+        input_field_placeholder="AUTORIA · события и помощь",
     )
 
 def cancel_keyboard():
@@ -416,7 +416,7 @@ async def menu_callback(callback: CallbackQuery, state: FSMContext):
     if action == "miniapp":
         await miniapp_handler(message)
     elif action == "more":
-        await message.answer("Дополнительные разделы:", reply_markup=more_keyboard())
+        await message.answer("Дополнительные разделы AUTORIA:", reply_markup=more_keyboard())
     elif action == "back":
         await message.answer("Главное меню:", reply_markup=main_keyboard())
     elif action == "transfer":
@@ -464,7 +464,7 @@ async def menu_callback(callback: CallbackQuery, state: FSMContext):
 @dp.message(F.text == MORE)
 async def more_menu_handler(message: Message, state: FSMContext):
     await state.clear()
-    await message.answer("Дополнительные разделы:", reply_markup=more_keyboard())
+    await message.answer("Дополнительные разделы AUTORIA:", reply_markup=more_keyboard())
 
 
 @dp.message(F.text == "← Главное меню")
@@ -473,9 +473,35 @@ async def back_to_main_menu_handler(message: Message, state: FSMContext):
     await show_home(message, greeting=False)
 
 
+@dp.message(F.text == "📰 Новости AUTORIA")
+async def autoria_news_handler(message: Message):
+    await message.answer(
+        "<b>📰 AUTORIA · НОВОСТИ</b>\n\n"
+        "Здесь публикуются обновления каталога, новые автомобили, события и изменения игры.\n"
+        "<i>Новых подтверждённых объявлений сейчас нет. Следи за витриной AUTORIA.</i>",
+        parse_mode="HTML",
+        reply_markup=main_keyboard(),
+    )
+
+
+@dp.message(F.text == "📖 Как играть")
+async def autoria_howto_handler(message: Message):
+    await message.answer(
+        "<b>📖 AUTORIA · КАК ИГРАТЬ</b>\n\n"
+        "🚗 Собирай автомобили и развивай гараж.\n"
+        "🏎 Изучай каталог и открывай карточки моделей.\n"
+        "🏁 Проходи гоночные заезды и улучшай рекорды.\n"
+        "🎯 Выполняй задания и получай фиксированные игровые награды.\n"
+        "🎁 Забирай ежедневный подарок.\n\n"
+        "Игровые автомобили и очки не имеют денежной стоимости.",
+        parse_mode="HTML",
+        reply_markup=main_keyboard(),
+    )
+
+
 @dp.message(F.text == "Помощь")
 async def menu_help_handler(message: Message):
-    await help_handler(message)
+    await autoria_howto_handler(message)
 
 
 @dp.message(F.text == GAMES)
