@@ -215,6 +215,25 @@ body{background:radial-gradient(ellipse at 8% 8%,#1466a84d 0,transparent 32%),ra
 .gem-case .case-cost{font-size:10px;color:#d9c8ff;font-weight:900;margin-top:auto}.gem-case button{border:1px solid #7f8ee0;border-radius:9px;padding:9px 5px;background:linear-gradient(110deg,#345b91,#634a91);color:#fff;font-size:8px;font-weight:900;letter-spacing:.06em}.gem-case button:disabled{opacity:.45;cursor:default}
 .quiz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quiz-card{border:1px solid #354f76;border-radius:15px;padding:13px;background:linear-gradient(145deg,#1a2b46,#171a2d)}.quiz-card h3{font:500 18px Georgia,serif;margin:0 0 4px}.quiz-card>p{font-size:9px;color:#a9bbd5;margin:0 0 12px}.quiz-question{padding:10px 0;border-top:1px solid #ffffff16}.quiz-question b{font-size:10px;line-height:1.5;display:block;margin-bottom:8px}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.quiz-options button{border:1px solid #3b5579;border-radius:8px;background:#121d30;color:#d9eaff;padding:8px 6px;font-size:9px;line-height:1.3;text-align:left}.quiz-options button:disabled{opacity:.52}.quiz-options button.correct{border-color:#55cda2;background:#173e3a;color:#baf8dd}.quiz-result{font-size:9px;color:#b9d4f4;margin-top:7px}.quiz-reward{font-size:8px;color:#c9b8ff;font-weight:900;letter-spacing:.08em}
 @media(max-width:560px){.economy-panel{padding:13px}.gem-case-grid{grid-template-columns:1fr;gap:8px}.gem-case{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto auto;column-gap:10px;align-items:center}.gem-case-art{grid-row:1/4;height:75px}.gem-case .case-name,.gem-case b,.gem-case small,.gem-case .case-cost,.gem-case button{grid-column:2}.gem-case .case-cost{margin-top:0}.quiz-grid{grid-template-columns:1fr}.economy-head h2{font-size:23px}.gem-balance{min-width:72px;padding:9px}}
+
+/* AUTORIA ARCADE — two playable skill games */
+.arcade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.arcade-card{min-width:0;border:1px solid #46658e;border-radius:18px;padding:15px;background:radial-gradient(circle at 90% 0,#8b75ff25,transparent 36%),linear-gradient(145deg,#1b304b,#171a2c)}
+.arcade-card h3{font:500 20px Georgia,serif;margin:4px 0}.arcade-card p{font-size:9px;color:#aebed6;line-height:1.5;min-height:28px;margin:5px 0 12px}
+.arcade-tag{font-size:8px;letter-spacing:.16em;color:#9cdbff;font-weight:900}
+.arcade-stage{min-height:112px;border:1px solid #ffffff19;border-radius:13px;background:#0d1728;display:grid;place-items:center;padding:12px;text-align:center}
+.reaction-pad{width:100%;min-height:76px;border:1px solid #5c82bd;border-radius:12px;background:linear-gradient(120deg,#23466b,#493d78);color:#eff7ff;font-weight:950;letter-spacing:.1em;font-size:12px}
+.reaction-pad.ready{background:linear-gradient(120deg,#9b303f,#632d59);border-color:#ff8b9b}
+.reaction-pad.go{background:linear-gradient(120deg,#176e56,#2a9276);border-color:#72f2c5;color:#eafff7}
+.reaction-result{font:500 28px Georgia,serif;color:#d7eaff}.reaction-best{font-size:9px;color:#9eb7d5;margin-top:8px}
+.memory-board{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.memory-tile{aspect-ratio:1;border:1px solid #45658c;border-radius:10px;background:linear-gradient(145deg,#28466a,#33294f);color:#c9e6ff;font:25px Georgia,serif}
+.memory-tile.flipped,.memory-tile.matched{background:linear-gradient(145deg,#1a685b,#234a62);border-color:#75e1c2}
+.memory-tile.matched{opacity:.65}
+.arcade-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:9px;color:#aebed6}
+.arcade-small-btn{border:1px solid #6688b7;border-radius:9px;background:#1d3554;color:#dcedff;padding:8px 11px;font-size:8px;font-weight:900}
+@media(max-width:560px){.arcade-grid{grid-template-columns:1fr}.arcade-card p{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -248,6 +267,12 @@ body{background:radial-gradient(ellipse at 8% 8%,#1466a84d 0,transparent 32%),ra
   <div class="gem-case-grid" id="gem-case-grid"><div class="empty">Загружаем кейсы…</div></div>
   <div class="section-head"><div><div class="kicker">SKILL GAMES / DAILY</div><h2>Играй и получай GEMS</h2></div><small>До 20 GEMS в день</small></div>
   <div class="quiz-grid" id="quiz-games"><div class="empty">Загружаем игры…</div></div>
+
+  <div class="section-head"><div><div class="kicker">AUTORIA ARCADE / PLAY NOW</div><h2>Игровая зона</h2></div><small>2 игры · без ставок</small></div>
+  <div class="arcade-grid">
+   <article class="arcade-card"><div class="arcade-tag">01 / PIT STOP</div><h3>Стартовая реакция</h3><p>Дождись зелёного сигнала и нажми как можно быстрее. Ранний старт не засчитывается.</p><div class="arcade-stage"><div style="width:100%"><button class="reaction-pad" id="reaction-pad">НАЧАТЬ ЗАЕЗД</button><div class="reaction-result" id="reaction-result">—</div><div class="reaction-best" id="reaction-best">Личный рекорд: —</div></div></div><div class="arcade-footer"><span id="reaction-status">Готов к старту</span><button class="arcade-small-btn" id="reaction-reset">СБРОС</button></div></article>
+   <article class="arcade-card"><div class="arcade-tag">02 / GARAGE MEMORY</div><h3>Память коллекционера</h3><p>Найди все пары автомобильных символов за минимальное число ходов.</p><div class="arcade-stage"><div style="width:100%"><div class="memory-board" id="memory-board"></div><div class="reaction-best" id="memory-result">Ходы: 0 · Пары: 0/6</div></div></div><div class="arcade-footer"><span id="memory-best">Лучший результат: —</span><button class="arcade-small-btn" id="memory-restart">НОВАЯ ИГРА</button></div></article>
+  </div>
   <p class="notice">GEMS — внутриигровые очки AUTORIA: их нельзя купить за деньги, вывести или обменять на реальные ценности. Награды и содержимое кейсов указаны заранее.</p>
 </section>
 <div class="quests-panel"><div class="section-head"><div><div class="kicker">AUTORIA / MISSIONS</div><h2>Квесты коллекционера</h2></div><small>Фиксированные награды XP</small></div><div id="quest-list" class="quest-list"><div class="empty">Загружаем задания…</div></div></div>
@@ -411,6 +436,24 @@ async function openGemCase(caseId,button){
  try{const result=await api('/api/economy/cases/'+encodeURIComponent(caseId)+'/open',{method:'POST'});await refresh();showCaseReveal(result.car);toast('Кейс открыт · списано '+result.cost+' GEMS')}
  catch(e){toast(e.message);button.disabled=false}
 }
+
+const reactionPad=$('reaction-pad');let reactionState='idle',reactionTimer=null,reactionStarted=0;
+function reactionBest(){try{return Number(localStorage.getItem('autoria_reaction_best')||0)}catch(e){return 0}}
+function paintReactionBest(){$('reaction-best').textContent='Личный рекорд: '+(reactionBest()?reactionBest()+' мс':'—')}
+function resetReaction(){clearTimeout(reactionTimer);reactionState='idle';reactionPad.className='reaction-pad';reactionPad.textContent='НАЧАТЬ ЗАЕЗД';$('reaction-result').textContent='—';$('reaction-status').textContent='Готов к старту'}
+function reactionClick(){
+ if(reactionState==='idle'){reactionState='waiting';reactionPad.className='reaction-pad ready';reactionPad.textContent='ЖДИ ЗЕЛЁНЫЙ';$('reaction-status').textContent='Не нажимай раньше сигнала';$('reaction-result').textContent='…';reactionTimer=setTimeout(()=>{if(reactionState!=='waiting')return;reactionState='go';reactionStarted=performance.now();reactionPad.className='reaction-pad go';reactionPad.textContent='ЖМИ!';$('reaction-status').textContent='СИГНАЛ!'},1600+Math.random()*2600);return}
+ if(reactionState==='waiting'){clearTimeout(reactionTimer);reactionState='idle';reactionPad.className='reaction-pad ready';reactionPad.textContent='ФАЛЬСТАРТ';$('reaction-result').textContent='Рано!';$('reaction-status').textContent='Попробуй ещё раз';return}
+ if(reactionState==='go'){const ms=Math.round(performance.now()-reactionStarted);reactionState='done';reactionPad.className='reaction-pad';reactionPad.textContent='ЕЩЁ РАЗ';$('reaction-result').textContent=ms+' мс';$('reaction-status').textContent=ms<220?'Молниеносно':ms<300?'Отличная реакция':ms<400?'Хороший старт':'Есть куда расти';const best=reactionBest();if(!best||ms<best){try{localStorage.setItem('autoria_reaction_best',String(ms))}catch(e){}$('reaction-status').textContent+=' · НОВЫЙ РЕКОРД'}paintReactionBest();return}
+ if(reactionState==='done')resetReaction();
+}
+const memorySymbols=['🏎️','🚙','🏁','🛞','🔧','🏆'];let memoryDeck=[],memoryOpen=[],memoryMatched=[],memoryMatches=0,memoryMoves=0,memoryLock=false;
+function memoryBest(){try{return Number(localStorage.getItem('autoria_memory_best')||0)}catch(e){return 0}}
+function startMemory(){memoryDeck=[...memorySymbols,...memorySymbols].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=[];memoryMatches=0;memoryMoves=0;memoryLock=false;renderMemory()}
+function renderMemory(){const board=$('memory-board');board.innerHTML=memoryDeck.map((symbol,i)=>'<button class="memory-tile '+(memoryOpen.includes(i)?'flipped ':'')+(memoryMatched.includes(i)?'matched':'')+'" data-memory="'+i+'" aria-label="Карточка '+(i+1)+'">'+(memoryOpen.includes(i)||memoryMatched.includes(i)?symbol:'?')+'</button>').join('');$('memory-result').textContent='Ходы: '+memoryMoves+' · Пары: '+memoryMatches+'/6';$('memory-best').textContent='Лучший результат: '+(memoryBest()?memoryBest()+' ходов':'—')}
+function memoryClick(index){if(memoryLock||memoryOpen.includes(index)||memoryMatched.includes(index))return;memoryOpen.push(index);if(memoryOpen.length===2){memoryMoves++;const [a,b]=memoryOpen;if(memoryDeck[a]===memoryDeck[b]){memoryMatched.push(a,b);memoryOpen=[];memoryMatches++;if(memoryMatches===6){const best=memoryBest();if(!best||memoryMoves<best){try{localStorage.setItem('autoria_memory_best',String(memoryMoves))}catch(e){} }$('memory-result').textContent='Победа! '+memoryMoves+' ходов'} }else{memoryLock=true;renderMemory();setTimeout(()=>{memoryOpen=[];memoryLock=false;renderMemory()},650);return}}renderMemory()}
+$('reaction-pad').addEventListener('click',reactionClick);$('reaction-reset').addEventListener('click',resetReaction);$('memory-restart').addEventListener('click',startMemory);$('memory-board').addEventListener('click',e=>{const b=e.target.closest('[data-memory]');if(b)memoryClick(Number(b.dataset.memory))});paintReactionBest();startMemory();
+
 async function refresh(){
  const app=telegramApp();if(app){app.ready();app.expand();}let initData=app?.initData||'';for(let attempt=0;!initData&&attempt<20;attempt++){await new Promise(resolve=>setTimeout(resolve,100));initData=telegramApp()?.initData||'';}if(!initData){const msg='Telegram не передал данные авторизации. Закрой это окно и открой AUTORIA через кнопку бота.';['catalog-grid','garage-grid','home-grid'].forEach(id=>$(id).innerHTML='<div class="empty">'+esc(msg)+'</div>');$('xp-current').textContent='Авторизация Telegram недоступна';$('daily-open').disabled=true;toast(msg);return;}
  const paths=['/api/garage/catalog','/api/garage/collection','/api/garage/overview','/api/progress','/api/progress/daily/status','/api/progress/quests','/api/economy/state'];
