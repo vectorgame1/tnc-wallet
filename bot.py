@@ -1,4 +1,4 @@
-﻿from aiogram.types import (
+from aiogram.types import (
     LabeledPrice, PreCheckoutQuery, BotCommand,
     BotCommandScopeAllPrivateChats, BotCommandScopeAllGroupChats,
 )
@@ -473,7 +473,7 @@ async def back_to_main_menu_handler(message: Message, state: FSMContext):
     await show_home(message, greeting=False)
 
 
-@dp.message(F.text == "📰 Новости AUTORIA")
+@dp.message(Command("news"))\n@dp.message(F.text == "📰 Новости AUTORIA")
 async def autoria_news_handler(message: Message):
     await message.answer(
         "<b>📰 AUTORIA · НОВОСТИ</b>\n\n"
@@ -484,7 +484,7 @@ async def autoria_news_handler(message: Message):
     )
 
 
-@dp.message(F.text == "📖 Как играть")
+@dp.message(Command("howto"))\n@dp.message(F.text == "📖 Как играть")
 async def autoria_howto_handler(message: Message):
     await message.answer(
         "<b>📖 AUTORIA · КАК ИГРАТЬ</b>\n\n"
@@ -546,40 +546,18 @@ async def menu_handler(message: Message, state: FSMContext):
 
 @dp.message(Command("help"))
 async def help_handler(message: Message):
-    await send_section(
-        message,
-        "TOKENS SUPPORT",
-        "HELP CENTER",
-        "Понятные инструкции по каждому разделу",
-        "/start  •  /menu  •  /help",
-        (
-            "<b>Центр помощи TOKENS</b>\n\n"
-            "<b>Главное меню</b> — /start или /menu.\n"
-            "<b>Кошелёк TKS</b> — показывает актуальный внутренний баланс.\n"
-            "<b>Перевод</b> — введи Telegram ID получателя, сумму и проверь подтверждение. "
-            "Перевод самому себе запрещён; получатель должен заранее запустить бота.\n"
-            "<b>История</b> — показывает последние операции и их ID. "
-            "Знак «+» означает поступление, «−» — списание.\n"
-            "<b>Аккаунт</b> — имя, username, Telegram ID и баланс.\n"
-            "<b>Game Tokens (GT)</b> — отдельные игровые баллы, не являющиеся TKS.\n\n"
-            "<b>Важно:</b> TKS — внутренняя запись учёта TOKENS, а не банковский счёт и не криптовалюта. "
-            "Не отправляй никому коды Telegram и данные входа.\n\n"
-            "Если операция отображается не так, как ожидалось, сначала проверь историю и обратись в поддержку. "
-            "Не повторяй перевод, пока не выяснен статус предыдущей операции."
-        ),
-    )
+    await autoria_howto_handler(message)
 
 
 
 async def show_support(message: Message):
     await message.answer(
-        "<b>TOKENS · ЦЕНТР ПОДДЕРЖКИ</b>\n\n"
-        "<b>Кошелёк и баланс</b> — открой «Кошелёк TKS», затем «История операций».\n"
-        "<b>Перевод</b> — проверь Telegram ID получателя и статус операции в истории. Не отправляй повторно, пока статус неясен.\n"
-        "<b>Telegram Stars</b> — если Telegram подтвердил оплату, но баланс не обновился, не оплачивай повторно: создай обращение.\n"
-        "<b>Вход в приложение</b> — нажми «Открыть TOKENS» и проверь, что Telegram обновлён.\n\n"
-        "Не отправляй пароли, коды входа, данные карты или секретные данные.\n\n"
-        "Если ответ не помог, нажми «Написать в поддержку».",
+        "<b>AUTORIA · ЦЕНТР ПОДДЕРЖКИ</b>\\n\\n"
+        "<b>Не открывается приложение</b> — обнови Telegram и снова нажми «AUTORIA · Гараж и маркет».\\n"
+        "<b>Не отображается автомобиль или награда</b> — укажи название раздела и что именно произошло.\\n"
+        "<b>Нашёл ошибку</b> — опиши шаги, после которых она появилась; скриншот поможет разобраться.\\n\\n"
+        "Не отправляй коды Telegram, пароли и платёжные данные.\\n\\n"
+        "Если нужна помощь команды, нажми «Написать в поддержку».",
         reply_markup=ReplyKeyboardMarkup(
             keyboard=[
                 [KeyboardButton(text=SUPPORT_WRITE)],
@@ -1943,7 +1921,7 @@ async def main():
     except Exception:
         logger.exception("Could not publish Telegram app menu; continuing startup")
 
-    logger.info("TOKENS Bot is starting...")
+    logger.info("AUTORIA Bot is starting...")
 
     try:
         await dp.start_polling(bot)
