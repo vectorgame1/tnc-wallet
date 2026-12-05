@@ -1,8 +1,6 @@
-from datetime import datetime, timezone
-
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session
 
 from app.core.security import verify
 from app.core.config import settings
@@ -69,11 +67,17 @@ def catalog(raw: str = Header(alias="X-Telegram-Init-Data"), db: Session = Depen
 @router.get("/grants")
 def recent_grants(raw: str = Header(alias="X-Telegram-Init-Data"), db: Session = Depends(get_db)):
     _admin(raw, db)
-    rows = (db.query(CollectionItem).options(joinedload(CollectionItem.car), joinedload(CollectionItem.owner))
+    rows = (db.query(CollectionItem).filter(CollectionItem.source == "admin_grant")
             .order_by(CollectionItem.acquired_at.desc()).limit(100).all())
-    return {"grants": [{"item_id": row.id, "user_id": int(row.owner_id), "username": row.owner.username,
-                        "car": f"{row.car.make} {row.car.model}", "source": row.source,
-                        "acquired_at": row.acquired_at} for row in rows]}
+    grants = []
+    for row in rows:
+        owner = db.get(User, row.owner_id)
+        car = db.get(CarCatalog, row.car_id)
+        grants.append({"item_id": row.id, "user_id": int(row.owner_id),
+                       "username": owner.username if owner else None,
+                       "car": f"{car.make} {car.model}" if car else "Удалённая модель",
+                       "source": row.source, "acquired_at": row.acquired_at})
+    return {"grants": grants}
 
 
 @router.post("/grant")
