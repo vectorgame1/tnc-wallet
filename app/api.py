@@ -200,7 +200,7 @@ class TNCAdminAdjustment(BaseModel):
 @app.get("/")
 def root():
     # Public AUTORIA website. Telegram Mini App remains available under /app/.
-    return FileResponse(str(web / "index.html"))
+    return FileResponse(str(web / "index.html"), headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Expires": "0"})
 
 
 @app.get("/health")
