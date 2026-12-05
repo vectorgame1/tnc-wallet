@@ -191,6 +191,27 @@ def _car_json(car: CarCatalog):
         "has_photo_asset": bool(car.image_url),
     }
 
+@router.get("/public-catalog")
+def public_catalog(
+    q: str = "",
+    category: str = "",
+    db: Session = Depends(get_db),
+):
+    """Public read-only vehicle catalogue for the AUTORIA website."""
+    query = db.query(CarCatalog).filter(CarCatalog.is_active.is_(True))
+    if q.strip():
+        term = q.strip()[:80]
+        query = query.filter(
+            (CarCatalog.make.ilike(f"%{term}%")) |
+            (CarCatalog.model.ilike(f"%{term}%")) |
+            (CarCatalog.slug.ilike(f"%{term}%"))
+        )
+    if category.strip():
+        query = query.filter(CarCatalog.category.ilike(f"%{category.strip()[:48]}%"))
+    cars = query.order_by(CarCatalog.make.asc(), CarCatalog.model.asc()).limit(250).all()
+    return {"total": len(cars), "cars": [_car_json(car) for car in cars]}
+
+
 @router.get("/catalog")
 def catalog(raw: str = Header(alias="X-Telegram-Init-Data"), db: Session = Depends(get_db)):
     _user(raw, db)
