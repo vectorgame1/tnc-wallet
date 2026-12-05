@@ -39,7 +39,7 @@ def overview(raw: str = Header(alias="X-Telegram-Init-Data"), db: Session = Depe
     admin = _admin(raw, db)
     players = db.query(User).count()
     cars = db.query(CarCatalog).filter(CarCatalog.is_active.is_(True)).count()
-    grants = db.query(CollectionItem).count()
+    grants = db.query(CollectionItem).filter(CollectionItem.source == "admin_grant").count()
     return {"admin_id": int(admin.telegram_id), "players": players, "catalog_cars": cars, "granted_cars": grants}
 
 
