@@ -24,6 +24,29 @@
 /* AUTORIA OPEN WORLD */
 .world-section{padding:10px 0 78px}.world-card{position:relative;min-height:360px;overflow:hidden;border-radius:4px;background:linear-gradient(110deg,#0b1718e8,#142626a8),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:clamp(28px,6vw,66px);display:flex;align-items:end}.world-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08100ee8,transparent 90%)}.world-copy{position:relative;z-index:1;max-width:560px}.world-copy h2{font:600 clamp(42px,7vw,78px)/.92 Manrope;letter-spacing:-.075em;margin:15px 0}.world-copy p{color:#d2d9d4;font-size:13px;line-height:1.75;max-width:430px}.world-tag{font-size:9px;letter-spacing:.25em;color:var(--accent);font-weight:900}.world-launch{border:0;background:var(--accent);color:#111;padding:15px 20px;font-size:10px;font-weight:900;letter-spacing:.12em;margin-top:12px}.world-side{position:absolute;z-index:1;right:5%;top:12%;font:800 clamp(65px,12vw,145px) Manrope;color:#ffffff17;letter-spacing:-.1em}
 #openWorld{position:fixed;inset:0;z-index:20;background:#081012;display:none;color:#fff;font-family:'DM Sans',sans-serif}#openWorld.active{display:block}#worldCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.world-hud{position:absolute;z-index:2;left:18px;top:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.world-hud>*{pointer-events:auto}.world-brand{background:#0b1414c9;border:1px solid #ffffff24;padding:12px 15px;backdrop-filter:blur(12px)}.world-brand b{letter-spacing:.2em;font:800 13px Manrope}.world-brand small{display:block;color:#aab8ae;font-size:8px;letter-spacing:.2em;margin-top:3px}.world-stat{display:flex;gap:8px}.world-pill{background:#0b1414c9;border:1px solid #ffffff24;padding:10px 13px;backdrop-filter:blur(12px);font-size:10px;color:#dce7df}.world-pill strong{color:var(--accent);font-size:15px;margin-right:4px}.world-exit{border:1px solid #ffffff44;background:#0b1414d9;color:#fff;padding:11px 15px;font-size:10px;font-weight:800;letter-spacing:.1em}.world-help{position:absolute;left:18px;bottom:18px;background:#0b1414c9;border:1px solid #ffffff24;padding:12px 15px;color:#c5d0c8;font-size:10px;line-height:1.8;backdrop-filter:blur(12px)}.world-help b{color:var(--accent)}.world-touch{position:absolute;right:18px;bottom:18px;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px}.world-touch button{border:1px solid #ffffff55;background:#0b1414b8;color:#fff;border-radius:8px;font-size:19px;touch-action:none;backdrop-filter:blur(8px)}.world-touch [data-key="up"]{grid-column:2}.world-touch [data-key="left"]{grid-column:1;grid-row:2}.world-touch [data-key="down"]{grid-column:2;grid-row:2}.world-touch [data-key="right"]{grid-column:3;grid-row:2}.world-touch [data-key="boost"]{grid-column:3;grid-row:1;background:#d9ff43;color:#111;font-size:10px;font-weight:900}.world-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:9px;letter-spacing:.14em;color:#e3e9e3;background:#0b1414a8;padding:9px 13px;white-space:nowrap}@media(max-width:650px){.world-card{min-height:410px}.world-side{top:8%;right:5%;font-size:68px}.world-hud{left:10px;right:10px;top:10px}.world-brand{padding:9px}.world-stat{gap:4px}.world-pill{padding:9px 8px;font-size:8px}.world-exit{padding:9px}.world-help{left:10px;bottom:10px;font-size:8px;max-width:48%}.world-touch{right:10px;bottom:10px;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:5px}.world-hint{display:none}}
+
+/* AUTORIA cinematic loading + onboarding */
+#worldIntro{position:absolute;inset:0;z-index:8;background:#08080b;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#worldIntro[hidden]{display:none}
+.intro-load{width:min(440px,88vw)}
+.intro-logo{font:950 clamp(38px,8vw,66px)/1 Manrope,sans-serif;letter-spacing:-.075em;color:#d9ff43;text-shadow:0 0 34px #d9ff4355}
+.intro-logo span{color:#fff}
+.intro-sub{margin-top:13px;font-size:9px;letter-spacing:.34em;color:#aab2a9;font-weight:800}
+.intro-track{height:3px;background:#28282e;margin:38px auto 13px;max-width:250px;overflow:hidden}
+.intro-fill{height:100%;width:0;background:#d9ff43;box-shadow:0 0 16px #d9ff43;transition:width .12s linear}
+.intro-percent{font-size:10px;letter-spacing:.22em;color:#b8c0b7}
+#worldGuide{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:22px;background:#05070bd9}
+#worldGuide[hidden]{display:none}
+.guide-panel{position:relative;width:min(1050px,100%);min-height:340px;display:grid;grid-template-columns:260px 1fr;background:repeating-linear-gradient(135deg,#171443 0 4px,#1c194f 4px 8px);border:4px solid #fff;box-shadow:0 22px 90px #000b;transform:skewY(-2deg)}
+.guide-avatar{display:flex;align-items:end;justify-content:center;overflow:hidden;margin-top:-30px}
+.guide-avatar svg{width:230px;height:340px;filter:drop-shadow(0 10px 16px #0008)}
+.guide-copy{align-self:center;padding:34px 40px 34px 20px;transform:skewY(2deg);text-align:left}
+.guide-name{font:950 clamp(28px,5vw,48px) Manrope;color:#d9ff43;letter-spacing:-.04em;margin-bottom:10px}
+.guide-message{font:600 clamp(19px,3vw,32px)/1.35 Manrope;color:#fff;max-width:650px}
+.guide-action{margin-top:25px;border:0;background:transparent;color:#fff;font-weight:950;letter-spacing:.12em;font-size:13px;padding:12px 0;cursor:pointer}
+.guide-action:after{content:"  →";color:#d9ff43}
+.guide-skip{position:absolute;right:18px;top:15px;background:#08080b99;color:#fff;border:1px solid #ffffff55;padding:9px 12px;font-size:9px;letter-spacing:.1em;cursor:pointer}
+@media(max-width:650px){.guide-panel{grid-template-columns:110px 1fr;min-height:290px}.guide-avatar{margin-top:-12px}.guide-avatar svg{width:130px;height:260px}.guide-copy{padding:26px 18px 26px 8px}.guide-message{font-size:18px}.guide-name{font-size:30px}.guide-action{font-size:10px}.guide-skip{right:8px;top:8px}}
 </style>
 </head>
 <body>
@@ -40,6 +63,8 @@
  <div class="world-help"><b>УПРАВЛЕНИЕ</b><br>WASD / ← ↑ ↓ → — ехать и рулить<br>Пробел — тормоз · Shift — ускорение</div>
  <div class="world-touch"><button data-key="up">▲</button><button data-key="boost">ТУРБО</button><button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button></div>
  <div class="world-hint">FREE ROAM · ИССЛЕДУЙ ГОРОД</div>
+ <div id="worldIntro" hidden aria-live="polite"><div class="intro-load"><div class="intro-logo">AUTO<span>RIA</span></div><div class="intro-sub">ENTER YOUR DRIVING WORLD</div><div class="intro-track"><div class="intro-fill" id="introFill"></div></div><div class="intro-percent" id="introPercent">0%</div></div></div>
+ <div id="worldGuide" hidden><div class="guide-panel"><button class="guide-skip" id="guideSkip">ПРОПУСТИТЬ</button><div class="guide-avatar" aria-hidden="true"><svg viewBox="0 0 230 340" xmlns="http://www.w3.org/2000/svg"><path d="M56 126Q45 48 111 25Q178 24 177 126L192 340H28Z" fill="#17202a"/><path d="M68 115Q58 45 113 38Q166 43 165 119L154 170H76Z" fill="#30201d"/><path d="M75 112Q69 61 113 57Q153 60 154 116L146 174Q136 205 113 207Q87 199 78 173Z" fill="#c9825f"/><path d="M67 112Q62 53 111 36Q166 36 169 105L151 92Q129 69 91 93L77 132Z" fill="#241a1b"/><path d="M82 118Q96 108 107 118M121 118Q136 108 148 119" stroke="#382522" stroke-width="7" stroke-linecap="round"/><path d="M100 149Q114 157 128 149" stroke="#733d38" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M58 197L111 223L166 196L199 340H13Z" fill="#527b91"/><path d="M86 207L111 239L137 207L151 340H69Z" fill="#e9e7dd"/><path d="M59 220L85 340H22L39 238ZM163 220L207 340H145L137 238Z" fill="#385a70"/><path d="M76 250L96 260M147 250L128 260" stroke="#b5d1d8" stroke-width="4"/></svg></div><div class="guide-copy"><div class="guide-name">МИЯ</div><div class="guide-message" id="guideMessage">Добро пожаловать в AUTORIA! Садись за руль и отправляйся исследовать город.</div><button class="guide-action" id="guideNext">КОСНИСЬ, ЧТОБЫ ПРОДОЛЖИТЬ</button></div></div></div>
 </div>
 \n<section class="wrap intro"><div><div class="label">CURATED AUTOMOTIVE WORLD</div><h2>Больше, чем<br>просто машины.</h2></div><p>AUTORIA собирает автомобильные иконы в одном месте. Изучай модели, открывай новые марки и находи автомобили, к которым хочется возвращаться.</p></section>
 <section class="wrap catalog" id="catalog"><div class="catalog-head"><div><div class="label">THE COLLECTION / FEATURED</div><h2 class="section-title">Автомобильная коллекция</h2><p>Подборка моделей из коллекции AUTORIA. Полный каталог доступен отдельно.</p><a class="outline" style="border-color:#9ca39c;color:#171a1a" href="/cars/">СМОТРЕТЬ ВЕСЬ КАТАЛОГ ↗</a></div><div class="filters"><button class="filter active" data-filter="all">ВСЕ</button><button class="filter" data-filter="sport">СПОРТ</button><button class="filter" data-filter="classic">КЛАССИКА</button><button class="filter" data-filter="luxury">ПРЕМИУМ</button></div></div>
@@ -164,13 +189,19 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   document.getElementById('worldArea').textContent=Math.abs(car.position.x)<75&&Math.abs(car.position.z)<75?'DOWNTOWN':'CITY DISTRICT';
   renderer.render(scene,camera);raf=requestAnimationFrame(frame);
  }
+ const intro=document.getElementById('worldIntro'),guide=document.getElementById('worldGuide'),fill=document.getElementById('introFill'),percent=document.getElementById('introPercent'),guideMessage=document.getElementById('guideMessage'),guideNext=document.getElementById('guideNext'),guideSkip=document.getElementById('guideSkip');
+ let loadTimer=null,guideStep=0;
+ function enterDrive(){guide.hidden=true;intro.hidden=true;active=true;raf=requestAnimationFrame(frame)}
+ function showGuide(){intro.hidden=true;guide.hidden=false;guideStep=0;guideMessage.textContent='Добро пожаловать в AUTORIA! Садись за руль и отправляйся исследовать город.';guideNext.textContent='КОСНИСЬ, ЧТОБЫ ПРОДОЛЖИТЬ'}
  function start(){
-  if(active)return;root.classList.add('active');active=true;keys={};speed=0;heading=0;last=0;
-  if(!renderer){renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.outputColorSpace=THREE.SRGBColorSpace;buildWorld();resize();}else{car.position.set(0,0,0);car.rotation.y=0;resize()}
-  raf=requestAnimationFrame(frame);
+  if(active)return;root.classList.add('active');keys={};speed=0;heading=0;last=0;intro.hidden=false;guide.hidden=true;fill.style.width='0%';percent.textContent='0%';
+  try{if(!renderer){renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.outputColorSpace=THREE.SRGBColorSpace;buildWorld();resize();}else{car.position.set(0,0,0);car.rotation.y=0;resize()}}
+  catch(err){intro.hidden=true;root.classList.remove('active');alert('Не удалось запустить 3D-мир. Проверь поддержку WebGL и подключение к интернету.');return}
+  let value=0;clearInterval(loadTimer);loadTimer=setInterval(()=>{value=Math.min(100,value+4+Math.random()*9);fill.style.width=value+'%';percent.textContent=Math.floor(value)+'%';if(value>=100){clearInterval(loadTimer);setTimeout(showGuide,250)}},75);
  }
- function stop(){active=false;cancelAnimationFrame(raf);root.classList.remove('active');keys={}}
- launch.addEventListener('click',start);exit.addEventListener('click',stop);window.addEventListener('resize',resize);
+ function stop(){active=false;clearInterval(loadTimer);cancelAnimationFrame(raf);root.classList.remove('active');intro.hidden=true;guide.hidden=true;keys={}}
+ guideNext.addEventListener('click',()=>{if(guideStep===0){guideStep=1;guideMessage.textContent='Управление простое: WASD или стрелки — ехать и поворачивать. Shift — ускорение, пробел — тормоз.';guideNext.textContent='В ГОРОД'}else enterDrive()});
+ guideSkip.addEventListener('click',enterDrive);exit.addEventListener('click',stop);window.addEventListener('resize',resize);
  const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'w',a:'a',s:'s',d:'d',Shift:'shift',' ':'space'};
  window.addEventListener('keydown',e=>{if(!active)return;const k=map[e.key];if(k){keys[k]=true;e.preventDefault()}});
  window.addEventListener('keyup',e=>{const k=map[e.key];if(k)keys[k]=false});
