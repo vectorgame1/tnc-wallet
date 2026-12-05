@@ -13,7 +13,7 @@ from pathlib import Path
 from aiogram import Bot
 from aiogram.types import LabeledPrice
 from fastapi import FastAPI, Depends, Header, HTTPException
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import text
@@ -199,8 +199,8 @@ class TNCAdminAdjustment(BaseModel):
 
 @app.get("/")
 def root():
-    # Telegram may be configured with the bare service URL. Always open the Mini App.
-    return RedirectResponse(url="/app/", status_code=307)
+    # Public AUTORIA website. Telegram Mini App remains available under /app/.
+    return FileResponse(str(web / "index.html"))
 
 
 @app.get("/health")
