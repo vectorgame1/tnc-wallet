@@ -20,13 +20,28 @@
 @media(max-width:850px){.cars{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-inner{gap:25px}.car-photo{height:200px}}
 @media(max-width:600px){.wrap{width:calc(100% - 30px)}.nav{height:68px}.navlinks{display:none}.brand{font-size:18px}.hero{padding:18px 0 38px}.hero-visual{height:560px;min-height:0}.hero-visual img{object-position:58% center}.hero-copy{left:20px;right:20px;bottom:32px}.hero h1{font-size:54px}.hero p{font-size:12px}.hero-note{display:none}.intro{display:block;padding:0 0 27px}.intro p{margin-top:14px}.catalog{padding-bottom:55px}.catalog-head{display:block}.filters{margin-top:17px}.cars{grid-template-columns:1fr 1fr;gap:10px}.car-photo{height:145px}.car-info{padding:12px}.car h3{font-size:15px}.car-meta{font-size:9px}.feature{padding:48px 0}.feature-inner{grid-template-columns:1fr;gap:23px}.feature-image{height:220px}.footer{align-items:flex-start;flex-direction:column}.dialog img{height:230px}}
 @media(max-width:370px){.cars{grid-template-columns:1fr}.car-photo{height:190px}}
+
+/* AUTORIA OPEN WORLD */
+.world-section{padding:10px 0 78px}.world-card{position:relative;min-height:360px;overflow:hidden;border-radius:4px;background:linear-gradient(110deg,#0b1718e8,#142626a8),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85') center/cover;color:#fff;padding:clamp(28px,6vw,66px);display:flex;align-items:end}.world-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08100ee8,transparent 90%)}.world-copy{position:relative;z-index:1;max-width:560px}.world-copy h2{font:600 clamp(42px,7vw,78px)/.92 Manrope;letter-spacing:-.075em;margin:15px 0}.world-copy p{color:#d2d9d4;font-size:13px;line-height:1.75;max-width:430px}.world-tag{font-size:9px;letter-spacing:.25em;color:var(--accent);font-weight:900}.world-launch{border:0;background:var(--accent);color:#111;padding:15px 20px;font-size:10px;font-weight:900;letter-spacing:.12em;margin-top:12px}.world-side{position:absolute;z-index:1;right:5%;top:12%;font:800 clamp(65px,12vw,145px) Manrope;color:#ffffff17;letter-spacing:-.1em}
+#openWorld{position:fixed;inset:0;z-index:20;background:#081012;display:none;color:#fff;font-family:'DM Sans',sans-serif}#openWorld.active{display:block}#worldCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.world-hud{position:absolute;z-index:2;left:18px;top:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.world-hud>*{pointer-events:auto}.world-brand{background:#0b1414c9;border:1px solid #ffffff24;padding:12px 15px;backdrop-filter:blur(12px)}.world-brand b{letter-spacing:.2em;font:800 13px Manrope}.world-brand small{display:block;color:#aab8ae;font-size:8px;letter-spacing:.2em;margin-top:3px}.world-stat{display:flex;gap:8px}.world-pill{background:#0b1414c9;border:1px solid #ffffff24;padding:10px 13px;backdrop-filter:blur(12px);font-size:10px;color:#dce7df}.world-pill strong{color:var(--accent);font-size:15px;margin-right:4px}.world-exit{border:1px solid #ffffff44;background:#0b1414d9;color:#fff;padding:11px 15px;font-size:10px;font-weight:800;letter-spacing:.1em}.world-help{position:absolute;left:18px;bottom:18px;background:#0b1414c9;border:1px solid #ffffff24;padding:12px 15px;color:#c5d0c8;font-size:10px;line-height:1.8;backdrop-filter:blur(12px)}.world-help b{color:var(--accent)}.world-touch{position:absolute;right:18px;bottom:18px;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px);gap:6px}.world-touch button{border:1px solid #ffffff55;background:#0b1414b8;color:#fff;border-radius:8px;font-size:19px;touch-action:none;backdrop-filter:blur(8px)}.world-touch [data-key="up"]{grid-column:2}.world-touch [data-key="left"]{grid-column:1;grid-row:2}.world-touch [data-key="down"]{grid-column:2;grid-row:2}.world-touch [data-key="right"]{grid-column:3;grid-row:2}.world-touch [data-key="boost"]{grid-column:3;grid-row:1;background:#d9ff43;color:#111;font-size:10px;font-weight:900}.world-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:9px;letter-spacing:.14em;color:#e3e9e3;background:#0b1414a8;padding:9px 13px;white-space:nowrap}@media(max-width:650px){.world-card{min-height:410px}.world-side{top:8%;right:5%;font-size:68px}.world-hud{left:10px;right:10px;top:10px}.world-brand{padding:9px}.world-stat{gap:4px}.world-pill{padding:9px 8px;font-size:8px}.world-exit{padding:9px}.world-help{left:10px;bottom:10px;font-size:8px;max-width:48%}.world-touch{right:10px;bottom:10px;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:5px}.world-hint{display:none}}
 </style>
 </head>
 <body>
 <header class="wrap nav"><a class="brand" href="/">AUTORIA<small>THE AUTOMOTIVE COLLECTION</small></a><nav class="navlinks"><a href="#catalog">КАТАЛОГ</a><a href="#about">О ПРОЕКТЕ</a><a href="/app/games/">ИГРЫ</a></nav><a class="nav-cta" href="/app/garage/">ОТКРЫТЬ MINI APP ↗</a></header>
 <main>
 <section class="wrap hero"><div class="hero-visual"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=88" alt="Спортивный автомобиль Porsche на дороге" fetchpriority="high"><div class="hero-copy"><div class="eyebrow">AUTOMOTIVE CULTURE · EST. 2026</div><h1>DRIVE YOUR<br>LEGACY.</h1><p>Истории, дизайн и инженерия автомобилей, которые оставляют след. Открой свою коллекцию.</p><a class="btn" href="#catalog">ИССЛЕДОВАТЬ КАТАЛОГ ↘</a></div><div class="hero-note">01 / AUTOMOTIVE COLLECTION</div></div></section>
-<section class="wrap intro"><div><div class="label">CURATED AUTOMOTIVE WORLD</div><h2>Больше, чем<br>просто машины.</h2></div><p>AUTORIA собирает автомобильные иконы в одном месте. Изучай модели, открывай новые марки и находи автомобили, к которым хочется возвращаться.</p></section>
+
+<section class="wrap world-section" id="open-world">
+ <div class="world-card"><div class="world-copy"><div class="world-tag">AUTORIA · FREE ROAMING EXPERIENCE</div><h2>ТВОЙ ГОРОД.<br>ТВОИ ПРАВИЛА.</h2><p>Открытый 3D-мир AUTORIA. Выбирай направление, катайся по улицам, объезжай кварталы и найди своё место для парковки.</p><button class="world-launch" id="launchWorld">ВОЙТИ В ОТКРЫТЫЙ МИР ↗</button></div><div class="world-side">OPEN<br>WORLD</div></div>
+</section>
+<div id="openWorld" aria-label="Открытый мир AUTORIA">
+ <canvas id="worldCanvas"></canvas>
+ <div class="world-hud"><div class="world-brand"><b>AUTORIA</b><small>OPEN WORLD / FREE DRIVE</small></div><div class="world-stat"><div class="world-pill"><strong id="worldSpeed">0</strong> KM/H</div><div class="world-pill" id="worldArea">DOWNTOWN</div><button class="world-exit" id="exitWorld">ВЫЙТИ ×</button></div></div>
+ <div class="world-help"><b>УПРАВЛЕНИЕ</b><br>WASD / ← ↑ ↓ → — ехать и рулить<br>Пробел — тормоз · Shift — ускорение</div>
+ <div class="world-touch"><button data-key="up">▲</button><button data-key="boost">ТУРБО</button><button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button></div>
+ <div class="world-hint">FREE ROAM · ИССЛЕДУЙ ГОРОД</div>
+</div>
+\n<section class="wrap intro"><div><div class="label">CURATED AUTOMOTIVE WORLD</div><h2>Больше, чем<br>просто машины.</h2></div><p>AUTORIA собирает автомобильные иконы в одном месте. Изучай модели, открывай новые марки и находи автомобили, к которым хочется возвращаться.</p></section>
 <section class="wrap catalog" id="catalog"><div class="catalog-head"><div><div class="label">THE COLLECTION / 001—006</div><h2 class="section-title">Автомобильная коллекция</h2><p>Подборка известных моделей. Нажми на карточку, чтобы узнать больше.</p></div><div class="filters"><button class="filter active" data-filter="all">ВСЕ</button><button class="filter" data-filter="sport">СПОРТ</button><button class="filter" data-filter="classic">КЛАССИКА</button><button class="filter" data-filter="luxury">ПРЕМИУМ</button></div></div>
 <div class="cars" id="cars">
 <article class="car" data-type="sport" data-name="Porsche 911" data-year="2024" data-engine="Оппозитный 6-цилиндровый" data-power="Зависит от версии" data-img="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=88"><div class="car-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=82" alt="Porsche 911"></div><div class="car-info"><div class="car-type">SPORT · GERMANY</div><h3>Porsche 911</h3><div class="car-meta"><span>Икона спортивных авто</span><span class="arrow">↗</span></div></div></article>
@@ -42,5 +57,86 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Информация об автомобиле"><div class="dialog"><button class="close" id="close" aria-label="Закрыть">×</button><img id="detail-img" src="" alt=""><div class="dialog-body"><div class="label" id="detail-type"></div><h2 id="detail-name"></h2><p>Краткая карточка модели. Точные характеристики могут отличаться в зависимости от года выпуска и комплектации.</p><div class="facts"><span id="detail-year"></span><span id="detail-engine"></span><span id="detail-power"></span></div></div></div></div>
 <script>
 (()=>{const cards=[...document.querySelectorAll('.car')],modal=document.getElementById('modal');document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===btn));cards.forEach(card=>card.hidden=btn.dataset.filter!=='all'&&card.dataset.type!==btn.dataset.filter)}));cards.forEach(card=>card.addEventListener('click',()=>{document.getElementById('detail-img').src=card.dataset.img;document.getElementById('detail-img').alt=card.dataset.name;document.getElementById('detail-type').textContent=card.querySelector('.car-type').textContent;document.getElementById('detail-name').textContent=card.dataset.name;document.getElementById('detail-year').textContent='Годы: '+card.dataset.year;document.getElementById('detail-engine').textContent='Двигатель: '+card.dataset.engine;document.getElementById('detail-power').textContent='Мощность: '+card.dataset.power;modal.classList.add('open')}));const close=()=>modal.classList.remove('open');document.getElementById('close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const root=document.getElementById('openWorld'),canvas=document.getElementById('worldCanvas'),launch=document.getElementById('launchWorld'),exit=document.getElementById('exitWorld');
+ let renderer,scene,camera,car,raf=0,active=false,last=0,speed=0,heading=0,keys={};
+ const speedEl=document.getElementById('worldSpeed');
+ const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
+ function box(parent,x,y,z,w,h,d,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);return m}
+ function makeCar(){
+  const g=new THREE.Group(),paint=mat(0xd8e63e,.35),glass=mat(0x182b32,.2),dark=mat(0x101416),lamp=mat(0xf8f0cf);
+  box(g,0,.62,0,1.9,.55,4.1,paint);box(g,0,1.02,-.35,1.55,.65,2.05,glass);box(g,0,1.05,1.42,1.62,.35,.72,paint);
+  for(const x of [-.99,.99])for(const z of [-1.32,1.32]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.2,16),dark);w.rotation.z=Math.PI/2;w.position.set(x,.36,z);g.add(w)}
+  for(const x of [-.62,.62]){box(g,x,.67,-2.06,.35,.16,.08,lamp);box(g,x,.67,2.06,.35,.16,.08,mat(0xff4545))}
+  scene.add(g);return g;
+ }
+ function buildWorld(){
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb7bd);scene.fog=new THREE.Fog(0x9bb7bd,100,390);
+  camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,600);
+  scene.add(new THREE.HemisphereLight(0xe4f3ff,0x59644f,2));
+  const sun=new THREE.DirectionalLight(0xffedcf,2.2);sun.position.set(-80,120,70);scene.add(sun);
+  const ground=mat(0x66765e);const floor=new THREE.Mesh(new THREE.PlaneGeometry(560,560),ground);floor.rotation.x=-Math.PI/2;floor.position.y=-.12;scene.add(floor);
+  const road=mat(0x30383a),side=mat(0x9a9c91),line=mat(0xe5dfb8),grass=mat(0x4f7656),trunk=mat(0x594b3d),leaf=mat(0x47704d);
+  for(let n=-3;n<=3;n++){
+   const p=n*80;
+   box(scene,p,.01,0,18,.12,560,road);box(scene,0,.01,p,560,.12,18,road);
+   box(scene,p-10,.02,0,2,.15,560,side);box(scene,p+10,.02,0,2,.15,560,side);
+   box(scene,0,.02,p-10,560,.15,2,side);box(scene,0,.02,p+10,560,.15,2,side);
+   for(let q=-260;q<270;q+=22){box(scene,p,.09,q, .18,.025,8,line);box(scene,q,.09,p,8,.025,.18,line)}
+  }
+  let seed=19;const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  const buildingMats=[0x9b9c91,0x7d8988,0xb5aa98,0x6e7c80,0xc0bcae].map(c=>mat(c));
+  for(let gx=-3;gx<3;gx++)for(let gz=-3;gz<3;gz++){
+   for(let sx=0;sx<3;sx++)for(let sz=0;sz<3;sz++){
+    const x=gx*80-27+sx*18+(rand()-.5)*5,z=gz*80-27+sz*18+(rand()-.5)*5;
+    if(Math.abs(x)<20&&Math.abs(z)<20)continue;
+    const w=10+rand()*5,d=10+rand()*5,h=7+rand()*29;
+    box(scene,x,h/2,z,w,h,d,buildingMats[Math.floor(rand()*buildingMats.length)]);
+    const roof=mat(0x454d4b);box(scene,x,h+.12,z,w+.2,.24,d+.2,roof);
+    const windows=mat(0xd4cba5,.45);
+    for(let yy=3;yy<h-1;yy+=4){for(let xx=-w/2+1.5;xx<w/2-1;xx+=3){box(scene,x+xx,yy,z-d/2-.07,.9,1.25,.06,windows);box(scene,x+xx,yy,z+d/2+.07,.9,1.25,.06,windows)}}
+   }
+  }
+  for(let i=0;i<110;i++){
+   const x=(rand()-.5)*500,z=(rand()-.5)*500;
+   if(Math.abs((x%80))<13||Math.abs((z%80))<13)continue;
+   box(scene,x,1.1,z,.45,2.2,.45,trunk);
+   const crown=new THREE.Mesh(new THREE.SphereGeometry(2.2+rand()*1.5,8,7),leaf);crown.position.set(x,3.3,z);scene.add(crown);
+  }
+  car=makeCar();car.position.set(0,0,0);
+ }
+ function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+ function frame(t){
+  if(!active)return;const dt=Math.min(.04,(t-last)/1000||.016);last=t;
+  const forward=keys.up||keys.w,back=keys.down||keys.s,left=keys.left||keys.a,right=keys.right||keys.d,boost=keys.shift;
+  const max=boost?38:27;
+  if(forward)speed=Math.min(max,speed+24*dt);else if(back)speed=Math.max(-10,speed-28*dt);else speed*=Math.pow(.985,dt*60);
+  if(keys.space)speed*=Math.pow(.84,dt*60);
+  const steer=(right?1:0)-(left?1:0);heading+=steer*dt*(.65+Math.min(Math.abs(speed)/18,1.2))*Math.sign(speed||1);
+  car.rotation.y=heading;car.position.x+=Math.sin(heading)*speed*dt;car.position.z-=Math.cos(heading)*speed*dt;
+  car.position.x=Math.max(-270,Math.min(270,car.position.x));car.position.z=Math.max(-270,Math.min(270,car.position.z));
+  const offset=new THREE.Vector3(0,7,13).applyAxisAngle(new THREE.Vector3(0,1,0),heading);
+  const target=car.position.clone().add(offset);camera.position.lerp(target,.11);camera.lookAt(car.position.x,car.position.y+1,car.position.z);
+  speedEl.textContent=Math.round(Math.abs(speed)*3.2);
+  document.getElementById('worldArea').textContent=Math.abs(car.position.x)<75&&Math.abs(car.position.z)<75?'DOWNTOWN':'CITY DISTRICT';
+  renderer.render(scene,camera);raf=requestAnimationFrame(frame);
+ }
+ function start(){
+  if(active)return;root.classList.add('active');active=true;keys={};speed=0;heading=0;last=0;
+  if(!renderer){renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.outputColorSpace=THREE.SRGBColorSpace;buildWorld();resize();}else{car.position.set(0,0,0);car.rotation.y=0;resize()}
+  raf=requestAnimationFrame(frame);
+ }
+ function stop(){active=false;cancelAnimationFrame(raf);root.classList.remove('active');keys={}}
+ launch.addEventListener('click',start);exit.addEventListener('click',stop);window.addEventListener('resize',resize);
+ const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'w',a:'a',s:'s',d:'d',Shift:'shift',' ':'space'};
+ window.addEventListener('keydown',e=>{if(!active)return;const k=map[e.key];if(k){keys[k]=true;e.preventDefault()}});
+ window.addEventListener('keyup',e=>{const k=map[e.key];if(k)keys[k]=false});
+ document.querySelectorAll('.world-touch button').forEach(btn=>{const k=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>keys[k]=false))});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stop()});
+})();
 </script>
 </body></html>
