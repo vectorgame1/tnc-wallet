@@ -59,8 +59,8 @@
 </section>
 <div id="openWorld" aria-label="Открытый мир AUTORIA">
  <canvas id="worldCanvas"></canvas>
- <div class="world-hud"><div class="world-brand"><b>AUTORIA</b><small>OPEN WORLD / FREE DRIVE</small></div><div class="world-stat"><div class="world-pill"><strong id="worldSpeed">0</strong> KM/H</div><div class="world-pill" id="worldArea">DOWNTOWN</div><button class="world-exit" id="exitWorld">ВЫЙТИ ×</button></div></div>
- <div class="world-help"><b>УПРАВЛЕНИЕ</b><br>WASD / ← ↑ ↓ → — ехать и рулить<br>Пробел — тормоз · Shift — ускорение</div>
+ <div class="world-hud"><div class="world-brand"><b>AUTORIA</b><small>OPEN WORLD / FREE DRIVE</small></div><div class="world-stat"><div class="world-pill"><strong id="worldSpeed">0</strong> KM/H</div><div class="world-pill"><strong id="worldNitro">100</strong>% N₂O</div><div class="world-pill" id="worldArea">DOWNTOWN</div><button class="world-exit" id="exitWorld">ВЫЙТИ ×</button></div></div>
+ <div class="world-help"><b>УПРАВЛЕНИЕ</b><br>WASD / ← ↑ ↓ → — ехать и рулить<br>Пробел — тормоз · Shift / ТУРБО — нитро</div>
  <div class="world-touch"><button data-key="up">▲</button><button data-key="boost">ТУРБО</button><button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button></div>
  <div class="world-hint">FREE ROAM · ИССЛЕДУЙ ГОРОД</div>
  <div id="worldIntro" hidden aria-live="polite"><div class="intro-load"><div class="intro-logo">AUTO<span>RIA</span></div><div class="intro-sub">ENTER YOUR DRIVING WORLD</div><div class="intro-track"><div class="intro-fill" id="introFill"></div></div><div class="intro-percent" id="introPercent">0%</div></div></div>
@@ -88,8 +88,8 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 (()=>{
  const root=document.getElementById('openWorld'),canvas=document.getElementById('worldCanvas'),launch=document.getElementById('launchWorld'),exit=document.getElementById('exitWorld');
- let renderer,scene,camera,car,raf=0,active=false,last=0,speed=0,heading=0,keys={};
- const speedEl=document.getElementById('worldSpeed');
+ let renderer,scene,camera,car,raf=0,active=false,last=0,speed=0,heading=0,keys={},nitro=100,nitroActive=false;
+ const speedEl=document.getElementById('worldSpeed'),nitroEl=document.getElementById('worldNitro');
  const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
  function box(parent,x,y,z,w,h,d,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);return m}
  function makeCar(){
@@ -172,20 +172,22 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  function frame(t){
   if(!active)return;const dt=Math.min(.04,(t-last)/1000||.016);last=t;
-  const forward=keys.up||keys.w,back=keys.down||keys.s,left=keys.left||keys.a,right=keys.right||keys.d,boost=keys.shift;
-  const max=boost?38:27;
-  if(forward)speed=Math.min(max,speed+24*dt);else if(back)speed=Math.max(-10,speed-28*dt);else speed*=Math.pow(.985,dt*60);
-  if(keys.space)speed*=Math.pow(.84,dt*60);
+  const forward=keys.up||keys.w,back=keys.down||keys.s,left=keys.left||keys.a,right=keys.right||keys.d;
+  nitroActive=(keys.shift||keys.boost)&&nitro>0&&forward;
+  if(nitroActive)nitro=Math.max(0,nitro-34*dt);else nitro=Math.min(100,nitro+10*dt);
+  const max=nitroActive?47:29;
+  if(forward)speed=Math.min(max,speed+(nitroActive?38:27)*dt);else if(back)speed=Math.max(-12,speed-32*dt);else speed*=Math.pow(.989,dt*60);
+  if(keys.space)speed*=Math.pow(.78,dt*60);
   const steer=(right?1:0)-(left?1:0);
-  const steerPower=.35+Math.min(Math.abs(speed)/22,1)*.8;
-  heading+=steer*dt*steerPower*Math.sign(speed||1);
+  const speedFactor=.72+Math.min(Math.abs(speed)/25,1)*.62;
+  heading+=steer*dt*1.35*speedFactor*Math.sign(speed||1);
   car.rotation.y=heading;
   car.position.x+=Math.sin(heading)*speed*dt;car.position.z-=Math.cos(heading)*speed*dt;
   for(const wheel of car.userData.wheels){if(wheel.front)wheel.pivot.rotation.y=steer*.32;wheel.pivot.rotation.x-=speed*dt/0.36;}
   car.position.x=Math.max(-270,Math.min(270,car.position.x));car.position.z=Math.max(-270,Math.min(270,car.position.z));
   const offset=new THREE.Vector3(0,7,13).applyAxisAngle(new THREE.Vector3(0,1,0),heading);
   const target=car.position.clone().add(offset);camera.position.lerp(target,.11);camera.lookAt(car.position.x,car.position.y+1,car.position.z);
-  speedEl.textContent=Math.round(Math.abs(speed)*3.2);
+  speedEl.textContent=Math.round(Math.abs(speed)*3.2);nitroEl.textContent=Math.round(nitro);nitroEl.style.color=nitroActive?'#ffffff':'var(--accent)';
   document.getElementById('worldArea').textContent=Math.abs(car.position.x)<75&&Math.abs(car.position.z)<75?'DOWNTOWN':'CITY DISTRICT';
   renderer.render(scene,camera);raf=requestAnimationFrame(frame);
  }
@@ -194,7 +196,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  function enterDrive(){guide.hidden=true;intro.hidden=true;active=true;raf=requestAnimationFrame(frame)}
  function showGuide(){intro.hidden=true;guide.hidden=false;guideStep=0;guideMessage.textContent='Добро пожаловать в AUTORIA! Садись за руль и отправляйся исследовать город.';guideNext.textContent='КОСНИСЬ, ЧТОБЫ ПРОДОЛЖИТЬ'}
  function start(){
-  if(active)return;root.classList.add('active');keys={};speed=0;heading=0;last=0;intro.hidden=false;guide.hidden=true;fill.style.width='0%';percent.textContent='0%';
+  if(active)return;root.classList.add('active');keys={};speed=0;heading=0;nitro=100;last=0;intro.hidden=false;guide.hidden=true;fill.style.width='0%';percent.textContent='0%';
   try{if(!renderer){renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.outputColorSpace=THREE.SRGBColorSpace;buildWorld();resize();}else{car.position.set(0,0,0);car.rotation.y=0;resize()}}
   catch(err){intro.hidden=true;root.classList.remove('active');alert('Не удалось запустить 3D-мир. Проверь поддержку WebGL и подключение к интернету.');return}
   let value=0;clearInterval(loadTimer);loadTimer=setInterval(()=>{value=Math.min(100,value+4+Math.random()*9);fill.style.width=value+'%';percent.textContent=Math.floor(value)+'%';if(value>=100){clearInterval(loadTimer);setTimeout(showGuide,250)}},75);
@@ -202,9 +204,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  function stop(){active=false;clearInterval(loadTimer);cancelAnimationFrame(raf);root.classList.remove('active');intro.hidden=true;guide.hidden=true;keys={}}
  guideNext.addEventListener('click',()=>{if(guideStep===0){guideStep=1;guideMessage.textContent='Управление простое: WASD или стрелки — ехать и поворачивать. Shift — ускорение, пробел — тормоз.';guideNext.textContent='В ГОРОД'}else enterDrive()});
  guideSkip.addEventListener('click',enterDrive);exit.addEventListener('click',stop);window.addEventListener('resize',resize);
- const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'w',a:'a',s:'s',d:'d',Shift:'shift',' ':'space'};
- window.addEventListener('keydown',e=>{if(!active)return;const k=map[e.key];if(k){keys[k]=true;e.preventDefault()}});
- window.addEventListener('keyup',e=>{const k=map[e.key];if(k)keys[k]=false});
+ const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'w',a:'a',s:'s',d:'d',Shift:'shift',' ':'space',Spacebar:'space'};
+ const keyName=e=>map[e.key]||map[e.key.toLowerCase()]||((e.code==='Space')?'space':null);
+ window.addEventListener('keydown',e=>{if(!active)return;const k=keyName(e);if(k){keys[k]=true;e.preventDefault()}});
+ window.addEventListener('keyup',e=>{const k=keyName(e);if(k)keys[k]=false});
+ window.addEventListener('blur',()=>{keys={}});
  document.querySelectorAll('.world-touch button').forEach(btn=>{const k=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>keys[k]=false))});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stop()});
 })();
