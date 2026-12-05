@@ -490,6 +490,33 @@ def admin_wallet_adjust(
 
 
 web = Path(__file__).resolve().parents[1] / "webapp"
+
+
+@app.get("/cars")
+def public_cars_redirect():
+    return RedirectResponse(url="/cars/", status_code=307)
+
+
+@app.get("/cars/")
+def public_cars():
+    return FileResponse(str(web / "cars" / "index.html"), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/manifest.webmanifest")
+def public_manifest():
+    return FileResponse(str(web / "manifest.webmanifest"), media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+def public_service_worker():
+    return FileResponse(str(web / "sw.js"), media_type="application/javascript", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/icon.svg")
+def public_icon():
+    return FileResponse(str(web / "icon.svg"), media_type="image/svg+xml")
+
+
 app.mount(
     "/app",
     StaticFiles(directory=str(web), html=True),
