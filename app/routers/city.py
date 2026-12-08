@@ -121,7 +121,7 @@ def public_state(state):
             "expanded": bool(state.get("expanded")), "stats": totals(state),
             "progress": progress(state), "advisor": advisor(state),
             "catalog": BUILDINGS, "grid": {"width": GRID_W, "height": GRID_H,
-            "blocked": sorted(BLOCKED), "roads": sorted(ROADS)}}
+            "blocked": sorted(BLOCKED), "roads": sorted(ROADS), "locked": [] if state.get("expanded") else list(range(49, 81))}}
 
 def save(conn, uid, state):
     conn.execute(text("""
