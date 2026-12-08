@@ -1416,7 +1416,10 @@ async def tnc_pre_checkout_handler(query: PreCheckoutQuery):
         return
 
     try:
-        if payload.startswith("gt_"):
+        if payload.startswith("city_"):
+            from app.routers.city import check_city_stars_order
+            valid = check_city_stars_order(payload, query.from_user.id, query.total_amount)
+        elif payload.startswith("gt_"):
             from app.services.game_tokens import check_stars_order
 
             valid = check_stars_order(
@@ -1460,6 +1463,26 @@ async def tnc_successful_payment_handler(message: Message):
         return
 
     try:
+        if payload.startswith("city_"):
+            from app.routers.city import complete_city_stars_payment
+            result = complete_city_stars_payment(
+                payload=payload,
+                user_id=message.from_user.id,
+                stars=payment.total_amount,
+                charge_id=payment.telegram_payment_charge_id,
+            )
+            if result["already_processed"]:
+                await message.answer("Этот платёж уже обработан — предмет повторно не начислялся.")
+            else:
+                await message.answer(
+                    f"<b>Покупка AUTORIA CITY успешна!</b>\\n\\n"
+                    f"Получен предмет: <b>{html.escape(result['name'])}</b>\\n"
+                    f"Оплачено: <b>{payment.total_amount} Stars</b>\\n\\n"
+                    "Предмет добавлен в инвентарь города. Открой мини-приложение и обнови экран.",
+                    parse_mode="HTML",
+                )
+            return
+
         if payload.startswith("gt_"):
             from app.services.game_tokens import complete_stars_payment
 
