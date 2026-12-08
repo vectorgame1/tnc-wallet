@@ -71,7 +71,7 @@ ACCOUNT = "👤 Мой аккаунт"
 GT_BALANCE = "🎮 Баланс Game Tokens"
 SHOP = "Магазин TOKENS"
 COMMUNITY = "🔗 Реферальная ссылка"
-MINI_APP = "🚗 AUTORIA · Гараж и маркет"
+MINI_APP = "🏙 AUTORIA CITY · Мой город"
 GAMES = "🎲 Мини-игры"
 SUPPORT = "🆘 Поддержка"
 SUPPORT_WRITE = "✉️ Написать в поддержку"
@@ -102,14 +102,15 @@ def autoria_url(view="home"):
     base_url = (getattr(settings, "WEBAPP_URL", "") or "").strip().rstrip("/")
     if not base_url.startswith("https://"):
         return ""
-    for suffix in ("/app/garage", "/app"):
+    for suffix in ("/app/garage", "/app/city", "/app"):
         if base_url.endswith(suffix):
             base_url = base_url[:-len(suffix)]
             break
     routes = {
         "market": "/app/market/",
         "race": "/app/race/",
-        "home": "/app/garage/",
+        "home": "/app/city/",
+        "city": "/app/city/",
         "garage": "/app/garage/?view=garage",
         "catalog": "/app/garage/?view=catalog",
         "profile": "/app/garage/?view=profile",
@@ -123,16 +124,13 @@ def main_keyboard():
     """AUTORIA-only navigation. Each section button invokes its own bot handler."""
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=autoria_url("home")))],
-            [KeyboardButton(text="🚗 Мой гараж"), KeyboardButton(text="🏎 Автосалон")],
-            [KeyboardButton(text="🏁 Гонки"), KeyboardButton(text="🎯 Квесты")],
-            [KeyboardButton(text="🔄 Маркет"), KeyboardButton(text="👤 Профиль")],
-            [KeyboardButton(text="🎁 Бесплатный кейс"), KeyboardButton(text="📚 Мой альбом")],
-            [KeyboardButton(text=MORE)],
+            [KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=autoria_url("city")))],
+            [KeyboardButton(text="🏗 Строительство"), KeyboardButton(text="🚘 Автопарк")],
+            [KeyboardButton(text="📋 Задания"), KeyboardButton(text=SUPPORT)],
         ],
         resize_keyboard=True,
         is_persistent=True,
-        input_field_placeholder="AUTORIA · твоя автомобильная коллекция",
+        input_field_placeholder="AUTORIA CITY · построй свой мегаполис",
     )
 
 
@@ -357,7 +355,10 @@ async def configure_autoria_menu(bot: Bot):
     if _AUTORIA_MENU_READY:
         return
     try:
-        app_url = autoria_url("home")
+        app_url = autoria_url("city")
+        await bot.set_my_name("AUTORIA CITY")
+        await bot.set_my_description("Строй собственный мегаполис в Telegram: открывай районы, развивай здания и наблюдай за движением машин.")
+        await bot.set_my_short_description("Твой город в Telegram: строй, развивай, запускай движение.")
         if app_url:
             await bot.set_chat_menu_button(
                 menu_button=MenuButtonWebApp(
@@ -367,7 +368,8 @@ async def configure_autoria_menu(bot: Bot):
             )
         commands = [
             BotCommand(command="start", description="Главное меню AUTORIA"),
-            BotCommand(command="menu", description="Открыть AUTORIA"),
+            BotCommand(command="menu", description="Открыть AUTORIA CITY"),
+            BotCommand(command="city", description="Открыть свой город"),
             BotCommand(command="garage", description="Мой гараж"),
             BotCommand(command="catalog", description="Автосалон"),
             BotCommand(command="market", description="Рынок"),
@@ -385,25 +387,22 @@ async def configure_autoria_menu(bot: Bot):
 
 async def show_home(message: Message, greeting=True):
     await configure_autoria_menu(message.bot)
-    name = html.escape(message.from_user.first_name or "коллекционер")
-    greeting_line = f"ДОБРО ПОЖАЛОВАТЬ, {name.upper()}!" if greeting else "ТВОЙ АВТОМОБИЛЬНЫЙ МИР"
+    name = html.escape(message.from_user.first_name or "мэр")
+    greeting_line = f"ДОБРО ПОЖАЛОВАТЬ, {name.upper()}!" if greeting else "ТВОЙ МЕГАПОЛИС ЖДЁТ"
     caption = (
-        f"<b>⚡ {greeting_line}</b>\n\n"
-        "<b>AUTORIA</b> <i>· THE AUTOMOTIVE COLLECTION</i>\n"
-        "Твоя персональная автомобильная вселенная: культовые модели, коллекции, "
-        "события и гоночные заезды. Выбирай раздел прямо в меню ниже.\n\n"
-        "<b>🔥 В ЦЕНТРЕ ВНИМАНИЯ</b>\n"
-        "Новые легенды в каталоге и ежедневный подарок коллекционеру. "
-        "Заглядывай в AUTORIA, чтобы увидеть свою коллекцию и прогресс.\n\n"
-        "<b>✦ ПАРТНЁРСКАЯ ВИТРИНА</b>\n"
-        "<i>Рекламные предложения будут отмечены отдельно. Сейчас рекламное место свободно.</i>\n\n"
-        "<i>Автомобили — игровые коллекционные предметы без денежной стоимости.</i>"
+        f"<b>🏙 {greeting_line}</b>\\n\\n"
+        "<b>AUTORIA CITY</b> <i>· BUILD YOUR MEGAPOLIS</i>\\n"
+        "Строй жилые кварталы, магазины и парки, расширяй улицы и наблюдай, "
+        "как машинки ездят по твоему городу.\\n\\n"
+        "<b>🚦 ГОРОД НАЧИНАЕТСЯ С ТЕБЯ</b>\\n"
+        "Размещай здания, собирай игровой доход и открывай новые районы. "
+        "Каждая постройка меняет твой мегаполис.\\n\\n"
+        "<i>Нажми «Открыть город», чтобы начать строительство.</i>"
     )
     await send_autoria_section(
-        message, "home", "NEON HYPERCAR", "THE AUTOMOTIVE COLLECTION",
-        "GARAGE · SHOWROOM · SPRINT · EVENTS", caption,
+        message, "city", "AUTORIA CITY", "BUILD YOUR MEGAPOLIS",
+        "BUILD · EXPAND · WATCH THE TRAFFIC", caption,
     )
-
 
 @dp.callback_query(F.data.startswith("menu:"))
 async def menu_callback(callback: CallbackQuery, state: FSMContext):
