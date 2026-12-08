@@ -111,6 +111,10 @@ def autoria_url(view="home"):
         "race": "/app/race/",
         "home": "/app/city/",
         "city": "/app/city/",
+        "games": "/app/city/?tab=games",
+        "store": "/app/city/?tab=shop",
+        "offers": "/app/city/?tab=offers",
+        "missions": "/app/city/?tab=tasks",
         "garage": "/app/garage/?view=garage",
         "catalog": "/app/garage/?view=catalog",
         "profile": "/app/garage/?view=profile",
@@ -125,8 +129,9 @@ def main_keyboard():
     return ReplyKeyboardMarkup(
         keyboard=[
             [KeyboardButton(text=MINI_APP, web_app=WebAppInfo(url=autoria_url("city")))],
-            [KeyboardButton(text="🏗 Строительство"), KeyboardButton(text="🚘 Автопарк")],
-            [KeyboardButton(text="📋 Задания"), KeyboardButton(text=SUPPORT)],
+            [KeyboardButton(text="🎮 Мини-игры", web_app=WebAppInfo(url=autoria_url("games"))), KeyboardButton(text="⭐ Магазин", web_app=WebAppInfo(url=autoria_url("store")))],
+            [KeyboardButton(text="🔥 Акции", web_app=WebAppInfo(url=autoria_url("offers"))), KeyboardButton(text="📋 Миссии", web_app=WebAppInfo(url=autoria_url("missions")))],
+            [KeyboardButton(text=SUPPORT)],
         ],
         resize_keyboard=True,
         is_persistent=True,
@@ -260,16 +265,12 @@ async def send_autoria_section(message: Message, view: str, title: str,
         return
     text = caption or (f"<b>{html.escape(title)}</b>\n\n"
                        f"{html.escape(subtitle)}\n<i>{html.escape(detail)}</i>")
-    if view == "home":
+    if view in ("home", "city"):
         keyboard = InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text="🚀 ОТКРЫТЬ AUTORIA", web_app=WebAppInfo(url=url))],
-            [InlineKeyboardButton(text="🚗 МОЙ ГАРАЖ", callback_data="menu:garage"),
-             InlineKeyboardButton(text="🏎 АВТОСАЛОН", callback_data="menu:catalog")],
-            [InlineKeyboardButton(text="🏁 ГОНКИ", callback_data="menu:race"),
-             InlineKeyboardButton(text="🎯 КВЕСТЫ", callback_data="menu:quests")],
-            [InlineKeyboardButton(text="🔄 МАРКЕТ", callback_data="menu:market"),
-             InlineKeyboardButton(text="👤 ПРОФИЛЬ", callback_data="menu:profile")],
-            [InlineKeyboardButton(text="🎁 ПОДАРОК ДНЯ", callback_data="menu:daily")],
+            [InlineKeyboardButton(text="🏙 ОТКРЫТЬ МОЙ ГОРОД", web_app=WebAppInfo(url=autoria_url("city")))],
+            [InlineKeyboardButton(text="🎮 МИНИ-ИГРЫ", web_app=WebAppInfo(url=autoria_url("games"))), InlineKeyboardButton(text="⭐ МАГАЗИН STARS", web_app=WebAppInfo(url=autoria_url("store")))],
+            [InlineKeyboardButton(text="🔥 АКЦИИ", web_app=WebAppInfo(url=autoria_url("offers"))), InlineKeyboardButton(text="📋 МИССИИ", web_app=WebAppInfo(url=autoria_url("missions")))],
+            [InlineKeyboardButton(text="🎁 ПОДАРОК ДНЯ", callback_data="menu:daily"), InlineKeyboardButton(text="🧠 СОВЕТНИК", web_app=WebAppInfo(url=autoria_url("city")))],
         ])
     else:
         keyboard = InlineKeyboardMarkup(inline_keyboard=[[
