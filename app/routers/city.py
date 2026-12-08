@@ -53,7 +53,7 @@ def fresh_state(uid: int):
     now = int(time.time())
     return {"user_id": uid, "name": "Новый город", "coins": START_COINS, "bank": 0.0,
             "buildings": {}, "expanded": False, "xp": 0, "level": 1,
-            "created_at": now, "last_tick": now}
+            "created_at": now, "last_tick": now, "daily_claim_day": "", "game_claim_day": "", "offer_claim_day": "", "task_claims": []}
 
 def load_state(conn, uid: int):
     row = conn.execute(text("SELECT state_json FROM autoria_city_states WHERE user_id=:uid"), {"uid": uid}).first()
@@ -72,6 +72,10 @@ def load_state(conn, uid: int):
     state.setdefault("last_tick", int(time.time()))
     state.setdefault("xp", 0)
     state.setdefault("level", 1)
+    state.setdefault("daily_claim_day", "")
+    state.setdefault("game_claim_day", "")
+    state.setdefault("offer_claim_day", "")
+    state.setdefault("task_claims", [])
     return state
 
 def accrue(state):
@@ -120,7 +124,7 @@ def public_state(state):
             "bank": round(float(state.get("bank", 0)), 2), "buildings": state["buildings"],
             "expanded": bool(state.get("expanded")), "stats": totals(state),
             "progress": progress(state), "advisor": advisor(state),
-            "catalog": BUILDINGS, "grid": {"width": GRID_W, "height": GRID_H,
+            "catalog": BUILDINGS, "daily": {"claimed": state.get("daily_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 100}, "game": {"played": state.get("game_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 35, "question": "Какое здание приносит городу больше всего дохода в час?", "options": [{"id":"home","label":"Жилой дом"},{"id":"office","label":"Бизнес-центр"},{"id":"park","label":"Парк"}]}, "tasks": [{"id":"build3","title":"Первый квартал","description":"Построй 3 здания в своём городе","reward":80,"done":totals(state)["buildings"]>=3},{"id":"earn20","title":"Городская экономика","description":"Достигни дохода 20 монет в час","reward":120,"done":totals(state)["income_per_hour"]>=20},{"id":"residents24","title":"Новый район жителей","description":"Засели город 24 жителями","reward":100,"done":totals(state)["residents"]>=24}], "task_claims": state.get("task_claims", []), "offers": {"buy2": {"title":"2 по цене 1","description":"Построй два жилых дома, заплатив только за один. Акция действует один раз в день.","building":"home","price":BUILDINGS["home"]["cost"],"claimed":state.get("offer_claim_day")==time.strftime("%Y-%m-%d",time.gmtime())}}, "grid": {"width": GRID_W, "height": GRID_H,
             "blocked": sorted(BLOCKED), "roads": sorted(ROADS), "locked": [] if state.get("expanded") else list(range(49, 81))}}
 
 def save(conn, uid, state):
@@ -192,3 +196,69 @@ def city_expand(uid: int = Depends(player)):
         state["xp"] = int(state.get("xp", 0)) + 40
         save(conn, uid, state)
         return {"status": "expanded", **public_state(state)}
+
+@router.post("/daily/claim")
+def city_daily_claim(uid: int = Depends(player)):
+    init_city_tables()
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    with engine.begin() as conn:
+        state = load_state(conn, uid); accrue(state)
+        if state.get("daily_claim_day") == today: raise HTTPException(409, "Ежедневная награда уже получена.")
+        state["daily_claim_day"] = today; state["coins"] += 100; state["xp"] += 15
+        save(conn, uid, state)
+        return {"claimed": True, **public_state(state)}
+
+class TaskClaimRequest(BaseModel):
+    task_id: str = Field(min_length=2, max_length=30)
+
+@router.post("/tasks/claim")
+def city_task_claim(body: TaskClaimRequest, uid: int = Depends(player)):
+    init_city_tables()
+    with engine.begin() as conn:
+        state = load_state(conn, uid); accrue(state)
+        task_map = {"build3": (totals(state)["buildings"] >= 3, 80), "earn20": (totals(state)["income_per_hour"] >= 20, 120), "residents24": (totals(state)["residents"] >= 24, 100)}
+        if body.task_id not in task_map: raise HTTPException(404, "Задание не найдено.")
+        done, reward = task_map[body.task_id]
+        if not done: raise HTTPException(409, "Сначала выполни задание.")
+        if body.task_id in state["task_claims"]: raise HTTPException(409, "Награда уже получена.")
+        state["task_claims"].append(body.task_id); state["coins"] += reward; state["xp"] += 20
+        save(conn, uid, state)
+        return {"claimed": True, **public_state(state)}
+
+class MiniGameRequest(BaseModel):
+    answer: str = Field(min_length=1, max_length=20)
+
+@router.post("/minigame/answer")
+def city_minigame(body: MiniGameRequest, uid: int = Depends(player)):
+    init_city_tables()
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    with engine.begin() as conn:
+        state = load_state(conn, uid); accrue(state)
+        if state.get("game_claim_day") == today: raise HTTPException(409, "Сегодня ты уже играл в викторину.")
+        if body.answer != "office": raise HTTPException(400, "Не совсем! Попробуй ещё раз — награда пока не потрачена.")
+        state["game_claim_day"] = today; state["coins"] += 35; state["xp"] += 10
+        save(conn, uid, state)
+        return {"won": True, **public_state(state)}
+
+class OfferRequest(BaseModel):
+    tiles: list[int] = Field(min_length=2, max_length=2)
+
+@router.post("/offers/buy2")
+def city_offer_buy2(body: OfferRequest, uid: int = Depends(player)):
+    init_city_tables()
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    if body.tiles[0] == body.tiles[1]: raise HTTPException(400, "Выбери два разных участка.")
+    with engine.begin() as conn:
+        state = load_state(conn, uid); accrue(state)
+        if state.get("offer_claim_day") == today: raise HTTPException(409, "Сегодняшняя акция уже использована.")
+        for tile_num in body.tiles:
+            tile = str(tile_num)
+            if tile_num < 0 or tile_num > 80 or tile_num in BLOCKED or tile_num in ROADS or tile in state["buildings"] or (tile_num >= 49 and not state.get("expanded")):
+                raise HTTPException(400, "Один из выбранных участков недоступен.")
+        cost = BUILDINGS["home"]["cost"]
+        if state["coins"] < cost: raise HTTPException(409, f"Для акции нужно {cost} монет.")
+        state["coins"] -= cost
+        for tile_num in body.tiles: state["buildings"][str(tile_num)] = {"type":"home","built_at":int(time.time()),"promo":"buy2"}
+        state["xp"] += 25; state["offer_claim_day"] = today
+        save(conn, uid, state)
+        return {"claimed": True, **public_state(state)}
