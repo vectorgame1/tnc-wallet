@@ -1,7 +1,11 @@
 """Persistent AUTORIA CITY builder: server-authoritative city state and mayor advisor."""
 import json
 import time
+import uuid
 from fastapi import APIRouter, Depends, Header, HTTPException
+from aiogram import Bot
+from aiogram.types import LabeledPrice
+from app.core.config import settings
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -53,7 +57,7 @@ def fresh_state(uid: int):
     now = int(time.time())
     return {"user_id": uid, "name": "Новый город", "coins": START_COINS, "bank": 0.0,
             "buildings": {}, "expanded": False, "xp": 0, "level": 1,
-            "created_at": now, "last_tick": now, "daily_claim_day": "", "game_claim_day": "", "offer_claim_day": "", "task_claims": [], "minigame_claims": {}}
+            "created_at": now, "last_tick": now, "daily_claim_day": "", "game_claim_day": "", "offer_claim_day": "", "task_claims": [], "minigame_claims": {}, "inventory": []}
 
 def load_state(conn, uid: int):
     row = conn.execute(text("SELECT state_json FROM autoria_city_states WHERE user_id=:uid"), {"uid": uid}).first()
@@ -77,6 +81,7 @@ def load_state(conn, uid: int):
     state.setdefault("offer_claim_day", "")
     state.setdefault("task_claims", [])
     state.setdefault("minigame_claims", {})
+    state.setdefault("inventory", [])
     return state
 
 def accrue(state):
@@ -125,7 +130,7 @@ def public_state(state):
             "bank": round(float(state.get("bank", 0)), 2), "buildings": state["buildings"],
             "expanded": bool(state.get("expanded")), "stats": totals(state),
             "progress": progress(state), "advisor": advisor(state),
-            "catalog": BUILDINGS, "daily": {"claimed": state.get("daily_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 100}, "game": {"played": state.get("game_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 35, "question": "Какое здание приносит городу больше всего дохода в час?", "options": [{"id":"home","label":"Жилой дом"},{"id":"office","label":"Бизнес-центр"},{"id":"park","label":"Парк"}]}, "minigames": [{"id":"architect","title":"Архитектор города","icon":"🏙️","description":"Какое здание приносит больше всего дохода в час?","options":[{"id":"home","label":"Жилой дом"},{"id":"office","label":"Бизнес-центр"},{"id":"park","label":"Парк"}],"reward":35,"xp":10,"claimed":state.get("minigame_claims",{}).get("architect")==time.strftime("%Y-%m-%d",time.gmtime())},{"id":"budget","title":"Городской бюджет","icon":"🪙","description":"Сколько стоит построить два жилых дома без акции?","options":[{"id":"120","label":"120 монет"},{"id":"160","label":"160 монет"},{"id":"200","label":"200 монет"}],"reward":25,"xp":8,"claimed":state.get("minigame_claims",{}).get("budget")==time.strftime("%Y-%m-%d",time.gmtime())},{"id":"eco","title":"Эко-миссия","icon":"🌳","description":"Что сильнее всего повышает комфорт города?","options":[{"id":"shop","label":"Магазин"},{"id":"clinic","label":"Поликлиника"},{"id":"home","label":"Жилой дом"}],"reward":30,"xp":10,"claimed":state.get("minigame_claims",{}).get("eco")==time.strftime("%Y-%m-%d",time.gmtime())}], "tasks": [{"id":"build3","title":"Первый квартал","description":"Построй 3 здания в своём городе","reward":80,"done":totals(state)["buildings"]>=3},{"id":"earn20","title":"Городская экономика","description":"Достигни дохода 20 монет в час","reward":120,"done":totals(state)["income_per_hour"]>=20},{"id":"residents24","title":"Новый район жителей","description":"Засели город 24 жителями","reward":100,"done":totals(state)["residents"]>=24}], "task_claims": state.get("task_claims", []), "offers": {"buy2": {"title":"2 по цене 1","description":"Построй два жилых дома, заплатив только за один. Акция действует один раз в день.","building":"home","price":BUILDINGS["home"]["cost"],"claimed":state.get("offer_claim_day")==time.strftime("%Y-%m-%d",time.gmtime())}}, "grid": {"width": GRID_W, "height": GRID_H,
+            "catalog": BUILDINGS, "shop": {"items": [{"id":"landmark","name":"Монумент AUTORIA","description":"Декоративная достопримечательность в центре города.","stars":25,"icon":"🏛️","owned":"landmark" in state.get("inventory",[])},{"id":"gold_theme","name":"Золотой стиль","description":"Премиальная золотая тема интерфейса города.","stars":50,"icon":"✨","owned":"gold_theme" in state.get("inventory",[])},{"id":"traffic_pack","name":"Городской трафик+","description":"Дополнительный визуальный набор городских машин.","stars":75,"icon":"🚘","owned":"traffic_pack" in state.get("inventory",[])},{"id":"skyline","name":"Панорама мегаполиса","description":"Эксклюзивное оформление городского горизонта.","stars":100,"icon":"🌆","owned":"skyline" in state.get("inventory",[])}]}, "inventory": state.get("inventory", []), "daily": {"claimed": state.get("daily_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 100}, "game": {"played": state.get("game_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 35, "question": "Какое здание приносит городу больше всего дохода в час?", "options": [{"id":"home","label":"Жилой дом"},{"id":"office","label":"Бизнес-центр"},{"id":"park","label":"Парк"}]}, "minigames": [{"id":"architect","title":"Архитектор города","icon":"🏙️","description":"Какое здание приносит больше всего дохода в час?","options":[{"id":"home","label":"Жилой дом"},{"id":"office","label":"Бизнес-центр"},{"id":"park","label":"Парк"}],"reward":35,"xp":10,"claimed":state.get("minigame_claims",{}).get("architect")==time.strftime("%Y-%m-%d",time.gmtime())},{"id":"budget","title":"Городской бюджет","icon":"🪙","description":"Сколько стоит построить два жилых дома без акции?","options":[{"id":"120","label":"120 монет"},{"id":"160","label":"160 монет"},{"id":"200","label":"200 монет"}],"reward":25,"xp":8,"claimed":state.get("minigame_claims",{}).get("budget")==time.strftime("%Y-%m-%d",time.gmtime())},{"id":"eco","title":"Эко-миссия","icon":"🌳","description":"Что сильнее всего повышает комфорт города?","options":[{"id":"shop","label":"Магазин"},{"id":"clinic","label":"Поликлиника"},{"id":"home","label":"Жилой дом"}],"reward":30,"xp":10,"claimed":state.get("minigame_claims",{}).get("eco")==time.strftime("%Y-%m-%d",time.gmtime())}], "tasks": [{"id":"build3","title":"Первый квартал","description":"Построй 3 здания в своём городе","reward":80,"done":totals(state)["buildings"]>=3},{"id":"earn20","title":"Городская экономика","description":"Достигни дохода 20 монет в час","reward":120,"done":totals(state)["income_per_hour"]>=20},{"id":"residents24","title":"Новый район жителей","description":"Засели город 24 жителями","reward":100,"done":totals(state)["residents"]>=24}], "task_claims": state.get("task_claims", []), "offers": {"buy2": {"title":"2 по цене 1","description":"Построй два жилых дома, заплатив только за один. Акция действует один раз в день.","building":"home","price":BUILDINGS["home"]["cost"],"claimed":state.get("offer_claim_day")==time.strftime("%Y-%m-%d",time.gmtime())}}, "grid": {"width": GRID_W, "height": GRID_H,
             "blocked": sorted(BLOCKED), "roads": sorted(ROADS), "locked": [] if state.get("expanded") else list(range(49, 81))}}
 
 def save(conn, uid, state):
@@ -293,3 +298,107 @@ def city_minigame_play(body: MiniGamePlayRequest, uid: int = Depends(player)):
         state["xp"] += xp
         save(conn, uid, state)
         return {"won": True, "game_id": body.game_id, "reward": reward, "xp_reward": xp, **public_state(state)}
+
+
+CITY_STAR_ITEMS = {
+    "landmark": {"name": "Монумент AUTORIA", "stars": 25},
+    "gold_theme": {"name": "Золотой стиль", "stars": 50},
+    "traffic_pack": {"name": "Городской трафик+", "stars": 75},
+    "skyline": {"name": "Панорама мегаполиса", "stars": 100},
+}
+
+def init_city_stars_table():
+    with engine.begin() as conn:
+        conn.execute(text("""
+            CREATE TABLE IF NOT EXISTS autoria_city_stars_orders (
+                payload VARCHAR(80) PRIMARY KEY,
+                user_id BIGINT NOT NULL,
+                item_id VARCHAR(40) NOT NULL,
+                stars INTEGER NOT NULL,
+                status VARCHAR(16) NOT NULL DEFAULT 'pending',
+                charge_id VARCHAR(255) UNIQUE,
+                created_at BIGINT NOT NULL
+            )
+        """))
+
+class CityShopOrderRequest(BaseModel):
+    item_id: str = Field(min_length=2, max_length=40)
+
+@router.post("/shop/invoice")
+async def city_shop_invoice(body: CityShopOrderRequest, uid: int = Depends(player)):
+    init_city_stars_table()
+    item = CITY_STAR_ITEMS.get(body.item_id)
+    if not item:
+        raise HTTPException(404, "Предмет не найден.")
+    if not settings.BOT_TOKEN:
+        raise HTTPException(503, "Оплата Telegram Stars сейчас недоступна.")
+    with engine.begin() as conn:
+        state = load_state(conn, uid)
+        if body.item_id in state.get("inventory", []):
+            raise HTTPException(409, "Этот предмет уже есть в твоём городе.")
+        payload = "city_" + uuid.uuid4().hex
+        conn.execute(text("""
+            INSERT INTO autoria_city_stars_orders
+            (payload,user_id,item_id,stars,status,created_at)
+            VALUES (:payload,:uid,:item,:stars,'pending',:created)
+        """), {"payload":payload,"uid":uid,"item":body.item_id,"stars":item["stars"],"created":int(time.time())})
+    bot = Bot(token=settings.BOT_TOKEN)
+    try:
+        invoice_url = await bot.create_invoice_link(
+            title=item["name"][:32],
+            description=(item["name"] + " — цифровой предмет AUTORIA CITY.")[:255],
+            payload=payload,
+            currency="XTR",
+            prices=[LabeledPrice(label=item["name"][:32], amount=item["stars"])],
+        )
+    except Exception:
+        with engine.begin() as conn:
+            conn.execute(text("UPDATE autoria_city_stars_orders SET status='failed' WHERE payload=:payload AND status='pending'"), {"payload":payload})
+        raise HTTPException(502, "Не удалось создать счёт Telegram Stars.")
+    finally:
+        await bot.session.close()
+    return {"invoice_url":invoice_url,"item_id":body.item_id,"stars":item["stars"],"currency":"XTR"}
+
+def check_city_stars_order(payload, user_id, stars):
+    init_city_stars_table()
+    with engine.connect() as conn:
+        row=conn.execute(text("""
+            SELECT user_id,stars,status,created_at FROM autoria_city_stars_orders
+            WHERE payload=:payload
+        """), {"payload":payload}).mappings().first()
+    now=int(time.time())
+    return bool(row and int(row["user_id"])==int(user_id) and int(row["stars"])==int(stars)
+                and row["status"]=="pending" and now-3600<=int(row["created_at"])<=now+60)
+
+def complete_city_stars_payment(payload, user_id, stars, charge_id):
+    init_city_stars_table()
+    if not charge_id or len(str(charge_id))>255:
+        raise ValueError("Некорректный идентификатор платежа.")
+    now=int(time.time())
+    with engine.begin() as conn:
+        row=conn.execute(text("""
+            SELECT user_id,item_id,stars,status,charge_id,created_at
+            FROM autoria_city_stars_orders WHERE payload=:payload
+        """), {"payload":payload}).mappings().first()
+        if not row:
+            raise ValueError("Заказ AUTORIA не найден.")
+        if int(row["user_id"])!=int(user_id) or int(row["stars"])!=int(stars):
+            raise ValueError("Платёж не совпадает с заказом.")
+        if row["status"]=="paid":
+            if row["charge_id"]==str(charge_id):
+                return {"already_processed":True,"item_id":row["item_id"]}
+            raise ValueError("Заказ уже оплачен.")
+        if row["status"]!="pending" or int(row["created_at"])<now-3600 or int(row["created_at"])>now+60:
+            raise ValueError("Заказ просрочен или недоступен.")
+        result=conn.execute(text("""
+            UPDATE autoria_city_stars_orders SET status='paid',charge_id=:charge
+            WHERE payload=:payload AND status='pending'
+        """), {"charge":str(charge_id),"payload":payload})
+        if result.rowcount!=1:
+            raise ValueError("Заказ уже обработан.")
+        state=load_state(conn,int(user_id))
+        inventory=state.setdefault("inventory",[])
+        if row["item_id"] not in inventory:
+            inventory.append(row["item_id"])
+        save(conn,int(user_id),state)
+        return {"already_processed":False,"item_id":row["item_id"],"name":CITY_STAR_ITEMS[row["item_id"]]["name"]}
