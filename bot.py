@@ -478,7 +478,7 @@ async def back_to_main_menu_handler(message: Message, state: FSMContext):
 async def autoria_news_handler(message: Message):
     await message.answer(
         "<b>📰 AUTORIA · НОВОСТИ</b>\n\n"
-        "Здесь публикуются обновления каталога, новые автомобили, события и изменения игры.\n"
+        "Здесь публикуются обновления города, новые здания, районы и события AUTORIA CITY.\n"
         "<i>Новых подтверждённых объявлений сейчас нет. Следи за витриной AUTORIA.</i>",
         parse_mode="HTML",
         reply_markup=main_keyboard(),
@@ -545,6 +545,32 @@ async def menu_handler(message: Message, state: FSMContext):
     await state.clear()
     await show_home(message, greeting=False)
 
+@dp.message(Command("city"))
+async def city_command_handler(message: Message, state: FSMContext):
+    await state.clear()
+    await show_home(message, greeting=False)
+
+
+@dp.message(F.text == "🏗 Строительство")
+@dp.message(F.text == "🚘 Автопарк")
+async def city_sections_handler(message: Message):
+    url = autoria_url("city")
+    await message.answer(
+        "🏙 AUTORIA CITY — твой мегаполис. Открой город, чтобы строить здания и следить за движением.",
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[[
+            InlineKeyboardButton(text="ОТКРЫТЬ ГОРОД", web_app=WebAppInfo(url=url))
+        ]]),
+    )
+
+
+@dp.message(F.text == "📋 Задания")
+async def city_tasks_handler(message: Message):
+    await message.answer(
+        "📋 ЗАДАНИЕ ГОРОДА\\n\\nПострой три здания и развивай свой район. "
+        "Открой AUTORIA CITY, чтобы продолжить.",
+        reply_markup=main_keyboard(),
+    )
+
 
 @dp.message(Command("help"))
 async def help_handler(message: Message):
@@ -555,7 +581,7 @@ async def help_handler(message: Message):
 async def show_support(message: Message):
     await message.answer(
         "<b>AUTORIA · ЦЕНТР ПОДДЕРЖКИ</b>\\n\\n"
-        "<b>Не открывается приложение</b> — обнови Telegram и снова нажми «AUTORIA · Гараж и маркет».\\n"
+        "<b>Не открывается приложение</b> — обнови Telegram и снова нажми «AUTORIA CITY».\\n"
         "<b>Не отображается автомобиль или награда</b> — укажи название раздела и что именно произошло.\\n"
         "<b>Нашёл ошибку</b> — опиши шаги, после которых она появилась; скриншот поможет разобраться.\\n\\n"
         "Не отправляй коды Telegram, пароли и платёжные данные.\\n\\n"
