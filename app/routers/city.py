@@ -53,7 +53,7 @@ def fresh_state(uid: int):
     now = int(time.time())
     return {"user_id": uid, "name": "Новый город", "coins": START_COINS, "bank": 0.0,
             "buildings": {}, "expanded": False, "xp": 0, "level": 1,
-            "created_at": now, "last_tick": now, "daily_claim_day": "", "game_claim_day": "", "offer_claim_day": "", "task_claims": []}
+            "created_at": now, "last_tick": now, "daily_claim_day": "", "game_claim_day": "", "offer_claim_day": "", "task_claims": [], "minigame_claims": {}}
 
 def load_state(conn, uid: int):
     row = conn.execute(text("SELECT state_json FROM autoria_city_states WHERE user_id=:uid"), {"uid": uid}).first()
@@ -76,6 +76,7 @@ def load_state(conn, uid: int):
     state.setdefault("game_claim_day", "")
     state.setdefault("offer_claim_day", "")
     state.setdefault("task_claims", [])
+    state.setdefault("minigame_claims", {})
     return state
 
 def accrue(state):
@@ -124,7 +125,7 @@ def public_state(state):
             "bank": round(float(state.get("bank", 0)), 2), "buildings": state["buildings"],
             "expanded": bool(state.get("expanded")), "stats": totals(state),
             "progress": progress(state), "advisor": advisor(state),
-            "catalog": BUILDINGS, "daily": {"claimed": state.get("daily_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 100}, "game": {"played": state.get("game_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 35, "question": "Какое здание приносит городу больше всего дохода в час?", "options": [{"id":"home","label":"Жилой дом"},{"id":"office","label":"Бизнес-центр"},{"id":"park","label":"Парк"}]}, "tasks": [{"id":"build3","title":"Первый квартал","description":"Построй 3 здания в своём городе","reward":80,"done":totals(state)["buildings"]>=3},{"id":"earn20","title":"Городская экономика","description":"Достигни дохода 20 монет в час","reward":120,"done":totals(state)["income_per_hour"]>=20},{"id":"residents24","title":"Новый район жителей","description":"Засели город 24 жителями","reward":100,"done":totals(state)["residents"]>=24}], "task_claims": state.get("task_claims", []), "offers": {"buy2": {"title":"2 по цене 1","description":"Построй два жилых дома, заплатив только за один. Акция действует один раз в день.","building":"home","price":BUILDINGS["home"]["cost"],"claimed":state.get("offer_claim_day")==time.strftime("%Y-%m-%d",time.gmtime())}}, "grid": {"width": GRID_W, "height": GRID_H,
+            "catalog": BUILDINGS, "daily": {"claimed": state.get("daily_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 100}, "game": {"played": state.get("game_claim_day") == time.strftime("%Y-%m-%d", time.gmtime()), "reward": 35, "question": "Какое здание приносит городу больше всего дохода в час?", "options": [{"id":"home","label":"Жилой дом"},{"id":"office","label":"Бизнес-центр"},{"id":"park","label":"Парк"}]}, "minigames": [{"id":"architect","title":"Архитектор города","icon":"🏙️","description":"Какое здание приносит больше всего дохода в час?","options":[{"id":"home","label":"Жилой дом"},{"id":"office","label":"Бизнес-центр"},{"id":"park","label":"Парк"}],"reward":35,"xp":10,"claimed":state.get("minigame_claims",{}).get("architect")==time.strftime("%Y-%m-%d",time.gmtime())},{"id":"budget","title":"Городской бюджет","icon":"🪙","description":"Сколько стоит построить два жилых дома без акции?","options":[{"id":"120","label":"120 монет"},{"id":"160","label":"160 монет"},{"id":"200","label":"200 монет"}],"reward":25,"xp":8,"claimed":state.get("minigame_claims",{}).get("budget")==time.strftime("%Y-%m-%d",time.gmtime())},{"id":"eco","title":"Эко-миссия","icon":"🌳","description":"Что сильнее всего повышает комфорт города?","options":[{"id":"shop","label":"Магазин"},{"id":"clinic","label":"Поликлиника"},{"id":"home","label":"Жилой дом"}],"reward":30,"xp":10,"claimed":state.get("minigame_claims",{}).get("eco")==time.strftime("%Y-%m-%d",time.gmtime())}], "tasks": [{"id":"build3","title":"Первый квартал","description":"Построй 3 здания в своём городе","reward":80,"done":totals(state)["buildings"]>=3},{"id":"earn20","title":"Городская экономика","description":"Достигни дохода 20 монет в час","reward":120,"done":totals(state)["income_per_hour"]>=20},{"id":"residents24","title":"Новый район жителей","description":"Засели город 24 жителями","reward":100,"done":totals(state)["residents"]>=24}], "task_claims": state.get("task_claims", []), "offers": {"buy2": {"title":"2 по цене 1","description":"Построй два жилых дома, заплатив только за один. Акция действует один раз в день.","building":"home","price":BUILDINGS["home"]["cost"],"claimed":state.get("offer_claim_day")==time.strftime("%Y-%m-%d",time.gmtime())}}, "grid": {"width": GRID_W, "height": GRID_H,
             "blocked": sorted(BLOCKED), "roads": sorted(ROADS), "locked": [] if state.get("expanded") else list(range(49, 81))}}
 
 def save(conn, uid, state):
@@ -262,3 +263,33 @@ def city_offer_buy2(body: OfferRequest, uid: int = Depends(player)):
         state["xp"] += 25; state["offer_claim_day"] = today
         save(conn, uid, state)
         return {"claimed": True, **public_state(state)}
+
+
+class MiniGamePlayRequest(BaseModel):
+    game_id: str = Field(min_length=2, max_length=20)
+    answer: str = Field(min_length=1, max_length=20)
+
+@router.post("/minigame/play")
+def city_minigame_play(body: MiniGamePlayRequest, uid: int = Depends(player)):
+    init_city_tables()
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    games = {
+        "architect": ("office", 35, 10),
+        "budget": ("160", 25, 8),
+        "eco": ("clinic", 30, 10),
+    }
+    if body.game_id not in games:
+        raise HTTPException(404, "Игра не найдена.")
+    answer, reward, xp = games[body.game_id]
+    with engine.begin() as conn:
+        state = load_state(conn, uid); accrue(state)
+        claims = state.setdefault("minigame_claims", {})
+        if claims.get(body.game_id) == today:
+            raise HTTPException(409, "Сегодня эта игра уже пройдена.")
+        if body.answer != answer:
+            raise HTTPException(400, "Пока неверно. Попробуй ещё раз — попытки не ограничены.")
+        claims[body.game_id] = today
+        state["coins"] += reward
+        state["xp"] += xp
+        save(conn, uid, state)
+        return {"won": True, "game_id": body.game_id, "reward": reward, "xp_reward": xp, **public_state(state)}
