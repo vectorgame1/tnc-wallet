@@ -6,6 +6,7 @@ from app.routers.garage import router as garage_router, init_garage_catalog
 from app.routers.market import router as market_router
 from app.routers.economy import router as economy_router, init_economy_tables
 from app.routers.world_admin import router as world_admin_router
+from app.routers.city import router as city_router
 import asyncio
 import logging
 from contextlib import asynccontextmanager
@@ -155,6 +156,7 @@ app.include_router(garage_router)
 app.include_router(market_router)
 app.include_router(economy_router)
 app.include_router(world_admin_router)
+app.include_router(city_router)
 
 def auth(raw, db):
     try:
