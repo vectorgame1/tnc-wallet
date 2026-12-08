@@ -1,15 +1,15 @@
-﻿{
-  "id": "/app/",
-  "name": "TOKENS",
-  "short_name": "TOKENS",
-  "description": "TOKENS — digital wallet and games",
-  "start_url": "/app/",
+{
+  "id": "/app/city/",
+  "name": "AUTORIA CITY",
+  "short_name": "CITY",
+  "description": "AUTORIA CITY — строй свой мегаполис в Telegram",
+  "start_url": "/app/city/",
   "scope": "/app/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#08090d",
-  "theme_color": "#08090d",
-  "categories": ["finance", "utilities"],
+  "background_color": "#e8f0df",
+  "theme_color": "#183d30",
+  "categories": ["games"],
   "icons": [
     {
       "src": "/app/icon.svg",
