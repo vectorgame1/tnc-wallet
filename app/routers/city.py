@@ -247,7 +247,7 @@ def city_task_claim(body: TaskClaimRequest, uid: int = Depends(player)):
     init_city_tables()
     with engine.begin() as conn:
         state = load_state(conn, uid); accrue(state)
-        task_map = {"build3": (totals(state)["buildings"] >= 3, 80), "earn20": (totals(state)["income_per_hour"] >= 20, 120), "residents24": (totals(state)["residents"] >= 24, 100)}
+        task_map = {"build3": (totals(state)["buildings"] >= 3, 80), "earn20": (totals(state)["income_per_hour"] >= 20, 120), "residents24": (totals(state)["residents"] >= 24, 100), "upgrade1": (any(int(x.get("level",1)) >= 2 for x in state["buildings"].values()), 90)}
         if body.task_id not in task_map: raise HTTPException(404, "Задание не найдено.")
         done, reward = task_map[body.task_id]
         if not done: raise HTTPException(409, "Сначала выполни задание.")
