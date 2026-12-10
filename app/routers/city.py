@@ -87,7 +87,7 @@ def load_state(conn, uid: int):
 def accrue(state):
     now = int(time.time())
     elapsed = max(0, min(86400 * 3, now - int(state.get("last_tick", now))))
-    hourly = sum(BUILDINGS.get(item.get("type"), {}).get("income", 0) for item in state["buildings"].values())
+    hourly = sum(BUILDINGS.get(item.get("type"), {}).get("income", 0) * max(1, min(5, int(item.get("level", 1))) ) for item in state["buildings"].values())
     state["bank"] = round(float(state.get("bank", 0)) + hourly * elapsed / 3600, 3)
     state["last_tick"] = now
 
@@ -95,9 +95,9 @@ def totals(state):
     items = list(state["buildings"].values())
     return {
         "buildings": len(items),
-        "income_per_hour": sum(BUILDINGS.get(x.get("type"), {}).get("income", 0) for x in items),
-        "residents": sum(BUILDINGS.get(x.get("type"), {}).get("residents", 0) for x in items),
-        "happiness": min(100, 50 + sum(BUILDINGS.get(x.get("type"), {}).get("happiness", 0) for x in items)),
+        "income_per_hour": sum(BUILDINGS.get(x.get("type"), {}).get("income", 0) * max(1, min(5, int(x.get("level", 1)))) for x in items),
+        "residents": sum(BUILDINGS.get(x.get("type"), {}).get("residents", 0) * max(1, min(5, int(x.get("level", 1)))) for x in items),
+        "happiness": min(100, 50 + sum(BUILDINGS.get(x.get("type"), {}).get("happiness", 0) * max(1, min(5, int(x.get("level", 1)))) for x in items)),
     }
 
 def progress(state):
@@ -168,10 +168,35 @@ def city_build(body: BuildRequest, uid: int = Depends(player)):
         if int(state["coins"]) < definition["cost"]:
             raise HTTPException(409, f"Нужно {definition['cost']} монет.")
         state["coins"] -= definition["cost"]
-        state["buildings"][tile] = {"type": body.building, "built_at": int(time.time())}
+        state["buildings"][tile] = {"type": body.building, "level": 1, "built_at": int(time.time())}
         state["xp"] = int(state.get("xp", 0)) + definition["xp"]
         save(conn, uid, state)
         return {"status": "built", "building": body.building, "tile": body.tile, **public_state(state)}
+
+class UpgradeRequest(BaseModel):
+    tile: int = Field(ge=0, le=80)
+
+@router.post("/upgrade")
+def city_upgrade(body: UpgradeRequest, uid: int = Depends(player)):
+    init_city_tables()
+    tile = str(body.tile)
+    with engine.begin() as conn:
+        state = load_state(conn, uid)
+        accrue(state)
+        building = state["buildings"].get(tile)
+        if not building:
+            raise HTTPException(404, "На этом участке нет здания.")
+        level = max(1, min(5, int(building.get("level", 1))))
+        if level >= 5:
+            raise HTTPException(409, "Это здание уже достигло максимального уровня.")
+        cost = BUILDINGS[building["type"]]["cost"] * level
+        if int(state["coins"]) < cost:
+            raise HTTPException(409, f"Для улучшения нужно {cost} монет.")
+        state["coins"] -= cost
+        building["level"] = level + 1
+        state["xp"] = int(state.get("xp", 0)) + 15 * level
+        save(conn, uid, state)
+        return {"status": "upgraded", "tile": body.tile, "new_level": level + 1, "cost": cost, **public_state(state)}
 
 @router.post("/collect")
 def city_collect(uid: int = Depends(player)):
